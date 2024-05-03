@@ -29,7 +29,7 @@ By the end of this course, the learner will be able to:
 
 An orientation in basic programming and an intermediate understanding of the following programming languages and frameworks is expected.
 
-* [Javascript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/)
+* [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/)
 * [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/)
 * [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/) [optional]
 * [Node.js](https://nodejs.org/)
