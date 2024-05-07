@@ -22,3 +22,53 @@ Modules available in Ethers:
 * Signers: Sign messages and transactions and send signed transactions to the Ethereum Network to execute state-changing operations.
 * Contract: Allows a simple way to serialize calls and transactions to an on-chain contract and deserialize their results and emitted logs.
 * Utilities: Module containing utility functions like conversions, encodings, etc.
+
+# Playing with Ether.js
+
+We will do a little exercise to understand how the Ethers.js library works. This exercise will show how to use ethers to interact with the Ethereum blockchain. Ethers can be utilized in frontends and backends to read data from the blockchain or make transactions.
+
+The initial step is to include creating a Node.js project.
+
+```sh
+npm init -y
+```
+
+Install `ethers` package.
+
+```sh
+npm install ethers
+```
+
+Create an '**index.mjs**' file in the root directory. Import `ethers` package on top.
+
+```js
+import { JsonRpcProvider } from "ethers";
+```
+
+`JsonRpcProvider` is a class from `ethers` that can create a connection object with a designated node.
+
+```js
+const provider = new JsonRpcProvider("http://127.0.0.1:8545");
+```
+
+Before executing the file, we need a blockchain or a simulation running at the machine's **8545** port. We can achieve this by running a Geth node or a Hardhat simulated node.
+
+We can call the `getSigner` from the `provider` to retrieve a signer in the blockchain. But this returns a Promise. Since we are using **ESM**, we can use top-level `await` to handle the Promise.
+
+```js
+const signer = await provider.getSigner();
+```
+
+We log the signer's address into the console for debugging.
+
+```js
+console.log("Address:", signer.address);
+```
+
+To view the balance of the address, we should add the following.
+
+```js
+const balance = await provider.getBalance(signer.address);
+
+console.log("Balance:", balance);
+```
