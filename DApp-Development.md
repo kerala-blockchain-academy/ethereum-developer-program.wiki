@@ -8,6 +8,6 @@ Let's first list all the steps we need to finish coding the Dapp.
 
 * Design and write the smart contract.
 * Code for the server side.
-* Run the Harhdat node.
+* Run the Hardhat node.
 * Compile and Deploy the contract.
 * Coding the server side to interact with the smart contract.
