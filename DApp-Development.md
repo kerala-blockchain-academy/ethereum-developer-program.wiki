@@ -241,3 +241,75 @@ const bytecode = output.contracts[CONTRACT_FILE].Storage.evm.bytecode.object;
 const factory = new ContractFactory(abi, bytecode, signer);
 const contract = await factory.deploy();
 ```
+
+What we get in return after calling the `deploy` function is a contract instance. Using this contract instance, we can call the functions defined in the contract. Since `store` is a write operation which changes a state in the blockchain, it returns a transaction. Invoking `store` should be careful as it would cost gas while executing. For retrieval, we call `retrieve`, which is a read operation that doesn't cost any gas. We can log these outputs for further debugging.
+
+```js
+const trx = await contract.store("Hello, World!");
+console.log("Transaction Hash:", trx.hash);
+
+const message = await contract.retrieve();
+console.log("Message:", message);
+```
+
+The final code is given below. Simply run the command to execute it.
+
+```sh
+node index.mjs
+```
+
+```js
+import { readFileSync } from "fs";
+import solc from "solc";
+import { JsonRpcProvider, ContractFactory } from "ethers";
+
+const provider = new JsonRpcProvider("http://127.0.0.1:8545");
+
+const signer = await provider.getSigner();
+console.log("Address:", signer.address);
+
+const balance = await provider.getBalance(signer.address);
+console.log("Balance:", balance);
+
+const network = await provider.getNetwork();
+console.log("Chain ID:", network.chainId);
+
+const latestBlock = await provider.getBlockNumber();
+console.log("Latest Block:", latestBlock);
+
+const CONTRACT_FILE = "contracts/Storage.sol";
+
+const content = readFileSync(CONTRACT_FILE).toString();
+
+const input = {
+  language: "Solidity",
+  sources: {
+    [CONTRACT_FILE]: {
+      content: content,
+    },
+  },
+  settings: {
+    outputSelection: {
+      "*": {
+        "*": ["*"],
+      },
+    },
+  },
+};
+
+const compiled = solc.compile(JSON.stringify(input));
+const output = JSON.parse(compiled);
+
+const abi = output.contracts[CONTRACT_FILE].Storage.abi;
+const bytecode = output.contracts[CONTRACT_FILE].Storage.evm.bytecode.object;
+
+const factory = new ContractFactory(abi, bytecode, signer);
+const contract = await factory.deploy();
+console.log(contract);
+
+const trx = await contract.store("Hello, KBA!");
+console.log("Transaction Hash:", trx.hash);
+
+const message = await contract.retrieve();
+console.log("Message:", message);
+```
