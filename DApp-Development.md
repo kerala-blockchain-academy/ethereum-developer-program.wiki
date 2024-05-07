@@ -72,3 +72,47 @@ const balance = await provider.getBalance(signer.address);
 
 console.log("Balance:", balance);
 ```
+
+To get the chain ID of the network, add the following lines to the script.
+
+```js
+const network = await provider.getNetwork();
+
+console.log("Chain ID:", network.chainId);
+```
+
+To fetch the latest block number, use the following.
+
+```js
+const latestBlock = await provider.getBlockNumber();
+
+console.log("Latest Block:", latestBlock);
+```
+
+Run the file using Node.js.
+
+```sh
+node index.mjs
+```
+
+Here's the full code.
+
+```js
+import { JsonRpcProvider} from "ethers";
+
+const provider = new JsonRpcProvider("http://127.0.0.1:8545");
+
+const signer = await provider.getSigner();
+console.log("Address:", signer.address);
+
+const balance = await provider.getBalance(signer.address);
+console.log("Balance:", balance);
+
+const network = await provider.getNetwork();
+console.log("Chain ID:", network.chainId);
+
+const latestBlock = await provider.getBlockNumber();
+console.log("Latest Block:", latestBlock);
+```
+
+_**Note**: For more ethers APIs, you can refer to [ethers documentation](https://docs.ethers.org/v6/)._
