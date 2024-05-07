@@ -169,6 +169,75 @@ Now we know how to create a method call, and we also know which contract to inte
 
 Remember, when we compiled, we also got the assembly code equivalent for our Solidity source code. Now, what's the use of this?
 
-In Ethereum, we need to pay a cost for executing a program, specifically for executing a set of instructions. The cost for the transaction is the sum of all these costs. This cost for each instruction is calculated based on Assembly code, there is a fixed cost defined by the Ethereum community for each instruction, like for STOP is 0, ADD is 3, MUL is 5, and it goes on. The cost will vary according to the complexity of a particular instruction.
+In Ethereum, we need to pay a cost for executing a program, specifically for executing a set of instructions. The cost for the transaction is the sum of all these costs. This cost for each instruction is calculated based on the Assembly code; there is a fixed cost defined by the Ethereum community for each instruction, like for STOP is 0, ADD is 3, MUL is 5, and it goes on. The cost will vary according to the complexity of a particular instruction.
 
 Here is the [chart](https://docs.google.com/spreadsheets/d/1n6mRqkBz3iWcOlRem_mO09GtSKEKrAsfO7Frgx18pNU/edit#gid=0) of references prepared by the Ethereum community, this is also specified in [Ethereum Yellow Paper](https://ethereum.github.io/yellowpaper/paper.pdf).
+
+# Smart Contract Deployment In Action
+
+Create a 'Storage.sol' file in the root folder. Paste the above contract there.
+
+Let's add the '`solc`' package to our existing project. Solc is used to compile the smart contract into ABI and bytecode.
+
+```sh
+npm install solc
+```
+
+Since we specify the Solidity version as '`^0.8.20`', any compiler from '0.8.20' up to the latest patch can compile the contract. Otherwise we need to specify the version of `solc` while installing. That is, `npm install solc@0.8.20`
+
+Now import `solc` default package in the '**index.mjs**' file.
+
+```js
+import solc from "solc";
+```
+
+Now we need to import our contract. We use `readFileSync` from Node.js' inbuilt package '`fs`' for that. Then, we will pass on the location of the contract. Since `solc` only accepts JSON strings as arguments for compilation, we also convert the contract to string.
+
+```js
+const CONTRACT_FILE = "Storage.sol";
+const content = readFileSync(CONTRACT_FILE).toString();
+```
+
+The input argument of the solidity compiler has a format definition. To compile our smart contract, we need to follow this format.
+
+Check out the input description [here](https://docs.soliditylang.org/en/latest/using-the-compiler.html#input-description).
+
+Hence, we create a variable `input` with the language specified as `Solidity`, with the `content` being the stringified contract. We can describe the output of the solidity compiler based on our needs. Here, we choose all options by providing the wildcard '`*`'.
+
+```js
+const input = {
+    language: "Solidity",
+    sources: {
+        [CONTRACT_FILE]: {
+            content: content,
+        },
+    },
+    settings: {
+        outputSelection: {
+            "*": {
+                "*": ["*"],
+            },
+        },
+    },
+};
+```
+
+Then, we `JSON.stringify` the input and pass it to the Solidity compiler. What the compiler returns is also a JSON string. So, we use `JSON.parse` to convert it to normal JSON. If desired, we can log that output in the console.
+
+```js
+const compiled = solc.compile(JSON.stringify(input));
+const output = JSON.parse(compiled);
+console.log(output);
+```
+
+We are using ethers to deploy the contract to our network. We also require a contract instance for further communication. The `ContractFactory` class from `ethers` fulfils our needs. So we import it and pass the required parameters (abi, bytecode and a signer/wallet) to it. As for `abi` and `bytecode`, we can get them from our compiler output. We call the `deploy` function from the `ContractFactory` object for deployment.
+
+```js
+import { ContractFactory } from "ethers";
+
+const abi = output.contracts[CONTRACT_FILE].Storage.abi;
+const bytecode = output.contracts[CONTRACT_FILE].Storage.evm.bytecode.object;
+
+const factory = new ContractFactory(abi, bytecode, signer);
+const contract = await factory.deploy();
+```
