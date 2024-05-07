@@ -11,3 +11,14 @@ Let's first list all the steps we need to finish coding the Dapp.
 * Run the Hardhat node.
 * Compile and Deploy the contract.
 * Coding the server side to interact with the smart contract.
+
+# What is Ethers.js?
+
+**Ethers.js** is a JavaScript library used to communicate with the Ethereum blockchain and the contracts deployed in the network. Ethers work by communicating with the modules of the Ethereum client exposed by the JSON-RPC and Web Socket protocols. Ethers can also be used to communicate with the light Ethereum wallet MetaMask.
+
+Modules available in Ethers:
+
+* Providers: Used for connecting to the Ethereum network, providing a concise, consistent interface to standard Ethereum node functionality.
+* Signers: Sign messages and transactions and send signed transactions to the Ethereum Network to execute state-changing operations.
+* Contract: Allows a simple way to serialize calls and transactions to an on-chain contract and deserialize their results and emitted logs.
+* Utilities: Module containing utility functions like conversions, encodings, etc.
