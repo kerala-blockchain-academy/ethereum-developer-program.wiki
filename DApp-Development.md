@@ -116,3 +116,51 @@ console.log("Latest Block:", latestBlock);
 ```
 
 _**Note**: For more ethers APIs, you can refer to [ethers documentation](https://docs.ethers.org/v6/)._
+
+# Smart Contract Deployment
+
+Deployment is the process of storing a contract in the Ethereum blockchain, which can be executed later. Next, we can look at the steps for deploying a contract and what happens during this.
+
+The steps included are:
+
+1. Write the Smart Contract
+2. Compile
+3. Deploy
+
+## 1. Write the Smart Contract
+
+Let's write a simple Storage contract.
+
+```solidity
+// SPDX-License-Identifier: MIT
+
+pragma solidity ^0.8.20;
+
+contract Storage {
+
+    string message;
+
+    function store(string memory _message) public {
+        message = _message;
+    }
+
+    function retrieve() public view returns (string memory) {
+        return message;
+    }
+
+}
+```
+
+## 2. Compile
+
+Now, just like we do in other languages, we need to compile this code; we use a library called solc (a JavaScript-based library), which will provide us with the output in a JSON formatted file, which will contain Name, MetaData, ByteCode, ABI, Assembly, etc.
+
+The important ones among these are **Bytecode**, **ABI**, and **Assembly**.
+
+The contract will be stored in the Ethereum network in the form of **Bytecode**.
+
+When we store the contract into the blockchain, the Ethereum will store it and generate a pointer to the stored location which is called the contract address, this process is known as contract deployment.
+
+Now that the contract is deployed in the network, how do we interact with it? What we do is create a method call with the name of the function. But how do we know all these input/output parameters of the function that we want to call? We know where the contract is deployed via the contract address, but we can't just go there and look because it's stored as a bytecode that is only readable by the machine. Here is where the Application Binary Interface (ABI) comes into play. The ABI is a JSON formatted string that contains the signature of all the functions that are accessible to an Externally Owned Account. A signature means the name of the function and the details of the input-output parameters of that function.
+
+Now we know how to create a method call, and we also know which contract to interact with using the contract address. So we create the method call and interact with the contract that is deployed in the network in bytecode form.
