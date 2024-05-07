@@ -159,8 +159,14 @@ The important ones among these are **Bytecode**, **ABI**, and **Assembly**.
 
 The contract will be stored in the Ethereum network in the form of **Bytecode**.
 
-When we store the contract into the blockchain, the Ethereum will store it and generate a pointer to the stored location which is called the contract address, this process is known as contract deployment.
+When we store the contract in the blockchain, Ethereum will store it and generate a pointer to the stored location, called the contract address; this process is known as contract deployment.
 
 Now that the contract is deployed in the network, how do we interact with it? What we do is create a method call with the name of the function. But how do we know all these input/output parameters of the function that we want to call? We know where the contract is deployed via the contract address, but we can't just go there and look because it's stored as a bytecode that is only readable by the machine. Here is where the Application Binary Interface (ABI) comes into play. The ABI is a JSON formatted string that contains the signature of all the functions that are accessible to an Externally Owned Account. A signature means the name of the function and the details of the input-output parameters of that function.
 
-Now we know how to create a method call, and we also know which contract to interact with using the contract address. So we create the method call and interact with the contract that is deployed in the network in bytecode form.
+Now we know how to create a method call, and we also know which contract to interact with using the contract address. So, we create the method call and interact with the contract that is deployed in the network in bytecode form.
+
+Remember, when we compiled, we also got the assembly code equivalent for our Solidity source code. Now, what's the use of this?
+
+In Ethereum, we need to pay a cost for executing a program, specifically for executing a set of instructions. The cost for the transaction is the sum of all these costs. This cost for each instruction is calculated based on Assembly code, there is a fixed cost defined by the Ethereum community for each instruction, like for STOP is 0, ADD is 3, MUL is 5, and it goes on. The cost will vary according to the complexity of a particular instruction.
+
+Here is the [chart](https://docs.google.com/spreadsheets/d/1n6mRqkBz3iWcOlRem_mO09GtSKEKrAsfO7Frgx18pNU/edit#gid=0) of references prepared by the Ethereum community, this is also specified in [Ethereum Yellow Paper](https://ethereum.github.io/yellowpaper/paper.pdf).
