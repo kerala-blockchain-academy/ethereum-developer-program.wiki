@@ -57,3 +57,27 @@ Gas fees are usually represented in wei, the smallest denomination of Ether.
 ## Ether
 Ether (ETH) is the native currency of Ethereum. Ether is a metric unit that has different denominations. The smallest denomination or base unit is known as Wei. The denominations are named after the names of people who played important roles in the evolution of computer science and crypto-economics.
 
+## Ethereum Account
+An Ethereum account is an entity that can hold an ether balance, or send it to another account on the Ethereum blockchain network. There are two types of Ethereum accounts: Externally Owned Accounts (EOAs) and Contract Accounts. An account is recorded in the blockchain state when it receives ether (ETH) or gets associated with a deployed contract code.  
+
+**Externally Owned Accounts  (EOA)**
+
+* EOA can be created at no cost.
+* Each EOA is controlled by a specific private key.
+* They have no code associated with them.
+* They can initiate a transaction- an ether transfer or contract execution.
+* Only ether transfer can occur between EOAs.
+
+**Contract Accounts**
+
+* Contract accounts can be created via a special Ethereum transaction which has an associated cost.
+* Contract accounts are controlled by contract code logic.
+* They can only send transactions in response to another transaction.
+* They have an associated code.
+* Contract code execution is triggered by transactions received from other contracts or externally owned accounts.
+
+Both account types can  
+
+* Receive, hold and send ETH and tokens.
+* Interact with deployed smart contracts.
+Ethereum contracts are live inside the Ethereum Virtual Machine, always executing a particular part of code when triggered by a transaction from an Externally Owned Account.
