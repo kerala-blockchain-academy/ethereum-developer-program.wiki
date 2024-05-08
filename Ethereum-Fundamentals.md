@@ -57,6 +57,16 @@ Gas fees are usually represented in wei, the smallest denomination of Ether.
 ## Ether
 Ether (ETH) is the native currency of Ethereum. Ether is a metric unit that has different denominations. The smallest denomination or base unit is known as Wei. The denominations are named after the names of people who played important roles in the evolution of computer science and crypto-economics.
 
+| Unit                | Wei Value  | Wei                               |
+| ------------------- | ---------- | --------------------------------- |
+| wei                 | 1 wei      | 1                                 |
+| Kwei (babbage)      | 1e3 wei    | 1,000                             |
+| Mwei (lovelace)     | 1e6 wei    | 1,000,000                         |
+| Gwei (shannon)      | 1e9 wei    | 1,000,000,000                     |
+| microether (szabo)  | 1e12 wei   | 1,000,000,000,000                 |
+| milliether (finney) | 1e15 wei   | 1,000,000,000,000,000             |
+| ether               | 1e18 wei   | 1,000,000,000,000,000,000         |
+
 ## Ethereum Account
 An Ethereum account is an entity that can hold an ether balance, or send it to another account on the Ethereum blockchain network. There are two types of Ethereum accounts: Externally Owned Accounts (EOAs) and Contract Accounts. An account is recorded in the blockchain state when it receives ether (ETH) or gets associated with a deployed contract code.  
 
