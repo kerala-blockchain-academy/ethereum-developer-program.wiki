@@ -120,3 +120,45 @@ contract cert {
       }
 }
 ```
+
+# Run an Ethereum Simulation
+
+Now that we have written our contract and designed our front end, the next step is to compile and deploy the contract.
+
+The next step is to run a simulated Ethereum node, which you can run using the '**Hardhat**' framework.
+
+For that, we first initialize a 'Node.js' project.
+
+```sh
+npm init
+```
+
+Install Hardhat.
+
+```sh
+npm install -D hardhat
+```
+
+Initialize a Hardhat project afterwards
+
+```sh
+npx hardhat init
+```
+
+Choose the option '**Create an empty hardhat.config.js**'. This will create a '**hardhat.config.js**' file in the root folder. Now run the Hardhat node simulation.
+
+```sh
+npx hardhat node
+```
+
+This will start our development node with twenty pre-funded accounts each having 10000 Test ETH.
+
+# Compile and Deploy the Contract
+
+Now open the Remix IDE.
+
+* Compile the contract.
+* Connect to the Hardhat node client using the '**Hardhat Provider**' in Remix IDE and deploy the contract.
+* Issue and retrieve certificates using the deployed instance.
+
+_**Note**: Details on how to use Remix can be found in the Remix IDE unit._
