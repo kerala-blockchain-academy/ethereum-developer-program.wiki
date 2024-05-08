@@ -2,7 +2,7 @@
 
 Ethereum is renowned as the world's first programmable blockchain that utilizes blockchain technology to sustain a decentralized network. Within its framework, Ethereum securely stores computer code vital for enabling tamper-proof applications.
 
-![](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/ewc.png?raw=true)
+![](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/1-ewc.png?raw=true)
 
 
 Ethereum World Computer denotes the blockchain network formed by connecting the individual nodes spread across the globe. The blockchain ledger is equipped to store smart contracts (computer programs). Whenever a smart contract is deployed (installed on the blockchain), each node in the network also gets a copy of the smart contract. If someone tries to invoke a function in the smart contract, this information is passed to all the nodes in the network. Each node can independently execute the function with the given input in their local copy of the smart contract and verify the result. The function invocations and their results are recorded as transactions on the blockchain ledger. 
@@ -33,6 +33,8 @@ To ensure the above properties, it is critical for a contract to be kept isolate
 
 The Ethereum Virtual Machine (EVM) is the runtime environment for smart contracts in Ethereum. It provides an execution platform for smart contracts and facilitates interactions with the Ethereum network. The EVM is implemented as a sandboxed environment, thereby allowing the execution of smart contracts in a deterministic and isolated setup.
 Ethereum is much beyond a decentralized ledger, it's a transaction-based state machine. The state can be defined as the value of the parameters of a system at a specific time. Ethereum’s world state is represented by the status of all the accounts, represented as a mapping of Ethereum addresses (160-bit values) to accounts. Any network participant can initiate a transaction which may cause a state change. The other participants of the Ethereum network verify, validate and execute the transaction and finally, this state change is committed and propagated throughout the entire network. The world state is persistent. Ethereum also has a violatile machine state, which may vary from block to block according to a set of rules defined by EVM.
+
+![](https://raw.githubusercontent.com/ananthanir/ethereum-developer-program/a08037bd48b290183ba7458efd9ecfc53f411dd3/assets/images/chapter-1/2-evm-architecure%20.svg?token=AGEM5IDGTKS2DK724XTC6WTGHNICK)
 
 The data elements in EVM are
 * A virtual ROM which is immutable for storing the EVM code- the binary equivalent of Ethereum smart contracts.
@@ -94,6 +96,8 @@ Ethereum contracts are live inside the Ethereum Virtual Machine, always executin
 
 ### Address Generation
 
+![](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/3-account-generation.png?raw=true)
+
 In the case of externally owned accounts, the address is derived from the [public key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm), which is, in turn, derived from the [private key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm). The public key is similar to a bank account number, and the private key is similar to the secret PIN. The private key provides access to the account the same way a secret PIN does for the bank account. Ethereum uses elliptic curve cryptography which is a type of public key (asymmetric) cryptography to create the public-private key pair. A private key is just a randomly picked 256-bit number. The public key is calculated from the private key using elliptic curve multiplication, a function which is practically irreversible. EOA addresses are derived from the last 20 bytes of the Keccak-256 hash of the public key. EOAs are also termed user accounts, as these are controlled by users who own the private key.
 
 The address of contract accounts are derived from the sender’s address (who has deployed the contract) and the nonce value associated with the sender address.
@@ -104,6 +108,8 @@ Ethereum accounts have four fields
 * **balance ** - the amount of Ether owned by the address, which is always specified in Wei. Wei is the smallest denomination of Ether (ETH). And 1e+18 wei is one Ether.
 * **codeHash ** - refers to the hash of the code associated with an account in the Ethereum Virtual Machine. Contract accounts are the ones that have value in the codeHash field. Once assigned, this value cannot be changed. The codeHash value for externally owned accounts is the hash of an empty string.
 * **storageRoot ** -  The 256-bit hash of the root node of a [Merkle Patricia Trie](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490), a structure used to represent the account storage.
+
+![](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/4-world-state.png?raw=true)
 
 # Consensus
 The consensus mechanism is the core of any blockchain system. It defines the rules by which the participants agree on the same copy of the ledger. Prior to the Merge, Ethereum was running on proof of work consensus. The first phase of the Serenity upgrade established the Beacon chain as a separate blockchain that runs on Proof of Stake consensus. Ethereum switched its consensus mechanism from proof of work to proof of stake once the merge was complete on September 15, 2022. Under the proof of stake consensus, a group of validators is responsible for creating blocks.
@@ -117,9 +123,13 @@ The Beacon Chain is the consensus engine of Ethereum, the part that coordinates 
 One can become a validator by depositing 32 ETH using a specific transaction in the deposit contract in the Ethereum mainnet. Every time a valid deposit occurs, an event is triggered. The beacon chain references this event log. Once the deposit is made and detected by the nodes, the validator is activated. The validators are responsible for creating new blocks (block proposer) and voting on a proposed block (committee).
 Validators are rewarded for honest behaviour and also penalized for dishonest behaviour. The rewards and penalties are decided based on the specific scenario. Accordingly, each validator’s deposit rises and falls with rewards and penalties.
 
+![](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/5-validator-lifecycle.png?raw=true)
+
 **Proof of Stake (PoS)**
 
 Time is divided into epochs, which are further subdivided into 32 slots of 12 seconds each. Before the start of an epoch, each slot is assigned a validator as a block proposer, and a specific group of validators(minimum 128) is called a committee. A validator can only be in one committee per epoch. There can also be more than one committee per slot. All the committees must be of the same size.
+
+![](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/6-eth2.0-proof-of-stake.png?raw=true)
 
 During each slot, its block proposer will select a block to append to the existing chain, and the committee will vote to add this to the main chain. These votes are termed attestations and are weighted by the validator’s deposit. The validators broadcast their votes, and a block that gets a two-thirds majority of validator votes is accepted.
 
@@ -134,6 +144,8 @@ The blocks are strictly ordered inorder to maintain the transaction history. Eve
 Ethereum uses multiple[ Merkle Patricia Tries](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490) to represent actual data corresponding to its state and transactions. The Keccak-256 [hash](https://kbaiiitmk.medium.com/hash-function-the-heart-of-blockchain-fa35e90e0bc1) of root of these trie structures are inserted in the blocks.
 
 Below is the current structure of Ethereum block.
+
+![](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/7-ethereum-block-structure.png?raw=true)
 
 **Fields in a block**  
 
@@ -194,6 +206,8 @@ Any state-changing transaction should be broadcasted to the Ethereum network to 
 ### Transaction Structure
 
 A basic Ethereum transaction has the following attributes.
+
+![](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/8-ethereum-tx-structure.png?raw=true)
 
 * **Nonce**:  Nonce in a transaction is a sequence number of transactions from an Ethereum account.
 * **gasLimit**: It is the maximum amount of gas user is happy to spend on a specific transaction. 
