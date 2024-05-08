@@ -101,9 +101,9 @@ The address of contract accounts are derived from the sender’s address (who ha
 Ethereum accounts have four fields  
 
 * **nonce** - is a counter used to keep track of the number of transactions sent from a particular account address. This ensures that transactions are only processed once. In the case of a contract account, this value keeps track of the number of contracts created by the account.
-* **balance **- the amount of Ether owned by the address, which is always specified in Wei. Wei is the smallest denomination of Ether (ETH). And 1e+18 wei is one Ether.
-* **codeHash **- refers to the hash of the code associated with an account in the Ethereum Virtual Machine. Contract accounts are the ones that have value in the codeHash field. Once assigned, this value cannot be changed. The codeHash value for externally owned accounts is the hash of an empty string.
-* **storageRoot **-  The 256-bit hash of the root node of a [Merkle Patricia Trie](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490), a structure used to represent the account storage.
+* **balance ** - the amount of Ether owned by the address, which is always specified in Wei. Wei is the smallest denomination of Ether (ETH). And 1e+18 wei is one Ether.
+* **codeHash ** - refers to the hash of the code associated with an account in the Ethereum Virtual Machine. Contract accounts are the ones that have value in the codeHash field. Once assigned, this value cannot be changed. The codeHash value for externally owned accounts is the hash of an empty string.
+* **storageRoot ** -  The 256-bit hash of the root node of a [Merkle Patricia Trie](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490), a structure used to represent the account storage.
 
 # Consensus
 The consensus mechanism is the core of any blockchain system. It defines the rules by which the participants agree on the same copy of the ledger. Prior to the Merge, Ethereum was running on proof of work consensus. The first phase of the Serenity upgrade established the Beacon chain as a separate blockchain that runs on Proof of Stake consensus. Ethereum switched its consensus mechanism from proof of work to proof of stake once the merge was complete on September 15, 2022. Under the proof of stake consensus, a group of validators is responsible for creating blocks.
