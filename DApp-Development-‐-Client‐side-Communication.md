@@ -149,3 +149,228 @@ function App() {
 export default App
 ```
 
+# Adding Smart Contract Interaction
+
+First, we need to import the deployed contract's ABI and Contract Address. The easiest way is to copy the Hardhat artifacts and paste them inside the client src folder.
+
+```js
+import { contractAddress } from "./deployed_addresses.json";
+
+import { abi } from "./Cert.json";
+```
+
+We must also import the Contract class from ethers to create contract instances.
+
+```js
+import { Contract,  BrowserProvider } from "ethers";
+```
+
+Now, we will update the `handleSubmit` function to issue the certificate for the data we acquired.
+
+```js
+const handleSubmit = async (event) => {
+    event.preventDefault();
+    console.log(formData);
+
+    const signer = await provider.getSigner()
+    const instance = new Contract(contractAddress, abi, signer)
+
+    const trx = await instance.issue(formData.id, formData.name, formData.course, formData.grade, formData.date)
+    console.log('Transaction Hash:', trx.hash)
+
+    resetForm();
+};
+```
+
+MetaMask will notify you that the transaction is successful if there are no errors.
+
+To retrieve the certificate data, we have to define two states first. One is to hold our query ID, and the other is to hold the retrieved data.
+
+```js
+const [queryID, setQueryID] = useState(0)
+const [output, setOutput] = useState()
+```
+
+Now, let's have an input element to set the query ID from the user.
+
+```jsx
+<label htmlFor="queryID">Query ID:</label>
+<input
+    type="number"
+    id="queryID"
+    name="queryID"
+    value={queryID}
+    onChange={(e) => setQueryID(e.target.value)}
+/>
+```
+
+Let's have a function `getCertificate`, which will retrieve the certificate data corresponding to an ID and store it in the output.
+
+```js
+const getCertificate = async () => {
+    const signer = await provider.getSigner()
+    const instance = new Contract(contractAddress, abi, signer)
+
+    const result = await instance.retrieve(queryID)
+    if (result) {
+      setOutput(result)
+    }
+}
+```
+
+We must assign this function to a button and add another element to display the results.
+
+```jsx
+<div>
+    <button onClick={getValue}> Get Certificate </button>
+    <p>{output}</p>
+</div>
+```
+
+That's all for the client-side application. Here's the final code.
+
+```jsx
+import { useState } from 'react'
+import { Contract,  BrowserProvider } from "ethers";
+import { contractAddress } from "./deployed_addresses.json";
+import { abi } from "./Cert.json";
+
+function App() {
+
+  const [output, setOutput] = useState()
+  const [queryI, setQueryID] = useState(0)
+
+  const [formData, setFormData] = useState({
+    id: 0,
+    name: '',
+    course: '',
+    grade: '',
+    date: '',
+  });
+
+  const provider = new BrowserProvider(window.ethereum)
+
+  async function connectMetaMask() {
+    const signer = await provider.getSigner()
+
+    alert(`Successfully Connected ${signer.address}`)
+  }
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((prevState) => ({ ...prevState, [name]: value }));
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    console.log(formData);
+
+    const signer = await provider.getSigner()
+    const instance = new Contract(contractAddress, abi, signer)
+
+    const trx = await instance.issue(formData.id, formData.name, formData.course, formData.grade, formData.date)
+    console.log('Transaction Hash:', trx.hash)
+
+    resetForm();
+  };
+
+  const resetForm = () => {
+    setFormData({ id: 0, name: '', course: '', grade: '', date: '' });
+  };
+
+  const getCertificate = async () => {
+    const signer = await provider.getSigner()
+    const instance = new Contract(contractAddress, abi, signer)
+
+    const result = await instance.Certificates(queryID)
+    if (result) {
+      setOutput(result)
+    }
+  }
+
+  return (
+    <div>
+      <button onClick={connectMetaMask}>Connect MetaMask</button>
+    <form onSubmit={handleSubmit}>
+      <div>
+        <label htmlFor="id">ID:</label>
+        <input
+          type="number"
+          id="id"
+          name="id"
+          value={formData.id}
+          onChange={handleChange}
+        />
+      </div>
+      <div>
+        <label htmlFor="name">Name:</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value={formData.name}
+          onChange={handleChange}
+        />
+      </div>
+      <div>
+        <label htmlFor="course">Course:</label>
+        <input
+          type="text"
+          id="course"
+          name="course"
+          value={formData.course}
+          onChange={handleChange}
+        />
+      </div>
+      <div>
+        <label htmlFor="grade">Grade:</label>
+        <input
+          type="text"
+          id="grade"
+          name="grade"
+          value={formData.grade}
+          onChange={handleChange}
+        />
+      </div>
+      <div>
+        <label htmlFor="date">Date:</label>
+        <input
+          type="date"
+          id="date"
+          name="date"
+          value={formData.date}
+          onChange={handleChange}
+        />
+      </div>
+      <div>
+        <button type="submit">Submit</button>
+        <button type="button" onClick={resetForm}>
+          Reset
+        </button>
+      </div>
+    </form>
+    <br />
+    <br />
+    <div>
+        <label htmlFor="queryID">Query ID:</label>
+        <input
+          type="number"
+          id="queryID"
+          name="queryID"
+          value={queryID}
+          onChange={(e) => setQueryID(e.target.value)}
+        />
+      </div>
+    <button
+        onClick={getCertificate}
+      >
+        Get
+      </button>
+      <p>{output}</p>
+    </div>
+  );
+}
+
+export default App
+```
