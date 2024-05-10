@@ -14,6 +14,8 @@ To boilerplate a simple Vite project. Follow the given commands.
 npm create vite@latest
 ```
 
+Select **React** for the framework and **JavaScript** for the variant. The project name can be anything.
+
 Install Ethers.js.
 
 ```sh
