@@ -115,3 +115,11 @@ router.get("/fetch", async (req, res) => {
   }
 });
 ```
+
+To get the certificate corresponding to an ID, we must specify that in the URL.
+
+```sh
+curl http://127.0.0.1:8080/fetch?id=101
+```
+
+If everything works fine, then we have successfully created a server-side application to communicate our deployed smart contract in the blockchain.
