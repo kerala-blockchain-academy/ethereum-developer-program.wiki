@@ -157,3 +157,33 @@ Afterwards, we define our route handler. Let's take a look at the different para
 * `latest` - The very last block
 * `address` - Contract address.
 * `topics` - Think of topics as searchable tags for your event logs, allowing you to pinpoint relevant events without sifting through all event data.
+
+Event logs have variables of type `BigInt`. At the moment, we cannot JSON serialize these variables. So, we add this tweak to convert all BigInt values to strings and send them through JSON.
+
+```js
+BigInt.prototype.toJSON = function () {
+  return this.toString();
+};
+```
+
+For the `getLogs` function, we must pass in the range of the blocks we're querying. Here, we are simply querying from the first block to the latest. However, we can limit the range as we want. Then, we pass the contract address and topic. As you see, the property `topics` accepts an array. We will further utilize this later.
+
+Finally, we parse the returned `logs` in a `then` block using the `interface` and push it to an array we defined above. Then, we send the array as the response.
+
+```js
+await provider.getLogs({ fromBlock: 0, toBlock: "latest", address: details["CertModule#Cert"], topics: [eventTopic], })
+.then((logs) => {
+  logs.forEach((log) => {
+    eventlogs.push(iface.parseLog(log));
+  });
+});
+
+res.json(eventlogs);
+```
+
+Start/restart the server. Use curl/Postman to send a 'GET' to '/events' route.
+
+```sh
+curl http://127.0.0.1:8080/events
+```
+
