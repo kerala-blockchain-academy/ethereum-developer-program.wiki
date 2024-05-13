@@ -9,7 +9,7 @@ An **event** is an inheritable part of a smart contract. It stores the arguments
 Let us see how we can use Ethers to listen to our contract events. Here, we will use the previous Dapp to generate certificates on the blockchain. Let us go through the steps to get the overall idea for this exercise:
 
 1. Add an Event to the Contract.
-2. Querying Events.
+2. Querying Past Events.
 
 ## Add an Event to the Contract
 
@@ -55,6 +55,7 @@ contract Cert {
         string memory _date
     ) public onlyAdmin {
         Certificates[_id] = Certificate(_name, _course, _grade, _date);
+
         // Event emission
         emit Issued(_course, _id, _grade);
     }
@@ -78,3 +79,81 @@ Deploy the compiled contract to the simulated Ethereum network using the followi
 ```sh
 npx hardhat ignition deploy ./ignition/modules/Cert.js --network local
 ```
+
+## Querying Past Events
+
+Now that our contract is set up and deployed, we can start listening to events related to the smart contract. To do so, let's create a new file named '**events.js**' in the '**routes**' folder.
+
+To retrieve a smart contract's past events, we can use a method named `getLogs` from the `ethers`. We can call this method directly from the `provider` object. Copy and paste the code below into '**events.js**'.
+
+```js
+import { Router } from "express";
+import { id, Interface, JsonRpcProvider } from "ethers";
+import details from "../lib/deployed_addresses.json" assert { type: "json" };
+import Cert from "../lib/Cert.json" assert { type: "json" };
+const router = Router();
+
+const provider = new JsonRpcProvider("http://127.0.0.1:8545");
+const eventTopic = id("Issued(string,uint256,string)");
+const iface = new Interface(Cert.abi);
+
+router.get("/", async (req, res) => {
+    let eventlogs = [];
+
+    BigInt.prototype.toJSON = function () {
+        return this.toString();
+    };
+
+    await provider
+        .getLogs({
+            fromBlock: "earliest",
+            toBlock: "latest",
+            address: details["CertModule#Cert"],
+            topics: [eventTopic],
+        })
+        .then((logs) => {
+            logs.forEach((log) => {
+                eventlogs.push(iface.parseLog(log));
+            });
+        });
+
+    res.json(eventlogs);
+});
+
+export default router;
+```
+
+Edit the '**app.js**' file to configure the new handler.
+
+```js
+import eventsRouter from "./routes/events.js";
+app.use("/events", eventsRouter);
+```
+
+Let's explain the code.
+
+First, we create a new provider object using `JsonRpcProvider` class.
+
+```js
+const provider = new JsonRpcProvider("http://127.0.0.1:8545");
+```
+
+To query an event, we need to convert the event definition to a hex value and use it as a '**topic**' for the query. For the conversion, we can use a function `id` from Ethers, which is used to compute a 32-byte identifier.
+
+```js
+const eventTopic = id("Issued(string,uint256,string)");
+```
+
+Now, we need the `abi` to create an interface for parsing the logs to a readable format.
+
+```js
+const iface = new Interface(Cert.abi);
+```
+
+Afterwards, we define our route handler. Let's take a look at the different parameters.
+
+* `fromBlock` & `toBlock` - These are used to specify the query range of the event, the starting block, and the ending blocks, respectively. The input can be the block number or one of the following:
+* `earliest` - The very first block
+* `latest` - The very last block
+* `address` - Contract address.
+* `topics` - Think of topics as searchable tags for your event logs, allowing you to pinpoint relevant events without sifting through all event data.
