@@ -248,7 +248,7 @@ Finally, we write a self-executing anonymous function that listens to the contra
          console.log("id:", id);
          console.log("grade:", grade);
          console.log("event:", event);
-         console.log("***********************");
+         console.log("************************");
     });
 })();
 ```
