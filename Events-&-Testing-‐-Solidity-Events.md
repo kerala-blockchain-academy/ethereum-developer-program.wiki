@@ -217,3 +217,40 @@ await provider
         });
     });
 ```
+
+Now, instead of querying all `Issued` events from the contract, we can narrow it down to specific courses.
+
+# Concurrent Event Listener
+
+We must establish a **WebSocket** connection with the blockchain to query the events in real-time.
+
+So instead of importing `JsonRpcProvider`, we need `WebSocketProvider` from `ethers`. Create a new file, '**event-listener.js**', and let's update it further.
+
+```js
+const wsprovider = new WebSocketProvider("ws://127.0.0.1:8545");
+```
+
+Create a `wallet` from the provider and a contract instance.
+
+```js
+const wallet = new Wallet("<your-private-key>", wsprovider);
+const instance = new Contract(contractAddress, abi, wallet);
+```
+
+Finally, we write a self-executing anonymous function that listens to the contract instance for our event `Issued` and logs the events in the console whenever it occurs.
+
+```js
+(() => {
+  console.log("Listening for Issue Events...");
+  instance.on("Issued", (course, id, grade, event) => {
+         console.log("**** EVENT OCCURRED ****");
+         console.log("course:", course);
+         console.log("id:", id);
+         console.log("grade:", grade);
+         console.log("event:", event);
+         console.log("***********************");
+    });
+})();
+```
+
+We can listen to events concurrently using the `on` function on the contract instance. The function accepts the event's name as its first argument, followed by the arguments of the `event` and the entire `event` itself. We can use `console.log` to view all these values.
