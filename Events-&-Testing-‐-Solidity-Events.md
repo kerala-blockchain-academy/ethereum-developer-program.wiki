@@ -254,3 +254,9 @@ Finally, we write a self-executing anonymous function that listens to the contra
 ```
 
 We can listen to events concurrently using the `on` function on the contract instance. The function accepts the event's name as its first argument, followed by the arguments of the `event` and the entire `event` itself. We can use `console.log` to view all these values.
+
+Execute the file using Node.js.
+
+```sh
+node ./event-listener.js
+```
