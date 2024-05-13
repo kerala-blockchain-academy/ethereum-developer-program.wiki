@@ -181,9 +181,39 @@ await provider.getLogs({ fromBlock: 0, toBlock: "latest", address: details["Cert
 res.json(eventlogs);
 ```
 
-Start/restart the server. Use curl/Postman to send a 'GET' to '/events' route.
+Start/restart the server. Use cURL/Postman to send a 'GET' request to '/events' route.
 
 ```sh
 curl http://127.0.0.1:8080/events
 ```
 
+# Querying Specific Events
+
+Let's customize our event querying a little bit more. First, add `indexed` modifier to the `course` in the `event` definition. This will store the parameter as a `topic`.
+
+```solidity
+event Issued(string indexed course, uint256 id, string grade);
+```
+
+We need to update our logic from the previous chapter to incorporate the new change. First, we must convert the desired course to hex format to use it as a topic.
+
+```js
+const courseTopic = id("Ethereum Developer Program");
+```
+
+Then add `courseTopic` to `topics` array inside `getLogs` as argument along the event topic.
+
+```js
+await provider
+    .getLogs({
+        fromBlock: "earliest",
+        toBlock: "latest",
+        address: details["CertModule#Cert"],
+        topics: [eventTopic, courseTopic],
+    })
+    .then((logs) => {
+        logs.forEach((log) => {
+            eventlogs.push(iface.parseLog(log));
+        });
+    });
+```
