@@ -220,7 +220,7 @@ await provider
 
 Now, instead of querying all `Issued` events from the contract, we can narrow it down to specific courses.
 
-# Concurrent Event Listener
+# Listening Events Concurrently
 
 We must establish a **WebSocket** connection with the blockchain to query the events in real-time.
 
