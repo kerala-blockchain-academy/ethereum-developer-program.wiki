@@ -28,6 +28,8 @@ Initially, we need to create a web application. Here, we use '**React + Vite**'.
 npm create vite@latest
 ```
 
+Choose 'React' and 'JavaScript'.
+
 Install WalletConnect `web3modal` SDK and `ethers`.
 
 ```sh
@@ -108,24 +110,24 @@ Now, choose an option. If you select '**WalletConnect**', scan the QR code to co
 `ethers` provides a utility to leverage a signing mechanism for the app. First, import `useWeb3ModalProvider` from `@web3modal/ethers/react` and use the `walletProvider` from it.
 
 ```js
-import { useWeb3ModalProvider } from '@web3modal/ethers/react';
-const { walletProvider } = useWeb3ModalProvider();
+import { useWeb3ModalProvider } from '@web3modal/ethers/react'
+const { walletProvider } = useWeb3ModalProvider()
 ```
 
 Then, we import the `BrowserProvider` class from `ethers` to create a connection object by passing in the `walletProvider`.
 
 ```js
-const provider = new BrowserProvider(walletProvider);
+const provider = new BrowserProvider(walletProvider)
 ```
 
-After that, we fetch a `signer` from the given provider and ask them to 'sign a message'. This message could be any string. What we get in return is a 'signature' signed by the account's private key, which is a hex value. This hex value depends on the message and the private key of the account, meaning the signature is unique for each individual. By storing the signature, we can authenticate the user without needing a username-password pair.
+After that, we fetch a `signer` from the given provider and ask them to 'sign a message'. This message could be any string. What we get in return is a 'signature' signed by the account's private key, which is a hex value. This hex value depends on the message and the account's private key, meaning the signature is unique for each individual. By storing the signature, we can authenticate the user without needing a username-password pair.
 
 ```js
-const signature = await signer?.signMessage('Welcome to Certificate DApp. Kindly sign this message for verification.');
-console.log(signature);
+const signature = await signer?.signMessage('Welcome to Certificate DApp. Kindly sign this message for verification.')
+console.log(signature)
 ```
 
-We will wrap this logic into a function and assign it to a button. So the final code is as follows.
+We will wrap this logic into a function and assign it to a button. The final code will be as follows.
 
 ```jsx
 import { BrowserProvider } from 'ethers'
