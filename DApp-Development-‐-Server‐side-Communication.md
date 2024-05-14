@@ -10,9 +10,9 @@ We have developed a CLI tool to create a boilerplate Express project. Simply run
 npx @aka-demy/create-express-app@latest
 ```
 
-We don't want to complicate our first application, so give a name similar to 'certificate-app' and choose 'JavaScript' as the language; since we don't want any UI provided by Express itself, choose None for the template. For the package manager, you can choose your preference.
+We don't want to complicate our first application, so give it a name similar to 'certificate-app' and choose 'JavaScript' as the language. Since we don't want any UI provided by Express itself, choose 'None' for the template. You can choose your preference for the package manager.
 
-The CLI will install all the application's dependencies. All we need to do next is run the script below.
+The CLI will install all the application's dependencies. To continue, we need only run the script below.
 
 ```sh
 npm run dev
@@ -20,7 +20,7 @@ npm run dev
 
 We can see the application is `Listening on port 8080..`
 
-We can test our APIs using tools like **cURL** or **Postman**. Let's what happens next.
+We can test our APIs using tools like **cURL** or **Postman**. Let's see what happens next.
 
 ```sh
 curl http://127.0.0.1:8080
@@ -28,21 +28,21 @@ curl http://127.0.0.1:8080
 
 # Adding Ethers
 
-Our APIs work fine now, but we need them to communicate with our deployed smart contract. We are using Ethers, a popular library for smart contract interaction written for JavaScript-based applications. First, we need to install it.
+Our APIs work fine now, but we need them to communicate with our deployed smart contract. We use **Ethers**, a popular library for smart contract interaction written for JavaScript-based applications. First, we need to install it.
 
 ```sh
 npm install ethers
 ```
 
-Next, we need to create a file named instance.js or something similar inside the src folder.
+Next, we must create a file named '**instance.js**' or something similar inside the src folder.
 
-Import Contract and JsonRpcProvider classes from ethers. JsonRpcProvider is used for creating a connection object with our blockchain while Contract is used for creating a contract instance for the interaction.
+Import the `Contract` and `JsonRpcProvider` classes from `ethers`. `JsonRpcProvider` creates a connection object with our blockchain, while `Contract` creates a contract instance for the interaction.
 
 ```js
 import { Contract, JsonRpcProvider } from "ethers";
 ```
 
-But in order to create a contract instance, we require three things: the contract's ABI, the contract address, and the signer/ wallet to sign the transactions initiated by the application. For ABI and contract address, we can use the artifacts from Hardhat.
+However, to create a contract instance, we require the contract's ABI, the contract address, and the signer/wallet to sign the transactions initiated by the application. For the ABI and contract address, we can use the artifacts from **Hardhat**.
 
 ```js
 import details from "./deployed_addresses.json" assert { type: "json" };
@@ -50,7 +50,7 @@ import details from "./deployed_addresses.json" assert { type: "json" };
 import Cert from "./Cert.json" assert { type: "json" };
 ```
 
-Then, we establish a connection with the blockchain by passing the IP and port used by the Hardhat simulation (assuming default values here). Since all the accounts in the Hardhat snode are unlocked by default, we use the getSigner function from the provider object instead of creating a Wallet object. However, for a public chain, creating a Wallet object is mandatory. getSigner returns the first unlocked account in the simulation.
+Then, we establish a connection with the blockchain by passing the `IP` and `port` used by the Hardhat simulation (assuming default values here). Since all the accounts in the Hardhat node are unlocked by default, we use the `getSigner` function from the `provider` object instead of creating a `Wallet` object. However, creating a `Wallet` object is mandatory for a public chain. `getSigner` returns the first unlocked account in the simulation.
 
 ```js
 const provider = new JsonRpcProvider("http://127.0.0.1:8545");
@@ -60,10 +60,10 @@ const signer = await provider.getSigner();
 OR
 
 ```js
-const wallet = new Wallet('<PRIVATE_KEY>', provider);
+const wallet = new Wallet('<your-private-key>', provider);
 ```
 
-Finally, we can create the instance. However, we also have to export it to access it in the routes.
+Finally, we can create the instance. However, we must also export it to access it in the routes.
 
 ```js
 export const instance = new Contract(details["CertModule#Cert"],  Cert.abi, signer);
@@ -71,7 +71,7 @@ export const instance = new Contract(details["CertModule#Cert"],  Cert.abi, sign
 
 # Updating Routes for Smart Contract Interaction
 
-We are going to add two route handlers in '**src/routes/index.js**'.
+We will add two route handlers in '**src/routes/index.js**'.
 
 But first, we need to import our contract instance.
 
@@ -80,7 +80,7 @@ import { instance } from "../instance.js";
 ```
 After we create a route '**/issue**' for writing the data, we use the **HTTP/POST** method for this route. The data can be sent via the request body.
 
-As a precaution, we are going to wrap the logic inside our router in a `try...catch` block. Calling the `issue` function from the smart contract will return a transaction as a write operation. We are both logging and sending the transaction as the response.
+As a precaution, we will wrap the logic inside our router in a `try...catch` block. Calling the `issue` function from the smart contract will return a transaction since it is a write operation. We are both logging and sending the transaction as the response.
 
 ```js
 router.post("/issue", async (req, res) => {
