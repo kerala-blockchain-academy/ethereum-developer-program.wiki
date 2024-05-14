@@ -100,3 +100,27 @@ Create a `button` inside the `return` statement, which utilizes the `open` funct
 ```jsx
 <button onClick={() => open()}>Connect</button>
 ```
+
+Now, choose an option. If you select '**WalletConnect**', scan the QR code to connect your wallet with our DApp. If we click the button again, we can see the connected account and provided network.
+
+# Signing with WalletConnect
+
+`ethers` provides a utility to leverage a signing mechanism for the app. First, import `useWeb3ModalProvider` from `@web3modal/ethers/react` and use the `walletProvider` from it.
+
+```js
+import { useWeb3ModalProvider } from '@web3modal/ethers/react';
+const { walletProvider } = useWeb3ModalProvider();
+```
+
+Then, we import the `BrowserProvider` class from `ethers` to create a connection object by passing in the `walletProvider`.
+
+```js
+const provider = new BrowserProvider(walletProvider);
+```
+
+After that, we fetch a `signer` from the given provider and ask them to 'sign a message'. This message could be any string. What we get in return is a 'signature' signed by the account's private key, which is a hex value. This hex value depends on the message and the private key of the account, meaning the signature is unique for each individual. By storing the signature, we can authenticate the user without needing a username-password pair.
+
+```js
+const signature = await signer?.signMessage('Welcome to Certificate DApp. Kindly sign this message for verification.');
+console.log(signature);
+```
