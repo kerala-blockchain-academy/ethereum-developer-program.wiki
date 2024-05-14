@@ -158,3 +158,5 @@ function App() {
 
 export default App
 ```
+
+When we click the '**Sign**' button, we must authenticate the connected wallet. After signing, we can view the signature by inspecting the browser console.
