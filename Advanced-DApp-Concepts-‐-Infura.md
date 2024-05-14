@@ -36,10 +36,31 @@ module.exports = {
       // See its defaults
     },
     infura: {
-      url: "<your-infura-API-key>",
+      url: "<your-infura-API-endpoint>",
       accounts: ["<your-private-key>"]
     },
   },
   solidity: "0.8.20",
 };
+```
+
+As for deploying the contract, we can simply run:
+
+```sh
+npx hardhat ignition deploy ignition/modules/Cert.js --network infura
+```
+
+## Integrating Infura in DApp
+
+To update our initial configuration in DApp, open the '**instance.js**' file in our server-side code and edit the provider and wallet declarations.
+
+```js
+const provider = new JsonRpcProvider("<your-infura-API-endpoint>");
+const wallet = new Wallet('<your-private-key>', provider);
+```
+
+Afterwards, run the application and see the changes yourself.
+
+```sh
+npm run dev
 ```
