@@ -19,3 +19,27 @@ Infura is an online service, so we must set up an account and get access to endp
 After you sign in, select the '**CREATE NEW API KEY**' button at the top right.
 
 In the '**All Endpoints**' tab, select the networks you wish to connect to and select '**SAVE CHANGES**'.
+
+To add the Infura endpoint to our **Hardhat** project, we simply need to edit the 'hardhat.config.js' file with the configuration for a new network.
+
+```js
+require("@nomicfoundation/hardhat-toolbox");
+
+/** @type import('hardhat/config').HardhatUserConfig */
+module.exports = {
+  defaultNetwork: "localhost",
+  networks: {
+    localhost: {
+      url: "http://127.0.0.1:8545"
+    },
+    hardhat: {
+      // See its defaults
+    },
+    infura: {
+      url: "<your-infura-API-key>",
+      accounts: ["<your-private-key>"]
+    },
+  },
+  solidity: "0.8.20",
+};
+```
