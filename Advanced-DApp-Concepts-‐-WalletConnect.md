@@ -145,22 +145,14 @@ function App() {
   }
   
   return (
-    <>
-            <button
-              onClick={() => open()}
-            >
-              <>
-                <span>Connect</span>
-              </>
-            </button>
-            <button
-              onClick={() => onSignMessage()}
-            >
-              <>
-                <span>Sign</span>
-              </>
-            </button>
-    </>
+      <div>
+        <button onClick={() => open()}>
+            <span>Connect</span>
+        </button>
+        <button onClick={() => onSignMessage()}>
+            <span>Sign</span>
+        </button>
+      </div>
   );
 }
 
