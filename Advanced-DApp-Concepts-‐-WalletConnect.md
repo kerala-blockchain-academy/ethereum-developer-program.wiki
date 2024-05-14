@@ -124,3 +124,45 @@ After that, we fetch a `signer` from the given provider and ask them to 'sign a 
 const signature = await signer?.signMessage('Welcome to Certificate DApp. Kindly sign this message for verification.');
 console.log(signature);
 ```
+
+We will wrap this logic into a function and assign it to a button. So the final code is as follows.
+
+```jsx
+import { BrowserProvider } from 'ethers'
+import { useWeb3Modal, useWeb3ModalProvider } from '@web3modal/ethers/react'
+
+function App() {
+  const { open } = useWeb3Modal()
+  const { walletProvider } = useWeb3ModalProvider()
+
+  const onSignMessage = async () => {
+    const provider = new BrowserProvider(walletProvider)
+    const signer = await provider.getSigner()
+    const signature = await signer?.signMessage(
+      'Welcome to Certificate DApp. Kindly sign this message for verification.'
+    );
+    console.log(signature);
+  }
+  
+  return (
+    <>
+            <button
+              onClick={() => open()}
+            >
+              <>
+                <span>Connect</span>
+              </>
+            </button>
+            <button
+              onClick={() => onSignMessage()}
+            >
+              <>
+                <span>Sign</span>
+              </>
+            </button>
+    </>
+  );
+}
+
+export default App
+```
