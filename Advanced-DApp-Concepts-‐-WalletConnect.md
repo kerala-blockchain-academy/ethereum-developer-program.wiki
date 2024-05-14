@@ -52,7 +52,7 @@ const mainnet = {
 // 3. Create a metadata object
 const metadata = {
   name: '<your-dapp-name>',
-  description: '<your-dapp-description>,
+  description: '<your-dapp-description>',
   url: '<your-dapp-url>', // origin must match your domain & subdomain
   icons: ['<your-dapp-icons-url>']
 }
@@ -77,4 +77,26 @@ createWeb3Modal({
   projectId,
   enableAnalytics: true // Optional - defaults to your Cloud configuration
 })
+```
+
+# Connecting Wallet with DApp
+
+To create a Web3Modal, we first need to import `useWeb3Modal`, `useWeb3ModalProvider` from `@web3modal/ethers/react` and `BrowserProvider` from `ethers` in '**App.jsx**'.
+
+```js
+import { BrowserProvider } from 'ethers'
+import { useWeb3Modal, useWeb3ModalProvider } from '@web3modal/ethers/react'
+```
+
+Inside the `App()` function, define two utilities from the aforementioned packages.
+
+```js
+const { open } = useWeb3Modal()
+const { walletProvider } = useWeb3ModalProvider()
+```
+
+Create a `button` inside the `return` statement, which utilizes the `open` function. Clicking the `button` will open the WalletConnect modal for connection (as the name suggests). 
+
+```jsx
+<button onClick={() => open()}>Connect</button>
 ```
