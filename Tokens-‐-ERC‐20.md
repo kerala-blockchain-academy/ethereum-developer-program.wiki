@@ -128,7 +128,7 @@ constructor (string memory name, string memory symbol, uint8 decimal) public {
 
 Next, let us go through the functions used in the ERC-20 contract implementation.
 
-### totalSupply
+### `totalSupply`
 
 This function returns the number of tokens in existence.
 
@@ -138,7 +138,7 @@ function totalSupply() override public view returns (uint256) {
 }
 ```
 
-### balanceOf
+### `balanceOf`
 
 It returns the number of tokens owned by an account.
 
@@ -148,7 +148,7 @@ function balanceOf(address owner) override public view returns (uint256) {
 }
 ```
 
-### allowance
+### `allowance`
 
 The allowance function returns no. of tokens that the spender allowed to spend on behalf of the owner with transferFrom.
 
@@ -158,7 +158,7 @@ function allowance(address owner, address spender) override public view returns 
 }
 ```
 
-### transfer
+### `transfer`
 
 This function transfer tokens from the caller's address to the recipient's address. It returns a boolean value indicating that function execution succeeded.
 
@@ -171,7 +171,7 @@ function transfer(address to, uint256 value) override public returns (bool) {
     return true;
  }
 
-### approve
+### `approve`
 
 It sets a specific amount of tokens as the allowance of spender over the caller's tokens. Returns true/false value indicating the operation succeeded.
 
@@ -186,7 +186,7 @@ function approve(address spender, uint256 value) override public returns (bool) 
 }
 ```
 
-### transferFrom
+### `transferFrom`
 
 This function transfers the number of tokens from sender to receiver using the allowance mechanism. Amount of tokens from the caller's allowance.
 
@@ -205,7 +205,7 @@ function transferFrom(address from, address to, uint256 value) override public r
 }
 ```
 
-### increaseAllowance
+### `increaseAllowance`
 
 This function allows, increasing the allowance granted to the spender by the caller.
 
@@ -220,7 +220,7 @@ function increaseAllowance( address spender, uint256 addedValue) public returns 
 }
 ```
 
-### decreaseAllowance
+### `decreaseAllowance`
 
 This function allows, decreasing the allowance granted to the spender by the caller.
 
@@ -233,7 +233,7 @@ function decreaseAllowance(address spender, uint256 subtractedValue) public retu
     return true;
 }
 
-### _mint
+### `_mint`
 
 This function allows the creation of new tokens and assigns them to the account, increasing the total supply.
 
@@ -246,7 +246,7 @@ function _mint(address account, uint256 amount) internal {
 }
 ```
 
-### _burn
+### `_burn`
 
 If you want to destroy a specific amount of tokens from an account, you can use this function. It will reduce the total supply.
 
@@ -260,7 +260,7 @@ function _burn(address account, uint256 amount) internal {
 }
 ```
 
-### _burnFrom
+### `_burnFrom`
 
 Destroy a number of tokens from the account and the amount is deducted from the caller's allowance.
 
