@@ -60,3 +60,215 @@ Optional
 * Token Name
 * Symbol
 * Decimal (up to 18)
+
+## ERC-20 Contract
+
+Now let us take a look at the implementation of ERC-20 by OpenZeppelin. Let us start with the interface which defines the ERC-20 standard.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.1;
+
+interface IERC20 {
+    function totalSupply() external view returns (uint256);
+    function balanceOf(address who) external view returns (uint256);
+
+    function allowance(address owner, address spender) external view returns (uint256);
+    function transfer(address to, uint256 value) external returns (bool);
+    
+    function approve(address spender, uint256 value) external returns (bool);
+    function transferFrom(address from, address to, uint256 value) external returns (bool);
+
+    event Transfer(address indexed from, address indexed to, uint256 value);
+    event Approval(address indexed owner, address indexed spender, uint256 value);
+}
+```
+
+Now let us take a look at the implementation of ERC 20. First, we are going to inherit IERC20 and SafeMath contracts.
+
+```solidity
+import "./IERC20.sol";
+```
+
+Next, we can define state variables and mappings used in this contract.
+
+```solidity
+contract ERC20 is IERC20 {
+    mapping (address => uint256) private _balances;
+    mapping(address => mapping(address => uint256)) private _allowances;
+    uint256 private _totalSupply;
+  
+    string private _name;
+    string private _symbol;
+}
+```
+
+Using this mapping, we can query token count using the owner's address.
+
+```solidity
+mapping (address => uint256) private _balances;
+```
+
+The owner can provide a privilege to an account for operating tokens.
+
+```solidity
+mapping(address => mapping(address => uint256)) private _allowances;
+```
+
+Next, we have a constructor for setting token name, token symbol, and mint tokens at the time of deployment.
+
+```solidity
+constructor (string memory name, string memory symbol, uint8 decimal) public {
+        _name = name;
+        _symbol = symbol;
+        _decimals = decimal;
+        _mint(msg.sender, 10*10**10);
+}
+```
+
+Next, let us go through the functions used in the ERC-20 contract implementation.
+
+### totalSupply
+
+This function returns the number of tokens in existence.
+
+```solidity
+function totalSupply() override public view returns (uint256) {
+    return _totalSupply;
+}
+```
+
+### balanceOf
+
+It returns the number of tokens owned by an account.
+
+```solidity
+function balanceOf(address owner) override public view returns (uint256) {
+    return _balances[owner];
+}
+```
+
+### allowance
+
+The allowance function returns no. of tokens that the spender allowed to spend on behalf of the owner with transferFrom.
+
+```solidity
+function allowance(address owner, address spender) override public view returns (uint256) {
+    return _allowances[owner][spender];
+}
+```
+
+### transfer
+
+This function transfer tokens from the caller's address to the recipient's address. It returns a boolean value indicating that function execution succeeded.
+
+function transfer(address to, uint256 value) override public returns (bool) {
+    require(value <= _balances[msg.sender]);
+    require(to != address(0));
+    _balances[msg.sender] = _balances[msg.sender]-value;
+    _balances[to] = _balances[to]+value;
+    emit Transfer(msg.sender, to, value);
+    return true;
+ }
+
+### approve
+
+It sets a specific amount of tokens as the allowance of spender over the caller's tokens. Returns true/false value indicating the operation succeeded.
+
+```solidity
+function approve(address spender, uint256 value) override public returns (bool) {
+    require(spender != address(0));
+    _allowances[msg.sender][spender] = value;
+
+    emit Approval(msg.sender, spender, value);
+
+    return true;
+}
+```
+
+### transferFrom
+
+This function transfers the number of tokens from sender to receiver using the allowance mechanism. Amount of tokens from the caller's allowance.
+
+```solidity
+function transferFrom(address from, address to, uint256 value) override public returns (bool) {
+    require(value <= _balances[from]);
+    require(value <= _allowances[from][msg.sender]);
+
+    require(to != address(0));
+    _balances[from] = _balances[from]-value;
+    _balances[to] = _balances[to]+value;
+    _allowances[from][msg.sender] = _allowances[from][msg.sender]-value;
+
+    emit Transfer(from, to, value);
+    return true;
+}
+```
+
+### increaseAllowance
+
+This function allows, increasing the allowance granted to the spender by the caller.
+
+```solidity
+function increaseAllowance( address spender, uint256 addedValue) public returns (bool) {
+    require(spender != address(0));
+    _allowances[msg.sender][spender] = (_allowances[msg.sender][spender] + addedValue);
+
+    emit Approval(msg.sender, spender, _allowances[msg.sender][spender]);
+
+    return true;
+}
+```
+
+### decreaseAllowance
+
+This function allows, decreasing the allowance granted to the spender by the caller.
+
+function decreaseAllowance(address spender, uint256 subtractedValue) public returns (bool) {
+    require(spender != address(0));
+    _allowances[msg.sender][spender] = (_allowances[msg.sender][spender] - subtractedValue);
+
+    emit Approval(msg.sender, spender, _allowances[msg.sender][spender]);
+
+    return true;
+}
+
+### _mint
+
+This function allows the creation of new tokens and assigns them to the account, increasing the total supply.
+
+```solidity
+function _mint(address account, uint256 amount) internal {
+    require(account != address(0));
+    _totalSupply = _totalSupply + amount;
+    _balances[account] = _balances[account] + amount;
+    emit Transfer(address(0), account, amount);
+}
+```
+
+### _burn
+
+If you want to destroy a specific amount of tokens from an account, you can use this function. It will reduce the total supply.
+
+```solidity
+function _burn(address account, uint256 amount) internal {
+    require(account != address(0));
+    require(amount <= _balances[account]);
+    _totalSupply = _totalSupply - amount;
+    _balances[account] = _balances[account] - amount;
+    emit Transfer(account, address(0), amount);
+}
+```
+
+### _burnFrom
+
+Destroy a number of tokens from the account and the amount is deducted from the caller's allowance.
+
+```solidity
+function _burnFrom(address account, uint256 amount) internal {
+    require(amount <= _allowed[account][msg.sender]);
+    _allowances[account][msg.sender] = _allowances[account][msg.sender] - amount;
+
+    _burn(account, amount);
+}
+```
