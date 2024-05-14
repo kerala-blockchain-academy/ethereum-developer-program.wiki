@@ -62,3 +62,19 @@ This is a simple function that provides us with the approved address for a singl
 ### `isApprovedForAll`
 
 This function provides us with information that whether or not an operator is authorized for another address.
+
+### Events in ERC-721
+
+```solidity
+event Transfer(address indexed _from, address indexed _to, uint256 indexed _tokenId);
+
+event Approval(address indexed _owner, address indexed _approved, uint256 indexed _tokenId);
+
+event ApprovalForAll(address indexed _owner, address indexed _operator, bool _approved);
+```
+
+* `Transfer`: This event is emitted whenever the ownership of any NFT is changed from one address to another.
+
+* `Approval`: Whenever an approved address for a particular NFT is converted or reaffirmed, the Approval Event is emitted.
+
+* `ApprovalForAll`: This event is fired only when a third party or an operator is allowed or prevented to use the NFTs of a particular user on behalf of the user.
