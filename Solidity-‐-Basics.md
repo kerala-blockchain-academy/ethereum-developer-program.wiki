@@ -188,7 +188,7 @@ There are three types of variables in Solidity:
 ```solidity
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.1;
+pragma solidity 0.8.20;
 
 contract Storage {
 
@@ -205,7 +205,7 @@ contract Storage {
 ```solidity
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.1;
+pragma solidity 0.8.20;
 
 contract Storage {
 
@@ -235,7 +235,7 @@ The complete list is available [here](https://docs.soliditylang.org/en/v0.8.25/u
 ```solidity
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.1;
+pragma solidity 0.8.20;
 
 contract Storage {
     
@@ -249,3 +249,28 @@ contract Storage {
 }
 ```
 
+## Who can access a Contract?
+
+Now let us discuss who can access a deployed smart contract's functions, variables, events, etc. Mainly there are four entities that are able to access a smart contract that is deployed on the Ethereum network. These are:
+
+* User - The one who controls an Externally Owned Account in Ethereum.
+* Self - The contract itself has access to all of its properties.
+* Derived Contract - The child contract of that particular contract has access.
+* External Contract - Finally external contracts can access the contract properties.
+
+Now all of these actors do not have unrestricted access to the contract properties, this will be controlled by access specifiers (which we will learn in the upcoming sections) also known as access modifiers.
+
+## Visibility/Access Modifiers
+
+Scope of local variables is limited to the function in which they are defined, but for state variables it's different. Each state variable's scope visibility or access modifiers can be set; which decides who has access to these variables. The access modifiers available to state variables are:
+
+* `public`: The variable declared public will be accessible to everyone.
+* `private`: The variable declared private will only be available to the contract.
+* `internal`: A variable declared as internal will be accessible by the contract itself and by the child contract (instantiate a contract from within another contract).
+The default visibility of a state variable is `internal`. The table below provides a quick reference on how other entities can gain access based on the above access modifiers:
+
+|   | User | Self | External Contract | Derived Contract |
+| ------ | ------ | ------ | ------ | ------ |
+| `public` | ✅ | ✅ | ✅ | ✅ |
+| `private` | ❌ | ✅ | ❌ | ❌ |
+| `internal` | ❌ | ✅ | ❌ | ✅ |
