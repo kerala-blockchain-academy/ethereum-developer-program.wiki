@@ -508,7 +508,7 @@ The mutability of a function means the extent of interaction of a function with 
   * Writing to a state variable
   * Emitting events
   * Creating contracts
-  * Using selfdestruct (with the exception of msg.sig and msg.data)
+  * Using selfdestruct (with the exception of `msg.sig` and `msg.data`)
   * Sending Ether via calls
   * Calling any function not marked view or pure.
   * Using low-level calls.
@@ -517,12 +517,12 @@ The mutability of a function means the extent of interaction of a function with 
 * `pure`: Almost the same as view, but pure function can't read or modify the state. The keyword for declaration is pure. Apart from the above list of state modifications, the pure functions can't perform the below actions:
 
   * Reading from state variables
-  * Accessing address(this).balance or <address>.balance.
-  * Accessing any of the members of the block, tx, msg (with the exception of msg.sig and msg.data).
-  * Calling any function not marked pure.
+  * Accessing `address(this).balance` or `<address>.balance`.
+  * Accessing any of the members of the block, tx, msg (with the exception of `msg.sig` and `msg.data`).
+  * Calling any function not marked `pure`.
 
-Pure and view functions do not make any changes to the blockchain, thus they do not have any cost for execution. Simply saying, we don't need ether or an Ethereum account for executing these functions.
+`pure` and `view` functions do not make any changes to the blockchain, thus they do not have any cost for execution. Simply saying, we don't need ether or an Ethereum account for executing these functions.
 
-Payable: Function is able to receive ether on behalf of the contract. The keyword for declaration is payable.
+* `payable`: Function is able to receive ether on behalf of the contract. The keyword for declaration is payable.
 
 The below example shows how to declare a function as pure, view, default, and payable. Let's compile and deploy the contract to JavaScript VM using the Remix IDE.
