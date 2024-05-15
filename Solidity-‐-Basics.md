@@ -451,3 +451,22 @@ contract Storage {
 ```
 
 _**Note**: If you use a dynamic variable type as an input or output parameter you should use that type with the keyword `memory`._
+
+## Visibility/Access Specifiers
+
+Just like state variables, functions also have visibility/access modifiers. Functions have four access modifiers:
+
+* `public`: A function declared as the public will be accessible to everyone.
+* `private`: A function declared as private will only be available to the contract itself.
+* `internal`: A function declared as internal will be accessible by the contract itself and by the child contract.
+* `external`: External functions are included in the contract's interface, enabling them to be accessed from other contracts and through external transactions, but they cannot be invoked within the contract itself.
+
+Visibility types for functions defined in contracts have to be specified explicitly, they do not have a default. The below table provides a quick reference on the interaction of different entities to the contract based on the above access modifiers:
+
+|            | User | Self | External Contract | Derived Contract |
+| ---------- | ---- | ---- | ----------------- | ---------------- |
+| `public`   |  ✅  |  ✅  |  ✅               |  ✅              |
+| `private`  |  ❌  |  ✅  |  ❌               |  ❌              |
+| `internal` |  ❌  |  ✅  |  ❌               |  ✅              |
+| `external  |  ✅  |  ❌  |  ✅               |  ✅              |
+
