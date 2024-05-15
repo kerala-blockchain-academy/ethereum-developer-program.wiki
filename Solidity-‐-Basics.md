@@ -30,7 +30,7 @@ Let's recall the Solidity smart contract example from the previous unit.
 
 ```solidity
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.20;
+pragma solidity ^0.8.20;
 
 contract Storage {
 
@@ -526,3 +526,97 @@ The mutability of a function means the extent of interaction of a function with 
 * `payable`: Function is able to receive ether on behalf of the contract. The keyword for declaration is payable.
 
 The below example shows how to declare a function as pure, view, default, and payable. Let's compile and deploy the contract to JavaScript VM using the Remix IDE.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract FunctionMutability {
+    uint number;
+    
+    function get() view public returns(uint) {
+        return number;
+    }
+    
+    function set(uint _number) public {
+        number = _number;
+    }
+    
+    function calculate(uint a, uint b) pure public returns(uint) {
+        return a + b;
+    }
+    
+    function sendEther() public payable returns(uint) {
+        return address(this).balance;
+    }
+}
+```
+
+## Custom Modifier
+
+Function modifiers can be used to change the behavior of functions in a declarative way. This means you can use a modifier to check a condition prior to executing the function body or after the execution of the function body.
+
+The syntax of the modifier is
+
+```solidity
+modifier name(input parameters) {
+        code block
+        _;
+}
+```
+
+The declaration starts with the `modifier` keyword followed by the name then the input parameters. The `_;` (underscore semicolon) is used to indicate where the execution of the function body should start; it can either be at the beginning or after the modifier code is executed.
+
+Okay, let us write a modifier that will check an integer input value and if the input value is greater than five it will let the function execute, otherwise entirely revert the transaction that triggered the function.
+
+First, let us write a function called isItGreaterthanFive, which will take an integer as input and simply return a true value if nothing else happened.
+
+```solidity
+function isItGreaterthanFive(int value) pure public returns(bool) {
+              return true;
+}
+```
+
+Now let us write a modifier named yesItIs that receives an integer input and checks if the value is greater than five.
+
+```solidity
+modifier yesItIs(int _value) {
+    _;
+}
+```
+
+Now, we write an `if` condition that checks if the value is greater than five or not, and revert the transaction if it fails. We can use an inbuilt function named `revert()` which takes in a string value as input. Basically we can provide the reason for `revert` in that string value. So let's modify our modifier.
+
+```solidity
+modifier yesItIs(int _value) {
+    if (_value < 5) revert("Input not greater than five");
+    _;
+}
+```
+
+Now let us integrate this into our function.
+
+```solidity
+function isItGreaterthanFive(int value) pure public yesItIs(value) returns(bool) {
+    return true;
+}
+```
+
+Now, execute this contract in Remix and let's see if it will execute or not if we give a value less than 5. Full contract code is given below.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Test {
+    
+    modifier yesItIs(int _value) {
+        if (_value < 5) revert("Input not greater than five");
+        _;
+    }
+    
+    function isItGreaterthanFive(int value) pure public yesItIs(value) returns(bool) {
+        return true;
+    }
+}
+```
