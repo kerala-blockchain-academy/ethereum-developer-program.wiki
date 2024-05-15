@@ -1,11 +1,13 @@
-Ethereum is renowned as the world's first programmable blockchain that utilizes blockchain technology to sustain a decentralized network. Within its framework, Ethereum securely stores computer code vital for enabling tamper-proof applications.
-
-Before Ethereum gained prominence, blockchain technology was confined to a single application: cryptocurrency, predominantly popularised by Bitcoin. The programmability aspect imparted wings to blockchain technology by making it flexible to handle a variety of use cases.
-
-# What is Ethereum blockchain technology?
+# Rise of Ethereum
 
 Ethereum was the first of its kind, general-purpose programmable blockchain technology. 
 
 Blockchain technology plays a pivotal role in storing transaction information within a transparent public ledger replicated across numerous nodes worldwide. This network is governed by a decentralized protocol or a consensus mechanism, which ensures that the decentralized ledger holds a single version of the truth.
 
 Ethereum strived to build a platform that allows computer programs to be recorded in the blockchain ledger. These programs also known as smart contracts, can help build logic that is immutable and auditable across the globe.
+
+# Formation of Ethereum: The Journey
+
+The [Ethereum whitepaper](https://ethereum.org/content/whitepaper/whitepaper-pdf/Ethereum_Whitepaper_-_Buterin_2014.pdf) titled “Ethereum: A Next-Generation Smart Contract and Decentralized Application Platform” is regarded as the first formal document explaining the concept of Ethereum. Though the technical side of Ethereum currently has far advanced from the specifications in the whitepaper, it is still regarded as the first step in Ethereum's journey.
+
+![Ethereum History](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/101_Ethereum-History.svg)
