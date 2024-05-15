@@ -110,3 +110,53 @@ Supported Operators: `<=`, `<`, `==`, `!=`, `>=` and `>`
 
 * `balance`: to get the balance of a corresponding address
 * `transfer`: to transfer ether to an address from the contract address (the contract will be the one from which it was invoked). In case the transfer is rejected or failed, the function will automatically `revert` the transaction. The transfer has a low-level counterpart known as `send`, which does the same but will not revert the transaction, instead will return a false value upon failure.
+
+## Enums
+
+Enums restrict a variable to have one of a few predefined values. The values in this enumerated list are called enums. Enums can be used to create user-defined data types in Solidity. 
+
+Using enum it's possible to reduce the number of errors in the code.
+
+For example, consider an application that sets the traffic signal lights, using enum it would be possible to restrict the inputs to Red, Orange, and Green. This will make sure that no one is able to set any other color to the traffic signal.
+
+To use an enum, first, we need to define a new data type with the set of predefined values using the `enum` keyword. The syntax is:
+
+```solidity
+enum name_of_data_type { predefined_values }
+```
+
+Then we need to create a variable for the new data type; the syntax is similar when using other variable data types.
+
+```solidity
+name_of_data-type variable_name
+```
+
+## Booleans
+
+Like any programming language, Solidity also provides a Boolean variable type, which can be used to represent any scenario that has a binary state. The possible values are `true` or `false`. The keyword used is `bool`. The default value of `bool` in Solidity is `false`.
+
+To create a boolean variable, the following syntax is used:
+
+```solidity
+bool variable_name = value
+```
+
+## Fixed-size Byte Arrays
+
+Fixed-size byte arrays are used to hold a sequence of bytes from 1 to 32 using keywords `bytes1`, `bytes2`, `bytes3`, …, `bytes32` correspondingly. Another keyword for `bytes1` is `byte`.
+
+The length member function can be used to get the length of a particular variable. Do keep in mind that it is a read-only property.
+
+To create a `bytes` variable, we use the following syntax:
+
+```solidity
+bytes32 variable_name = value
+```
+
+Implicit conversion from a `string` value to `byte` is possible. So it is possible to assign a `string` value to a `byte` variable in the program.
+
+## Fixed Point Numbers
+
+The fixed-point number system is similar to the floating-point number system; is used to store numbers that have decimal values. Solidity has not yet begun to start supporting fixed-point numbers due to the requirement for computation whenever they are included in an operation. As of now they can be declared but can not be assigned to or from.
+
+`ufixedMxN` and `fixedMxN` are reserved, where `M` denotes the number of bits taken by the type and `N` denotes how many decimal points are there. `M` should be divisible by 8 and ranges from 8 to 256. `N` ranges from 0 to 80 including 0 and 80.
