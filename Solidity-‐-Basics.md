@@ -274,3 +274,25 @@ The default visibility of a state variable is `internal`. The table below provid
 | `public` | ✅ | ✅ | ✅ | ✅ |
 | `private` | ❌ | ✅ | ❌ | ❌ |
 | `internal` | ❌ | ✅ | ❌ | ✅ |
+
+**Getter Functions**: When you set a state variable as public the compiler will automatically create a getter function (function to get the data of the variable) using the name of the variable. Getter functions have external visibility. More on function visibility in the next section.
+
+The below example shows how to declare a variable as public, private, or internal. You won't be able to see any difference for the variables declared as private or internal but in the case of public, you will know it once you deploy it. Why don't you compile and deploy the contract to JavaScript VM using the Remix IDE.
+
+The syntax of declaring a variable with visibility/access modifier is as follows:
+
+```solidity
+datatype visibility_modifier name_of_variable = value
+```
+
+```solidity
+// SPDX-License-Identifier: MIT
+
+pragma solidity 0.8.20;
+
+contract ExmapleStateVariable {
+    uint public var1 = 123;
+    uint private var2 = 456;
+    uint internal var3 = 789;
+}
+```
