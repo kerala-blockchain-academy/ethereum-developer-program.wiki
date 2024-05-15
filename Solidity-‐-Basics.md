@@ -419,7 +419,7 @@ In case you want to store the return value of the function to variable(s), that 
 
 ```solidity
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.1;
+pragma solidity ^0.8.20;
 
 contract Storage {
     uint256 square;
@@ -474,7 +474,7 @@ The below example shows how to declare a function as `public`, `private`, `inter
 
 ```solidity
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.1;
+pragma solidity ^0.8.20;
 
 contract FunctionTest {
     uint var1;
@@ -497,3 +497,32 @@ contract FunctionTest {
     }
 }
 ```
+
+## Function Mutability Modifier
+
+The mutability of a function means the extent of interaction of a function with the blockchain state. The function mutability is categorized into four:
+
+* `default`: Default mutability means the function is able to change the state of the blockchain and the function is able to read from the state of the blockchain. There is no keyword used to declare a function as default. The mutability of the function is default by default.
+
+* `view`: The function can only view and can't modify the state. The keyword for declaration is view. The following actions can be considered as modifying the state.
+  * Writing to a state variable
+  * Emitting events
+  * Creating contracts
+  * Using selfdestruct (with the exception of msg.sig and msg.data)
+  * Sending Ether via calls
+  * Calling any function not marked view or pure.
+  * Using low-level calls.
+  * Using [inline assembly](https://docs.soliditylang.org/en/v0.8.8/assembly.html) that contains certain opcodes.
+
+* `pure`: Almost the same as view, but pure function can't read or modify the state. The keyword for declaration is pure. Apart from the above list of state modifications, the pure functions can't perform the below actions:
+
+  * Reading from state variables
+  * Accessing address(this).balance or <address>.balance.
+  * Accessing any of the members of the block, tx, msg (with the exception of msg.sig and msg.data).
+  * Calling any function not marked pure.
+
+Pure and view functions do not make any changes to the blockchain, thus they do not have any cost for execution. Simply saying, we don't need ether or an Ethereum account for executing these functions.
+
+Payable: Function is able to receive ether on behalf of the contract. The keyword for declaration is payable.
+
+The below example shows how to declare a function as pure, view, default, and payable. Let's compile and deploy the contract to JavaScript VM using the Remix IDE.
