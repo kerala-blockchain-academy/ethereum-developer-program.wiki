@@ -73,3 +73,400 @@ event URI(string value, uint256 indexed id);
 * `ApprovalForAll`: This event is emitted when the owner allow/disallow an operator to manage all of his tokens
 
 * `URI`: This event is emitted when change happens on Metadata URI
+
+# Contract
+
+Every ERC-1155 compliant contract must implement the ERC1155 and ERC165. ERC165 interface is used to publish and detect interfaces used in a smart contract.
+
+```solidity
+interface ERC165 {
+    function supportsInterface(bytes4 interfaceID) external view returns (bool);
+}
+```
+
+So your contract has a function called supportsInterface, which receives a single argument representing interfaceID (bytes4) of an interface and returns true (bool) if that interface is supported.
+
+## ERC-1155 Contract
+
+Now let us take a look at the implementation of ERC1155 by OpenZeppelin. We are going to inherit multiple contracts in this contract.
+
+Here we imported 6 contracts
+
+1. [IERC1155 interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC1155/IERC1155.sol)
+
+2. [ERC165.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/introspection/ERC165.sol)
+
+3. [IERC1155MetadataURI interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC1155/extensions/IERC1155MetadataURI.sol)
+
+4. [ERC1155Utils.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC1155/utils/ERC1155Utils.sol)
+
+5. [Context.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Context.sol)
+
+6. [Arrays.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Arrays.sol)
+
+7. [IERC1155Errors](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/interfaces/draft-IERC6093.sol)
+
+We can copy these contracts from the respective links and create files in the remix IDE.
+
+Here Arrays.sol library is used to perform some array-specific operations like sort, swap etc. Context.sol contract provides information about the current execution context, including the sender of the transaction and data through msg.sender and msg.data.
+
+```solidity
+import {IERC1155} from "./IERC1155.sol";
+import {IERC1155MetadataURI} from "./extensions/IERC1155MetadataURI.sol";
+import {ERC1155Utils} from "./utils/ERC1155Utils.sol";
+import {Context} from "../../utils/Context.sol";
+import {IERC165, ERC165} from "../../utils/introspection/ERC165.sol";
+import {Arrays} from "../../utils/Arrays.sol";
+import {IERC1155Errors} from "../../interfaces/draft-IERC6093.sol";
+```
+
+Next, we can inherit our imported contracts to the ERC1155 contract and we can define mappings and state variables used in this contract.
+
+```solidity
+abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IERC1155Errors {
+    using Arrays for uint256[];
+    using Arrays for address[];
+
+    // mapping from tokenid to owner's balance
+    mapping(uint256 id => mapping(address account => uint256)) private _balances;
+
+    //Mapping from owner to operator approval
+    mapping(address account => mapping(address operator => bool)) private _operatorApprovals;
+
+    // Used as the URI for all token types by relying on ID substitution, e.g. https://token-cdn-  domain/{id}.json
+    string private _uri;
+}
+```
+
+```solidity
+mapping(uint256 id => mapping(address account => uint256)) private _balances;
+```
+
+This mapping is used to track the number of tokens of a specific id, hold by an address .
+
+```solidity
+mapping(address account => mapping(address operator => bool)) private _operatorApprovals;
+```
+
+Next, we have a constructor for setting URI of a token.
+
+```solidity
+constructor(string memory uri_) {
+    _setURI(uri_);    
+}
+```
+
+Next, let us go through the functions used in the ERC-1155 contract implementation.
+
+#### `supportsInterface`
+
+We already covered supportInterface under the ERC165 interface. This function will check provided interface-id is implemented in that contract or not.
+
+```solidity
+function supportsInterface(bytes4 interfaceId) public view virtual override(ERC165, IERC165) returns (bool) {
+    return
+    interfaceId == type(IERC1155).interfaceId ||
+    interfaceId == type(IERC1155MetadataURI).interfaceId ||
+    super.supportsInterface(interfaceId);
+}
+```
+
+#### `uri`
+
+This function will return the uri of token with given id.
+
+```solidity
+function uri(uint256 /* id */) public view virtual returns (string memory) {
+    return _uri;
+}
+```
+
+#### `balanceOf`
+
+This function is used to get the number of tokens with specific id, the address holds.
+
+```solidity
+function balanceOf(address account, uint256 id) public view virtual returns (uint256) {
+    return _balances[id][account];
+}
+```
+
+#### `balanceOfBatch`
+
+This function is used to get the balance of a set of tokens hold by a set of  addressess.
+
+```solidity
+function balanceOfBatch(address[] memory accounts, uint256[] memory ids ) public view virtual { 
+    returns (uint256[] memory) {
+        if (accounts.length != ids.length) {
+            revert ERC1155InvalidArrayLength(ids.length, accounts.length);
+        }
+
+        uint256[] memory batchBalances = new uint256[](accounts.length);
+        for (uint256 i = 0; i < accounts.length; ++i) {
+            batchBalances[i] = balanceOf(accounts.unsafeMemoryAccess(i), ids.unsafeMemoryAccess(i));
+        }
+
+        return batchBalances;
+
+    }
+}
+```
+
+#### `setApprovalforAll`
+
+This function sets who is authorized to use all your tokens(operators).
+
+```solidity
+function setApprovalForAll(address operator, bool approved) public virtual {
+    _setApprovalForAll(_msgSender(), operator, approved);
+
+}
+```
+
+#### `isApprovedForAll`
+
+It checks, Is that operator under that specific owner. It returns a true/false value.
+
+```solidity
+function isApprovedForAll(address account, address operator) public view virtual returns (bool) {
+    return _operatorApprovals[account][operator];
+}
+```
+
+#### `safeTransferFrom`
+
+This function is used for transferring tokens from one address to another and also  check whether the receiver is an EOA or a contract account. If it is a contract account, checks whether a  valid ERC1155 receiver contract.
+
+```solidity
+function safeTransferFrom(address from, address to, uint256 id, uint256 value, bytes memory data) public virtual {
+    address sender = _msgSender();
+    if (from != sender && !isApprovedForAll(from, sender)) {
+        revert ERC1155MissingApprovalForAll(sender, from);
+    }
+
+    _safeTransferFrom(from, to, id, value, data);
+}
+```
+
+Here we have two functions with similar names but with different arguments.
+
+```solidity
+function safeBatchTransferFrom( address from, address to, uint256[] memory ids, uint256[] memory values,  bytes memory data ) public virtual {
+    address sender = _msgSender();
+    if (from != sender && !isApprovedForAll(from, sender)) {
+        revert ERC1155MissingApprovalForAll(sender, from);
+    }
+
+    _safeBatchTransferFrom(from, to, ids, values, data);
+}
+```
+
+#### `_update`
+
+This function is used to transfer tokens from owner to recipient. This will also mint new tokens, if 'from' is the zero address. Also this will burn new tokens, if 'to' is a zero address.
+
+```solidity
+function _update(address from, address to, uint256[] memory ids, uint256[] memory values) internal virtual {
+    if (ids.length != values.length) {
+        revert ERC1155InvalidArrayLength(ids.length, values.length);
+    }
+
+    address operator = _msgSender();
+    for (uint256 i = 0; i < ids.length; ++i) {
+        uint256 id = ids.unsafeMemoryAccess(i);
+        uint256 value = values.unsafeMemoryAccess(i);
+        if (from != address(0)) {
+            uint256 fromBalance = _balances[id][from];
+            if (fromBalance < value) {
+                revert ERC1155InsufficientBalance(from, fromBalance, value, id);
+            }
+            unchecked {
+                // Overflow not possible: value <= fromBalance
+                _balances[id][from] = fromBalance - value;                
+            }
+        }
+
+        if (to != address(0)) {
+            _balances[id][to] += value;
+        }
+
+    }
+
+    if (ids.length == 1) {
+        uint256 id = ids.unsafeMemoryAccess(0);
+        uint256 value = values.unsafeMemoryAccess(0);
+        emit TransferSingle(operator, from, to, id, value);
+    } else {
+        emit TransferBatch(operator, from, to, ids, values);
+    }
+
+}
+```
+
+#### `_updateWithAcceptanceCheck`
+
+This function is same as _update function. This function will do an additional check whether the contract receivers are knowledgeable of the ERC1155 standard.
+
+```solidity
+function _updateWithAcceptanceCheck(address from, address to, uint256[] memoryids, uint256[] memory values,bytes memory data ) internal virtual {
+    _update(from, to, ids, values);
+
+    if (to != address(0)) {
+        address operator = _msgSender();
+        if (ids.length == 1) {
+            uint256 id = ids.unsafeMemoryAccess(0);
+            uint256 value = values.unsafeMemoryAccess(0);
+            ERC1155Utils.checkOnERC1155Received(operator, from, to, id, value, data);
+        } else {
+            ERC1155Utils.checkOnERC1155BatchReceived(operator, from, to, ids, values, data);
+        }
+    }
+}
+```
+
+#### `_safeTransferFrom`
+
+This function safely transfers tokens from sender to receiver, it also checks those contract receivers are knowledgeable of the ERC1155 standard.
+
+Safely transfers tokenId token from "from" to "to", checking first that contract recipients are aware of the ERC1155 protocol to prevent tokens from being forever locked.
+
+```solidity
+function _safeTransferFrom(address from, address to, uint256 id, uint256 value, bytes memory data) internal {
+    if (to == address(0)) {
+        revert ERC1155InvalidReceiver(address(0));
+    }
+    if (from == address(0)) {
+        revert ERC1155InvalidSender(address(0));
+    }
+
+    (uint256[] memory ids, uint256[] memory values) = _asSingletonArrays(id, value);
+     _updateWithAcceptanceCheck(from, to, ids, values, data);
+}
+```
+
+#### `_safeBatchTransferFrom`
+
+This function is just like the _safeTransferFrom function, here we can transfer a batch of tokens.
+
+```solidity
+function _safeBatchTransferFrom( address from,  address to, uint256[] memory ids,
+    uint256[] memory values, bytes memory data  ) internal {
+    if (to == address(0)) {
+        revert ERC1155InvalidReceiver(address(0));
+    }
+    if (from == address(0)) {
+        revert ERC1155InvalidSender(address(0));
+    }
+
+    _updateWithAcceptanceCheck(from, to, ids, values, data);
+}
+```
+
+#### `_setURI`
+
+This function is used to set new URI.
+
+```solidity
+function _setURI(string memory newuri) internal virtual {
+    _uri = newuri;
+}
+```
+
+#### `_mint`
+
+This function is used to mint a set of new tokens with a particular id.
+
+```solidity
+function _mint(address to, uint256 id, uint256 value, bytes memory data) internal {
+    if (to == address(0)) {
+        revert ERC1155InvalidReceiver(address(0));
+    }
+
+    (uint256[] memory ids, uint256[] memory values) = _asSingletonArrays(id, value);
+    _updateWithAcceptanceCheck(address(0), to, ids, values, data);
+}
+```
+
+_mintBatch: Function used to mint a group of tokens to a group of address.
+
+ function _mintBatch(address to, uint256[] memory ids, uint256[] memory values, bytes memory data) internal {
+
+        if (to == address(0)) {
+
+            revert ERC1155InvalidReceiver(address(0));
+
+        }
+
+        _updateWithAcceptanceCheck(address(0), to, ids, values, data);
+
+    }
+
+_burn: If you want to destroy a set of tokens of  specific tokenId.
+
+ function _burn(address from, uint256 id, uint256 value) internal {
+
+        if (from == address(0)) {
+
+            revert ERC1155InvalidSender(address(0));
+
+        }
+
+        (uint256[] memory ids, uint256[] memory values) = _asSingletonArrays(id, value);
+
+        _updateWithAcceptanceCheck(from, address(0), ids, values, "");
+
+    }
+
+_burnBatch: Function to destroy a set of tokens with  a set of IDs.
+
+   function _burnBatch(address from, uint256[] memory ids, uint256[] memory values) internal {
+
+        if (from == address(0)) {
+
+            revert ERC1155InvalidSender(address(0));
+
+        }
+
+        _updateWithAcceptanceCheck(from, address(0), ids, values, "");
+
+    }
+
+_asSingletonArrays: Used to create array and manage the array.
+
+ function _asSingletonArrays( uint256 element1, uint256 element2
+
+    ) private pure returns (uint256[] memory array1, uint256[] memory array2) {
+
+        /// @solidity memory-safe-assembly
+
+        assembly {
+
+            // Load the free memory pointer
+
+            array1 := mload(0x40)
+
+            // Set array length to 1
+
+            mstore(array1, 1)
+
+            // Store the single element at the next word after the length (where content starts)
+
+            mstore(add(array1, 0x20), element1)
+
+            // Repeat for next array locating it right after the first array
+
+            array2 := add(array1, 0x40)
+
+            mstore(array2, 1)
+
+            mstore(add(array2, 0x20), element2)
+
+            // Update the free memory pointer by pointing after the second array
+
+            mstore(0x40, add(array2, 0x40))
+
+        }
+
+    }
+This mapping is used to track the approval status of an operator
