@@ -160,3 +160,30 @@ Implicit conversion from a `string` value to `byte` is possible. So it is possib
 The fixed-point number system is similar to the floating-point number system; is used to store numbers that have decimal values. Solidity has not yet begun to start supporting fixed-point numbers due to the requirement for computation whenever they are included in an operation. As of now they can be declared but can not be assigned to or from.
 
 `ufixedMxN` and `fixedMxN` are reserved, where `M` denotes the number of bits taken by the type and `N` denotes how many decimal points are there. `M` should be divisible by 8 and ranges from 8 to 256. `N` ranges from 0 to 80 including 0 and 80.
+
+# Solidity Variables
+
+When coding in any programming language, you must use variables to store data. In other words, variables are reserved memory locations to store data. That is when you declare a variable, some space in memory is reserved for storing the data.
+
+Solidity is a statically typed language, which means we need to specify the type of each variable we declare. Variable types allow the compiler to make sure of the correct usage of each variable. Solidity has many primary data types (uint/int, bool, string, address, etc.), which can be further combined to form complex data types (struct, array, mapping).
+
+Each declared variable always has a default value based on its type. There is no concept of "undefined" or "null".
+
+The syntax for creating a variable is as follows:
+
+```solidity
+data_type variable_name = value;
+```
+
+Example:
+
+```solidity
+uint256 number = 123;
+```
+
+There are three types of variables in Solidity:
+
+* **State Variables** − Variables whose values are permanently stored in contract storage.
+* **Local Variables** − Variables whose values are present till the function is executing, and are stored in memory.
+* **Global Variables** − Special variables that exist in the global namespace are used to get information about the blockchain.
+
