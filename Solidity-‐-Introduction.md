@@ -1,0 +1,61 @@
+# Solidity: Smart Contract Language
+
+In the previous section, we learned what a smart contract is and even written and executed one. We need to understand more about the smart contract programing language Solidity. Let us start with what it is and why we use it.
+
+Solidity is an object-oriented, statically typed high-level programming language for writing smart contracts for the Ethereum blockchain network. The solidity language is influenced by C++, Javascript and Python. The syntax of the solidity programing language closely resembles the JavaScript programming language.
+
+Note: Solidity is also known as a Contract-Oriented programming language.
+
+Gavin James Wood has invented solidity in August 2014. Later got developed as a programming language targeting the EVM by the Ethereum Solidity team led by Christian Reitwiessner.
+
+## Features
+
+* Supports inheritance including multiple inheritances with [C3 linearization](https://en.wikipedia.org/wiki/C3_linearization).
+* Supports libraries
+* Supports complex user-defined data types like mapping and struct.
+
+## Why Solidity, why not an existing language?
+
+Unlike general purpose applications, smart contracts are a piece of code that runs on EVM. These codes are metered in a very specific way - certain instructions have certain monetary costs associated with them, and creating a custom VM gives the freedom to define which instructions will exist and how much they will cost. While retroactively adding cost calculations to existing language, which was never made with that in mind, would probably not work well.
+
+You can also write Ethereum smart contracts in Vyper and LLL (besides just writing EVM bytecode directly). Solidity is JavaScript-like, Vyper is Python-like while LLL is Lisp-like.
+
+The course chooses Solidity due to its huge community support.
+
+## Components of a Contract
+
+A contract written in Solidity is somewhat similar to classes in object-oriented languages like Java. Each contract can contain a set of components.
+
+Let's recall the Solidity smart contract example from the previous unit.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.20;
+
+contract Storage {
+
+    uint256 number;
+
+    function store(uint256 num) public {
+        number = num;
+    }
+
+    function retreive() public view returns (uint256) {
+        return number;
+    }
+}
+```
+
+Now the components present in the above example are
+
+* Declaration of State Variables: State variables are variables whose values are permanently stored in contract storage. In the example, the number is the state variable.
+* Declaration & Definition of Functions: Functions are the executable units of code within a contract. In our contract, store() and retrieve() are functions.
+
+Apart from the above components, a solidity contract will have the following components inside its definition.
+
+* Declaration & Definition of Function Modifiers: Function modifiers can be used to amend the semantics of functions in a declarative way.
+* Declaration of Struct Types: Structs are user-defined data types that can group several variables together.
+* Declaration of Enum Types: Enums can be used to create user-defined data types with a finite set of constant values.
+* Declaration of Events: Events are used to interact with the EVM logging functionalities
+
+In the coming sections, we will learn about the other components in a solidity contract. We will start with the basic data types available in Solidity.
