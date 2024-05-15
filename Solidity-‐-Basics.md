@@ -188,7 +188,7 @@ There are three types of variables in Solidity:
 ```solidity
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.20;
+pragma solidity ^0.8.20;
 
 contract Storage {
 
@@ -205,7 +205,7 @@ contract Storage {
 ```solidity
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.20;
+pragma solidity ^0.8.20;
 
 contract Storage {
 
@@ -235,7 +235,7 @@ The complete list is available [here](https://docs.soliditylang.org/en/v0.8.25/u
 ```solidity
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.20;
+pragma solidity ^0.8.20;
 
 contract Storage {
     
@@ -288,7 +288,7 @@ datatype visibility_modifier name_of_variable = value
 ```solidity
 // SPDX-License-Identifier: MIT
 
-pragma solidity 0.8.20;
+pragma solidity ^0.8.20;
 
 contract ExampleStateVariable {
     uint public var1 = 123;
@@ -512,7 +512,7 @@ The mutability of a function means the extent of interaction of a function with 
   * Sending Ether via calls
   * Calling any function not marked view or pure.
   * Using low-level calls.
-  * Using [inline assembly](https://docs.soliditylang.org/en/v0.8.8/assembly.html) that contains certain opcodes.
+  * Using [inline assembly](https://docs.soliditylang.org/en/v0.8.25/assembly.html) that contains certain opcodes.
 
 * `pure`: Almost the same as view, but pure function can't read or modify the state. The keyword for declaration is pure. Apart from the above list of state modifications, the pure functions can't perform the below actions:
 
@@ -617,6 +617,456 @@ contract Test {
     
     function isItGreaterthanFive(int value) pure public yesItIs(value) returns(bool) {
         return true;
+    }
+}
+```
+
+# Control Structures
+
+Just like any other language, Solidity also provides the features of control structures, which helps us to control the flow of smart contract execution. However, some control structures like `switch` are not available in Solidity. The below is the list of available control structures in Solidity.
+
+* `if` Statement
+* `while` Loop
+* `do... while` Loop
+* `for` Loop
+* Loop Controllers
+
+Let's look into these in detail.
+
+## `if`
+
+When we want to execute a particular block of code based on some condition we can use `if`. `if` is a control structure that can be used to check for a condition and depending on the result of the condition, being `true`, we can execute a block of codes. The syntax is:
+
+```solidity
+if (condition) {
+      // execute the code
+}
+```
+
+When we want to execute another code block based on the fact the condition in `if` being `false`, we can use the `else` block. `else` will execute when the condition evaluates to `false`. The syntax will be as follows:
+
+```solidity
+if (condition) {
+      // execute the code
+} else {
+      // execute the code
+}
+```
+
+Let's look at an example, that demonstrates the use of the `if...else` control structure. The program aims to find out the largest of the two numbers.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract myContract {
+    
+    function largest(uint a, uint b) public pure returns(uint max){
+        if(a > b)
+            max = a;
+        else
+            max = b;
+    }
+    
+}
+```
+
+The '`if...else if...`' statement is an advanced form of '`if...else`' that allows Solidity to make a correct decision out of several conditions. The syntax is as follows:
+
+```solidity
+if (condition) {
+      // execute the code
+} else if (condition) {
+      // execute the code
+} else  {
+      // execute the code
+}
+```
+
+Now let's look at the below example, which aims to find the largest number amongst three numbers.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract myContract {
+    
+    function largest(uint a, uint b, uint c) public pure returns (uint max) {
+       if (a > b && a > c) {
+           max = a;
+       }
+       else if(b > c) {
+           max = b;
+       }
+       else {
+           max = c;
+       }
+    }
+    
+}
+```
+
+In both examples given above, we are not using the `return` keyword to return the largest number. This is because if we label the function output parameter, it will be treated just like a local variable and can assign value to it. In this case, we don't need to specify the `return` keyword. The output will be shown with the labeled parameter (here, it's `max`).
+
+The conditional ternary operator assigns a value based on a particular condition, this can be used in place of `if` statement, the syntax is
+
+```
+If Condition is true? Then value is X : Otherwise value is Y
+```
+
+Example: 
+
+```solidity
+max = (a>b) ? a : b;
+```
+
+Let's see an example that aims to find the biggest of two numbers, but this time we use the ternary operator instead of `if...else`.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract myContract {
+    
+    function greatest(uint a, uint b) public pure returns(uint max){
+       max = (a>b) ? a : b;
+    } 
+    
+}
+```
+
+## `for`
+
+The `for` loop in Solidity is similar to other languages. The syntax is
+
+```solidity
+for (initialize counter; condition check; increment counter) {
+         // code block to be executed
+}
+```
+
+Now, the initialize counter is executed before the execution of the code blocks, then we have a condition check that defines the condition for the code block to be executed, and lastly, increment counter that executes every time after the code block is executed.
+
+Now let's look at an example of a `for` loop that finds the factorial of the given number.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract myContract {
+    
+    function factorial(uint num) public pure returns(uint fact){
+        uint f = 1;
+        for(uint i = 1; i <= num; i++) {
+            f = f * i; 
+        }
+        fact = f;
+    }
+}
+```
+
+## `while`
+
+The `while` loop will repeatedly execute a set of codes as long as the condition is true. The `while` loop is also known as the entry control loop as the condition is evaluated before processing a body of the loop. The syntax is
+
+```solidity
+while (condition) {
+    // execute the code
+}
+```
+
+Now let's look at the below example, which uses a `while` loop to find the sum of digits in a number.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract myContract {   
+    function sumofdigit(uint num) public pure returns(uint s){
+       uint remainder;
+       uint sum;
+       while(num > 0){
+           remainder = num % 10;
+           sum += remainder;
+           num = num / 10;
+       }
+       s = sum;
+    }   
+}
+```
+
+## `do...while`
+
+The `do...while` loop also executes a set of codes until the condition turns out to be false, but the difference from the `while` loop is that the condition check happens at the end of a loop, and due to this fact `do...while` loop is known as an exit control loop. The syntax is
+
+```solidity
+do {
+      // execute code
+} while (condition);
+```
+
+Let's look at the same example of finding the sum of digits in a number, but this time using the `do...while` loop.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract myContract {
+    function sumOfDigits (uint num) public pure returns (uint s){
+       uint remainder;
+       uint sum;
+       do
+       {
+           remainder = num % 10;
+           sum += remainder;
+           num = num / 10;
+       } while(num > 0);
+       s = sum;
+    }
+}
+```
+
+## Loop control
+
+Now, just like we use loops to control the flow of smart contract execution, we can control the loops' execution flow up to some limit using `continue` and `break`.
+
+* `continue` - which is used to skip the current iteration in the loop.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract myContract {
+    function findSum() public pure returns(uint sum){
+        for(uint i = 1; i <= 5; i++) {
+            if (i == 1) {
+                continue;
+            }   
+            sum = sum + i;
+        }
+    }
+}
+```
+
+* `break` - will exit the loop.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract myContract {
+    function findSum() public pure returns(uint sum){
+        for(uint i = 1; i <= 5; i++) {
+            if (i == 5) {
+                break;
+            }
+            sum = sum + i;
+        }
+    }
+}
+```
+
+# Arrays
+
+Like other languages Solidity also supports arrays. Arrays are used to group together variables of the same type, in which each individual variable type has an index location using which that variable value can be retrieved. The array size can be fixed or dynamic.
+
+To create a fixed-sized array, the following syntax is used.
+
+```solidity
+Type[size] array name
+```
+
+Example:
+
+```solidity
+unit[8] numbers;
+```
+To create a dynamic array, just leave the size field blank.
+
+```solidity
+Type[] array name
+```
+
+Example:
+
+```solidity
+unit[] numbers;
+```
+
+## Member Functions
+
+* `length`: can be used to get the size of both fixed and dynamic array.
+* `push`: is used to insert elements to a dynamic array.
+* `pop`: is used to remove the last element of a dynamic array. This also implicitly calls delete on that element.
+The below example depicts the usage of arrays and it's member functions. Go ahead and run it in Remix IDE.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract FixedSize {
+    uint[8] public numbers = [1, 2];
+    
+    function insert(uint value, uint index) public {
+        numbers[index] = value;
+    }
+    
+    function returnLength() view public returns(uint) {
+        return numbers.length;
+    }
+}
+
+contract DynamicSize {
+    uint[] public numbers = [1, 2, 3, 5];
+    
+    function insert(uint x) public {
+        numbers.push(x);
+    }
+    
+    function remove() public {
+        numbers.pop();
+    }
+    
+    function returnLength() view public returns(uint) {
+        return numbers.length;
+    }
+}
+```
+
+## Strings and Bytes
+
+The string and bytes variable types are special arrays. The bytes behave similarly to the byte[] dynamic array and are used to store arbitrary-length raw byte data. Bytes support push, pop, and length. Strings are the same as bytes and are used to store arbitrary-length of string data of the format UTF-8, but do not support length or index access. In Solidity, there are no string manipulation functions inbuilt, but if necessary, many third-party libraries are available for it.
+
+## Memory Arrays
+
+It is possible to create dynamic memory arrays in Solidity. If needed the lengths of the dynamic arrays can be specified using the `new` operator.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Dynamic {
+    bytes[] b = new bytes[](7);
+    
+    function test(uint len) public {
+        b = new bytes[](len);
+        
+        string memory st = new string(len);
+        bytes memory by = new bytes(len);
+    }
+}
+```
+
+# Structs
+
+Struct allows us to group the different or the same type of variables together to form user-defined data types.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract testStrct {
+   struct BookDetails { 
+        uint id;
+        string title;
+        string author;
+   }
+   
+   BookDetails book;
+
+   function setBook() public {
+        book = BookDetails(1001, 'Learn Blockchain Part 1', 'KBA');
+   }
+   
+   function setBookAnother() public {
+        book.id = 1002;
+        book.title = 'Learn Blockchain Part 2';
+        book.author = 'KBA';
+   }
+   
+   function getBookDetails() public view returns (uint, string memory, string memory) {
+        return (book.id, book.title, book.author);
+   }
+}
+```
+
+Here, we have created a struct named `Book` with `id` of integer type, `title`, and `author` of string type. We have two ways to set values to a struct. In the function `setBook()` we create an instance of a struct with the values we want to insert; keep in mind that the values should be in the order they are defined in the struct, and values to all members are mandatory.
+
+In the second function `setBookAnother()` we are independently assigning values to each member variable in the struct, here we don't need to follow an order and don't need to assign values to all members at once, and to return the values of a struct we can pass them as members; passing an entire struct is not currently supported.
+
+## Nested Struct
+
+We can nest the structs together, let's look at the below example.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract testStrct {
+   struct kyc { 
+        uint iD;
+        string firstName;
+        string lastName;
+        addressDetails location;
+   }
+   
+   struct addressDetails {
+       string buildingName;
+       string street;
+       string state;
+       uint pinCode;
+   }
+   
+   kyc customer;
+   
+   function newCustomer (
+       uint _iD, 
+       string memory _firstName, 
+       string memory _lastName, 
+       string memory _buildingName,
+       string memory _street,
+       string memory _state,
+       uint _pinCode) public {
+           customer = kyc(_iD, _firstName, _lastName, addressDetails(_buildingName, _street, _state, _pinCode));
+       }
+       
+    function _newCustomer (
+       uint _iD, 
+       string memory _firstName, 
+       string memory _lastName, 
+       string memory _buildingName,
+       string memory _street,
+       string memory _state,
+       uint _pinCode) public {
+           customer.iD = _iD;
+           customer.firstName = _firstName;
+           customer.lastName = _lastName;
+           customer.location.buildingName = _buildingName;
+           customer.location.street = _street;
+           customer.location.state = _state;
+           customer.location.pinCode = _pinCode;
+       }
+       
+    function getCustomerDetails() public view returns(kyc memory) {
+        return customer;
+    }
+    
+    function _getCustomerDetails() public view returns(
+        uint, 
+        string memory, 
+        string memory, 
+        string memory, 
+        string memory, 
+        string memory,
+        uint ) {
+        return (
+            customer.iD, 
+            customer.firstName, 
+            customer.lastName, 
+            customer.location.buildingName, 
+            customer.location.street, 
+            customer.location.state,
+            customer.location.pinCode );
     }
 }
 ```
