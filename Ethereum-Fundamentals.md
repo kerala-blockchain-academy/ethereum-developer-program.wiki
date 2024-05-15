@@ -1,63 +1,75 @@
 # Ethereum World Computer
 
-Ethereum is renowned as the world's first programmable blockchain that utilizes blockchain technology to sustain a decentralized network. Within its framework, Ethereum securely stores computer code vital for enabling tamper-proof applications.
+![Ethereum World Computer](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/102_Ethereum-World-Computer.svg)
 
-![](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/1-ewc.png?raw=true)
+Ethereum World Computer denotes the blockchain network formed by connecting individual machines spread across the globe. These machines connected by the network are termed as nodes. The blockchain ledger is equipped to store smart contracts. Whenever a smart contract is deployed, each node in the network also gets a copy of the smart contract. If someone tries to invoke a function in the smart contract, this information is passed to all the nodes in the network. Each node can independently execute the function with the given input in their local copy of the smart contract and verify the result. The function invocations and their results are recorded as transactions on the blockchain ledger. Altogether this network simulates a single computer. 
 
+Such a decentralized global computer requires some properties for persistent functioning.
 
-Ethereum World Computer denotes the blockchain network formed by connecting the individual nodes spread across the globe. The blockchain ledger is equipped to store smart contracts (computer programs). Whenever a smart contract is deployed (installed on the blockchain), each node in the network also gets a copy of the smart contract. If someone tries to invoke a function in the smart contract, this information is passed to all the nodes in the network. Each node can independently execute the function with the given input in their local copy of the smart contract and verify the result. The function invocations and their results are recorded as transactions on the blockchain ledger. 
-
-Maintaining such a decentralized computer has some challenges, which are also known as the key properties of Ethereum World Computer.
 * Determinism
 * Isolation
 * Terminability
 
 ## Determinism
 
-Any operation or program in Ethereum should give the same output to a given set of inputs in any two distinct blockchain nodes. If a function is invoked, and each node in the network gets a different answer, the nodes may not be able to reach a consensus regarding the outcome of the operations. As a result, there will be an inconsistency regarding the ledger entry. 
+Any operation in Ethereum should give the same output for a given set of inputs in any distinct blockchain node. The network can’t reach a consensus if the outputs are different. As a result, there will be an inconsistency regarding the ledger entry.
 
 
 ## Isolation
 
-Being a public network, anyone can deploy smart contracts in Ethereum. If such programs contain malicious code, it may hamper the whole network. An alternative situation may arise if any program running in a node adversely affects the Ethereum network. Thus an isolated environment is required for secure functioning of Ethereum.
+As a public network, anyone can deploy smart contracts in Ethereum. If such programs contain malicious code, they may hamper the whole network. Similarly, other programs in the node should not affect the Ethereum network. Hence, an isolated environment is required for the secure functioning of Ethereum.
 
 ## Terminability
 
-Being self-executing programs, there is no way to intervene and stop a smart contract from execution. If the code contains an infinite loop, all the nodes attempting that specific code may also get trapped in an endless loop, which would eventually cause the Ethereum network to come to a halt. 
+Being self-executing programs, there is no way to intervene and terminate a smart contract from execution. If the code contains an infinite loop, all the nodes attempting that specific code may also get trapped in an endless loop, which would eventually cause the Ethereum network to come to a halt. Thus, there should be checks to ensure terminability of operations.
 
-Ethereum has an inbuilt execution environment called Ethereum Virtual Machine (EVM) to enforce determinism and isolation. Ethereum smart contracts are coded using high-level domain-specific languages such as Solidity, and they are executed on the EVM which has only a limited instruction set which supports only deterministic operations. The EVM executes smart contracts in an isolated environment which doesn't have direct access to the network, data or any other processes. A fee-meter mechanism is used to ensure program terminability. Each basic instruction in a smart contract has an estimated effort (gas) assigned to it. Consequently, each transaction execution has an associated fee corresponding to the total effort required. This pre-paid fee is represented in Ethereum’s native currency- ether. The execution stops when the cost exceeds the pre-paid fee.
-
-To ensure the above properties, it is critical for a contract to be kept isolated in a sandbox to save the entire ecosystem from any negative effects. This sandbox environment is called an Ethereum Virtual Machine.
+To ensure the above properties, it is critical for a contract to be kept isolated in a sandbox to save the entire ecosystem from any negative effects. This sandbox environment is called Ethereum Virtual Machine.
 
 # Ethereum Virtual Machine (EVM)
 
-The Ethereum Virtual Machine (EVM) is the runtime environment for smart contracts in Ethereum. It provides an execution platform for smart contracts and facilitates interactions with the Ethereum network. The EVM is implemented as a sandboxed environment, thereby allowing the execution of smart contracts in a deterministic and isolated setup.
-Ethereum is much beyond a decentralized ledger, it's a transaction-based state machine. The state can be defined as the value of the parameters of a system at a specific time. Ethereum’s world state is represented by the status of all the accounts, represented as a mapping of Ethereum addresses (160-bit values) to accounts. Any network participant can initiate a transaction which may cause a state change. The other participants of the Ethereum network verify, validate and execute the transaction and finally, this state change is committed and propagated throughout the entire network. The world state is persistent. Ethereum also has a violatile machine state, which may vary from block to block according to a set of rules defined by EVM.
+The Ethereum Virtual Machine (EVM) is the runtime environment for smart contracts in Ethereum.
 
-<img src="https://raw.githubusercontent.com/ananthanir/ethereum-developer-program/a08037bd48b290183ba7458efd9ecfc53f411dd3/assets/images/chapter-1/2-evm-architecure%20.svg?token=AGEM5IF2R7F6MA5HT45XB5TGHNJLM" width="900" >
+![EVM Architecture](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/103_EVM-Architecture.svg)
 
-The data elements in EVM are
-* A virtual ROM which is immutable for storing the EVM code- the binary equivalent of Ethereum smart contracts.
-* The machine state is stored in volatile memory and every location is explicitly initialized to zero.
-* The world state is stored in a permanent storage.  
+The components within an EVM may belong to a volatile machine state or a persistent world state or a virtual ROM.  
 
-EVM provides three storage areas:  
+## Machine state
 
-1. **Storage**:  Storage area indicated by each account. It stores the contract state variables. This location is allocated during the creation time of a smart contract.
-2. **Memory**: The memory area holds temporary variables. Memory is only accessible at the time of contract execution and contents get removed between calls.
-3. **Stack**: Stack location used for storing intermediate values in computations. Stack doesn't persist after contract execution. EVM stack can hold 1024 items, each of size 256-bit.
+This area corresponds to elements which depict the state of a smart contract execution. This is a volatile area and it changes with each instruction executed by the EVM. 
 
-### Ethereum as a transaction-based state machine
-When a smart contract code is executed, the EVM updates the Ethereum state by computing valid state transitions as defined by the Ethereum protocol. 
-When a transaction requires the execution of smart contract code, the Ethereum Virtual Machine (EVM) initializes the data associated with the block being generated and the specific transaction. Here, Read-Only Memory (ROM) loads the code of the specific smart contract, resetting the program counter to zero. Furthermore, the storage from the contract account is loaded into storage while the memory is initialized with zeros. The gas available is set to the amount of gas paid by the transaction sender. While execution, EVM pushes the data and operands into a stack and pops them occasionally to perform operations. As code execution progresses, the gas is reduced according to the cost of the required operations. If the gas hits 0, the execution will be halted. Otherwise if the execution completes successfully, the remaining gas will be sent back to the sender, the world state will be updated to reflect the state changes.  
+* Program Counter stores the address of next instruction to be executed.
+* Stack is used by EVM for storing intermediate values in computations. It can hold 256-bit words and has a maximum size of 1024 elements.
+* Gas available refers to the amount of gas paid by the originator of a transaction. Each basic instruction in a smart contract has an estimated effort (gas) assigned to it. 
+* The memory area holds temporary variables of a smart contract. It is only accessible during contract execution and the contents get removed between calls.
 
-## Gas 
-The term 'Gas' implies the unit that measures the computational effort required to execute specific operations in Ethereum. Similar to electricity measurement in ‘Units’, and fuel consumption measurement in ‘Litres’, computational effort in Ethereum is measured as ‘Gas’. Once the effort is measured in gas, the fee for those specific units of gas is calculated in Ether, the native cryptocurrency of Ethereum.
-Setting a fee for transaction executions prevents malicious actors from spamming the network. It also helps to prevent accidental infinite loops and encourages developers to create optimized code for execution in the EVM. In any case, the unused gas will be returned to the user.
+The machine state is cleared after processing each transaction.
+
+## Virtual ROM
+
+Virtual ROM is an immutable area to which the code of the smart contract being executed is loaded. The smart contracts compiled into EVM byte code are permanently stored in the blockchain, and loaded into virtual ROM whenever required for execution.
+
+## World state
+
+Ethereum’s world state is defined by the account balances, contract storage and more. The world state is persistent, the data will be retained as long as the blockchain is live.
+
+## Ethereum as a transaction-based state machine
+
+Ethereum is a transaction-based state machine. Any network participant can initiate a transaction which may cause a state change.  When a smart contract code is executed, the EVM updates the Ethereum state by computing valid state transitions as defined by the Ethereum protocol.
+
+Before executing a transaction, the EVM is initialized with the required data. The ROM will be loaded with the code of that specific smart contract in bytecode format. The program counter is set to zero. The smart contract’s state will be loaded to the storage and the memory is initialized to all zeros. The gas available is set to the amount of gas paid by the transaction sender. As code execution progresses, the gas is reduced according to the cost of the required operations. If the gas hits 0, the execution will be halted. Otherwise, if the execution completes successfully, the remaining gas (if any) will be returned to the sender. Finally the world state will be updated to reflect the state changes imposed by the transaction.
+
+EVM has only a limited instruction set that supports only deterministic operations. The EVM executes smart contracts in an isolated environment which doesn't have direct access to the network, data or any other processes. A fee-meter mechanism is used to ensure program terminability. Consequently, each transaction execution has an associated fee corresponding to the total effort required. This pre-paid fee is represented in Ethereum’s native currency- Ether. The execution stops when the cost exceeds the pre-paid fee.
+
+Thus EVM enforces the key properties required to maintain a decentralized world computer. 
+
+## Gas
+
+Gas refers to the unit that measures the computational effort required to execute specific operations on the Ethereum network.  Just like how electricity is measured in units, fuel consumption is measured in litre, computational effort in Ethereum is measured in units of Gas. Once the effort is measured in gas, the fee for those specific units of gas is calculated in Ether, the native cryptocurrency of Ethereum.
 Gas fees are usually represented in wei, the smallest denomination of Ether.
 
 ## Ether
-Ether (ETH) is the native currency of Ethereum. Ether is a metric unit that has different denominations. The smallest denomination or base unit is known as Wei. The denominations are named after the names of people who played important roles in the evolution of computer science and crypto-economics.
+
+Ether (ETH) is the native currency of Ethereum. Ether is a metric unit and it has different denominations. The smallest denomination or base unit is known as Wei. The denominations are named after the names of people who played important roles in the evolution of computer science and crypto-economics.
 
 | Unit                | Wei Value  | Wei                               |
 | ------------------- | ---------- | --------------------------------- |
@@ -69,10 +81,17 @@ Ether (ETH) is the native currency of Ethereum. Ether is a metric unit that has 
 | milliether (finney) | 1e15 wei   | 1,000,000,000,000,000             |
 | ether               | 1e18 wei   | 1,000,000,000,000,000,000         |
 
-## Ethereum Account
-An Ethereum account is an entity that can hold an ether balance, or send it to another account on the Ethereum blockchain network. There are two types of Ethereum accounts: Externally Owned Accounts (EOAs) and Contract Accounts. An account is recorded in the blockchain state when it receives ether (ETH) or gets associated with a deployed contract code.  
+## Transaction Lifecycle
 
-**Externally Owned Accounts  (EOA)**
+Let us see how an ether transfer transaction is initiated and committed in Ethereum.
+
+![Transaction Flow](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/104_Transaction-Flow.svg)
+
+## Ethereum Account
+
+Alice used her Ethereum account to manage her Ether and perform the transactions. Basically, one requires an Ethereum account to interact with the network. An Ethereum account can hold ether or send it to another account on the Ethereum blockchain network. Ethereum has two main types of accounts: externally owned accounts (EOAs) and contract accounts. EOAs represent individual users and contract accounts represent a smart contract code. An account address may be generated offline. It gets recorded in the blockchain only if a transaction (ether transfer or a code deployment) becomes associated with it. 
+
+### Externally Owned Accounts (EOA)
 
 * EOA can be created at no cost.
 * Each EOA is controlled by a specific private key.
@@ -80,36 +99,37 @@ An Ethereum account is an entity that can hold an ether balance, or send it to a
 * They can initiate a transaction- an ether transfer or contract execution.
 * Only ether transfer can occur between EOAs.
 
-**Contract Accounts**
+### Contract Accounts
 
-* Contract accounts can be created via a special Ethereum transaction which has an associated cost.
-* Contract accounts are controlled by contract code logic.
-* They can only send transactions in response to another transaction.
 * They have an associated code.
 * Contract code execution is triggered by transactions received from other contracts or externally owned accounts.
+* Contract accounts can be created using contract deployment transactions and have an associated cost.
+* Contract accounts are controlled by contract code logic.
+* They can only send transactions in response to another transaction.
 
 Both account types can  
 
 * Receive, hold and send ETH and tokens.
 * Interact with deployed smart contracts.
-Ethereum contracts are live inside the Ethereum Virtual Machine, always executing a particular part of code when triggered by a transaction from an Externally Owned Account.
+
+Ethereum contracts live in virtual ROM inside the Ethereum Virtual Machine and execute its functions when triggered by a transaction from an Externally Owned Account.
 
 ### Address Generation
 
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/3-account-generation.png?raw=true" width="600" >
+![Account Types](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/105_Account-Types.svg)
 
-In the case of externally owned accounts, the address is derived from the [public key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm), which is, in turn, derived from the [private key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm). The public key is similar to a bank account number, and the private key is similar to the secret PIN. The private key provides access to the account the same way a secret PIN does for the bank account. Ethereum uses elliptic curve cryptography which is a type of public key (asymmetric) cryptography to create the public-private key pair. A private key is just a randomly picked 256-bit number. The public key is calculated from the private key using elliptic curve multiplication, a function which is practically irreversible. EOA addresses are derived from the last 20 bytes of the Keccak-256 hash of the public key. EOAs are also termed user accounts, as these are controlled by users who own the private key.
+In the case of externally owned accounts, the address is derived from the [public key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm), which is, in turn, derived from the [private key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm). The public key resembles a bank account number. Similarly, the private key corresponds to the secret PIN. The private key allows access to the account the same way a secret PIN does for the bank account. A private key is just a randomly picked 256-bit number. The public key is calculated from the private key using an irreversible function. EOA addresses are derived from the last 20 bytes of the Keccak-256 hash of the public key. EOAs are also termed user accounts, as these are controlled by users who own the private key.
 
-The address of contract accounts are derived from the sender’s address (who has deployed the contract) and the nonce value associated with the sender address.
+The addresses of contract accounts are derived from the sender’s address (who has deployed the contract) and the nonce value associated with the sender's address.
 
 Ethereum accounts have four fields  
 
 * **nonce** - is a counter used to keep track of the number of transactions sent from a particular account address. This ensures that transactions are only processed once. In the case of a contract account, this value keeps track of the number of contracts created by the account.
-* **balance ** - the amount of Ether owned by the address, which is always specified in Wei. Wei is the smallest denomination of Ether (ETH). And 1e+18 wei is one Ether.
-* **codeHash ** - refers to the hash of the code associated with an account in the Ethereum Virtual Machine. Contract accounts are the ones that have value in the codeHash field. Once assigned, this value cannot be changed. The codeHash value for externally owned accounts is the hash of an empty string.
-* **storageRoot ** -  The 256-bit hash of the root node of a [Merkle Patricia Trie](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490), a structure used to represent the account storage.
+* **balance** - the amount of Ether owned by the address, which is always specified in Wei. Wei represents the smallest denomination of Ether (ETH) where 1018 wei is one Ether.
+* **codeHash** - refers to the hash of the code associated with an account in the Ethereum Virtual Machine. Contract accounts have value in the codeHash field. Once assigned, this value cannot be changed. The codeHash value for externally owned accounts is the hash of an empty string.
+* **storageRoot** -  The 256-bit hash of the root node of a [Merkle Patricia Trie](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490), a structure used to represent the account storage.
 
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/4-world-state.png?raw=true" width="600" >
+The world state is represented by a data structure called modified [Merkle Patricia Trie](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490). It is stored by the nodes in a database, and the hash of the root node of this structure is used to identify the entire state.
 
 # Consensus
 The consensus mechanism is the core of any blockchain system. It defines the rules by which the participants agree on the same copy of the ledger. Prior to the Merge, Ethereum was running on proof of work consensus. The first phase of the Serenity upgrade established the Beacon chain as a separate blockchain that runs on Proof of Stake consensus. Ethereum switched its consensus mechanism from proof of work to proof of stake once the merge was complete on September 15, 2022. Under the proof of stake consensus, a group of validators is responsible for creating blocks.
