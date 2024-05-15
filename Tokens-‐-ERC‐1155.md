@@ -28,31 +28,31 @@ function isApprovedForAll(address _owner, address _operator) external view retur
 
 ERC- 1155 contract must implement all the functions present in the interface.
 
-### `safeTransferFrom`
+#### `safeTransferFrom`
 
 This Function is used to safely transfer tokens with a particular ID from owner to recipient. 
 
-### `safeBatchTransferFrom`
+#### `safeBatchTransferFrom`
 
 This function is used to transfer a batch of tokens from owner to recipient. Since ERC1155 makes fungible tokens this particular function is useful to transfer a set of tokens other than transferring one by one token of a particular type.
 
-### `balanceOf`
+#### `balanceOf`
 
 This Function is to get the number of tokens with a specific id the given address holds.
 
-### `balanceOfBatch`
+#### `balanceOfBatch`
 
 This Function to get the balance of multiple account/token pairs
 
-### `setApprovalForAll`
+#### `setApprovalForAll`
 
 This function is used to enable or disable approval for third party to manage tokens.
 
-### `isApprovedForAll`
+#### `isApprovedForAll`
 
 This function to know the approval status of  an operator
 
-### Events on ERC-1155
+#### Events on ERC-1155
 
 ```solidity
 event TransferSingle(address indexed operator, address indexed from, address indexed to, 
