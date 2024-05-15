@@ -465,8 +465,35 @@ Visibility types for functions defined in contracts have to be specified explici
 
 |            | User | Self | External Contract | Derived Contract |
 | ---------- | ---- | ---- | ----------------- | ---------------- |
-| `public`   |  ✅  |  ✅  |  ✅               |  ✅              |
-| `private`  |  ❌  |  ✅  |  ❌               |  ❌              |
-| `internal` |  ❌  |  ✅  |  ❌               |  ✅              |
-| `external  |  ✅  |  ❌  |  ✅               |  ✅              |
+| `public`   |  ✅  |  ✅  |  ✅  |  ✅  |
+| `private`  |  ❌  |  ✅  |  ❌  |  ❌  |
+| `internal` |  ❌  |  ✅  |  ❌  |  ✅  |
+| `external` |  ✅  |  ❌  |  ✅  |  ✅  |
 
+The below example shows how to declare a function as `public`, `private`, `internal`, or `external`. At the moment, one can't immediately notice all the differences but the obvious ones can be found while deploying the below contract. Compile and deploy the contract to JavaScript VM using the Remix IDE.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.1;
+
+contract FunctionTest {
+    uint var1;
+    
+    function getVar1() view external returns(uint) {
+        return var1;
+    }
+    
+    function callSetVar1(uint _var) public {
+        setVar1(_var);
+        setVar2(_var);
+    }
+    
+    function setVar1(uint _var1) private {
+        var1 = _var1;
+    }
+    
+    function setVar2(uint _var1) internal {
+        var1 = _var1;
+    }
+}
+```
