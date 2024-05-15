@@ -184,6 +184,68 @@ uint256 number = 123;
 There are three types of variables in Solidity:
 
 * **State Variables** − Variables whose values are permanently stored in contract storage.
-* **Local Variables** − Variables whose values are present till the function is executing, and are stored in memory.
+
+```solidity
+// SPDX-License-Identifier: MIT
+
+pragma solidity 0.8.1;
+
+contract Storage {
+
+    bytes32  msgValue; // State variable
+
+    function store() public {
+        msgValue  = "Hello Byte"; // Using State variable
+    }
+}
+```
+
+* **Local Variables** − Variables whose values are present till the function is executing, and are stored in memory. Variables whose values are available only within a function where it is defined. Function parameters are always local to that function.
+
+```solidity
+// SPDX-License-Identifier: MIT
+
+pragma solidity 0.8.1;
+
+contract Storage {
+
+    uint256 result; // State variable
+
+    // function parameter(s) are  also local variable
+    function add(uint256 number1) public {  
+        uint number2 = 1234;  // local variable
+        
+        result = number1 + number2;
+    }
+
+    function retrieve() public view returns (uint256){
+        return result;
+    }
+}
+```
+
 * **Global Variables** − Special variables that exist in the global namespace are used to get information about the blockchain.
+
+These are special variables that exist in the global workspace and provide information about the blockchain and transaction properties. Some examples are:
+
+* `msg.sender`: returns an address, that of the sender of the message
+* `now`: current block timestamp UNIX timestamp format.
+The complete list is available [here](https://docs.soliditylang.org/en/v0.8.25/units-and-global-variables.html).
+
+```solidity
+// SPDX-License-Identifier: MIT
+
+pragma solidity 0.8.1;
+
+contract Storage {
+    
+    function msgSender() public view returns(address){
+        return msg.sender;
+    }
+
+    function getTime() public view returns(uint){
+        return block.timestamp;
+    }
+}
+```
 
