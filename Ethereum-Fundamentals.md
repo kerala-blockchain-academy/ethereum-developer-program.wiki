@@ -62,12 +62,12 @@ EVM has only a limited instruction set that supports only deterministic operatio
 
 Thus EVM enforces the key properties required to maintain a decentralized world computer. 
 
-## Gas
+# Gas
 
 Gas refers to the unit that measures the computational effort required to execute specific operations on the Ethereum network.  Just like how electricity is measured in units, fuel consumption is measured in litre, computational effort in Ethereum is measured in units of Gas. Once the effort is measured in gas, the fee for those specific units of gas is calculated in Ether, the native cryptocurrency of Ethereum.
 Gas fees are usually represented in wei, the smallest denomination of Ether.
 
-## Ether
+# Ether
 
 Ether (ETH) is the native currency of Ethereum. Ether is a metric unit and it has different denominations. The smallest denomination or base unit is known as Wei. The denominations are named after the names of people who played important roles in the evolution of computer science and crypto-economics.
 
@@ -81,17 +81,17 @@ Ether (ETH) is the native currency of Ethereum. Ether is a metric unit and it ha
 | milliether (finney) | 1e15 wei   | 1,000,000,000,000,000             |
 | ether               | 1e18 wei   | 1,000,000,000,000,000,000         |
 
-## Transaction Lifecycle
+# Transaction Lifecycle
 
 Let us see how an ether transfer transaction is initiated and committed in Ethereum.
 
 ![Transaction Flow](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/104_Transaction-Flow.svg)
 
-## Ethereum Account
+# Ethereum Account
 
 Alice used her Ethereum account to manage her Ether and perform the transactions. Basically, one requires an Ethereum account to interact with the network. An Ethereum account can hold ether or send it to another account on the Ethereum blockchain network. Ethereum has two main types of accounts: externally owned accounts (EOAs) and contract accounts. EOAs represent individual users and contract accounts represent a smart contract code. An account address may be generated offline. It gets recorded in the blockchain only if a transaction (ether transfer or a code deployment) becomes associated with it. 
 
-### Externally Owned Accounts (EOA)
+## Externally Owned Accounts (EOA)
 
 * EOA can be created at no cost.
 * Each EOA is controlled by a specific private key.
@@ -99,7 +99,7 @@ Alice used her Ethereum account to manage her Ether and perform the transactions
 * They can initiate a transaction- an ether transfer or contract execution.
 * Only ether transfer can occur between EOAs.
 
-### Contract Accounts
+## Contract Accounts
 
 * They have an associated code.
 * Contract code execution is triggered by transactions received from other contracts or externally owned accounts.
@@ -122,7 +122,7 @@ In the case of externally owned accounts, the address is derived from the [publi
 
 The addresses of contract accounts are derived from the sender’s address (who has deployed the contract) and the nonce value associated with the sender's address.
 
-Ethereum accounts have four fields  
+Ethereum accounts have four fields: 
 
 * **nonce** - is a counter used to keep track of the number of transactions sent from a particular account address. This ensures that transactions are only processed once. In the case of a contract account, this value keeps track of the number of contracts created by the account.
 * **balance** - the amount of Ether owned by the address, which is always specified in Wei. Wei represents the smallest denomination of Ether (ETH) where 1018 wei is one Ether.
@@ -131,142 +131,81 @@ Ethereum accounts have four fields
 
 The world state is represented by a data structure called modified [Merkle Patricia Trie](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490). It is stored by the nodes in a database, and the hash of the root node of this structure is used to identify the entire state.
 
-# Consensus
-The consensus mechanism is the core of any blockchain system. It defines the rules by which the participants agree on the same copy of the ledger. Prior to the Merge, Ethereum was running on proof of work consensus. The first phase of the Serenity upgrade established the Beacon chain as a separate blockchain that runs on Proof of Stake consensus. Ethereum switched its consensus mechanism from proof of work to proof of stake once the merge was complete on September 15, 2022. Under the proof of stake consensus, a group of validators is responsible for creating blocks.
+# Ethereum Transaction
 
-**Beacon Chain**  
-
-The Beacon Chain is the consensus engine of Ethereum, the part that coordinates the entire system. The beacon chain randomly selects validators for a block based on a pseudorandom process called RANDAO and manages the consensus mechanism. It stores a registry of validator addresses, the state of each validator, attestations (validator votes), and blob data. The Ethereum Beacon Chain is named after the randomness beacon, a cryptographic service that provides a public source of random numbers. 
-
-**Validator**  
-
-One can become a validator by depositing 32 ETH using a specific transaction in the deposit contract in the Ethereum mainnet. Every time a valid deposit occurs, an event is triggered. The beacon chain references this event log. Once the deposit is made and detected by the nodes, the validator is activated. The validators are responsible for creating new blocks (block proposer) and voting on a proposed block (committee).
-Validators are rewarded for honest behaviour and also penalized for dishonest behaviour. The rewards and penalties are decided based on the specific scenario. Accordingly, each validator’s deposit rises and falls with rewards and penalties.
-
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/5-validator-lifecycle.png?raw=true" width="900" >
-
-
-**Proof of Stake (PoS)**
-
-Time is divided into epochs, which are further subdivided into 32 slots of 12 seconds each. Before the start of an epoch, each slot is assigned a validator as a block proposer, and a specific group of validators(minimum 128) is called a committee. A validator can only be in one committee per epoch. There can also be more than one committee per slot. All the committees must be of the same size.
-
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/6-eth2.0-proof-of-stake.png?raw=true" width="900" >
-
-During each slot, its block proposer will select a block to append to the existing chain, and the committee will vote to add this to the main chain. These votes are termed attestations and are weighted by the validator’s deposit. The validators broadcast their votes, and a block that gets a two-thirds majority of validator votes is accepted.
-
-The majority is decided based on the weight of deposits rather than the number of validators. 2/3 rd majority refers to a set of validators whose total deposit size equals 2/3 of the total deposit size of that set of validators. Only epoch-boundary blocks (checkpoints) can be justified and finalized. When a checkpoint is finalized, all the blocks after the previous checkpoint and the current finalized checkpoint also become finalized.
-
-## Block
-
-The number of transactions in the Ethereum network at a time is very high, so these transactions are committed as batches known as blocks. A block may contain hundreds of transactions.
-
-The blocks are strictly ordered inorder to maintain the transaction history. Every new block will have a reference to the parent block (previous block). These references are hashes that are cryptographically derived from the data of the block. This prevents fraudulent activities because any change in the block data will change the hash and this can be detected.
-
-Ethereum uses multiple[ Merkle Patricia Tries](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490) to represent actual data corresponding to its state and transactions. The Keccak-256 [hash](https://kbaiiitmk.medium.com/hash-function-the-heart-of-blockchain-fa35e90e0bc1) of root of these trie structures are inserted in the blocks.
-
-Below is the current structure of Ethereum block.
-
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/7-ethereum-block-structure.png?raw=true" width="700" >
-
-**Fields in a block**  
-
-* **slot**: the timeslot number the block belongs to
-* **proposer_index**: the ID of the validator proposing the block
-* **parent_root**: the hash of the preceding block
-* **state_root**: identifier of the entire state of the system. 
-
-Consensus Information part consists of fields related to the Proof of Stake algorithm.  
-
-* **randao_reveal**: Block proposer’s sign on current epoch. A value used to randomly select the next block proposer. 
-* **eth1_data**: Status of the deposit contract
-* **graffiti**: Arbitrary data used by validator to tag blocks 
-* **Proposer_slashings** & **attester_slashings**: List of validators to be slashed
-* **attestations**: List of votes in favour of the current block
-* **deposits**: List of new deposits to the deposit contract
-* **voluntary_exits**: List of validators exiting the network
-* **sync_aggregate**: Subset of validators used to serve light clients ( devices which have low resources)
-* **bls_to_execution_changes**: Number of validators that have changed their stake withdrawal credentials from BLS format to execution address format.
-* **blob_kzg_commitments**: Cryptographic commitment of data stored in blob.
-
-The execution_payload section will consist of transactions passed from the execution client (EVM).  
-
-* **parent_hash**: hash of the parent (previous) block
-* **fee_recipient**: validator which receives the transaction fees
-* **state_root**: Keccak-256 hash of root node of the state trie generated after applying changes in this block. 
-* **receipts_root**: Keccak-256 hash of root node of the receipts trie, created over the receipts of all transactions included in this block.
-* **logs_bloom**: data structure containing indexed log entries from transactions receipts 
-* **prev_randao**: value used in random validator selection. This field replaced an earlier field mixHash, related to PoW.
-* **block_number**: the number of the current block
-* **gas_limit**: current maximum gas allowed for current block
-* **gas_used**: the actual amount of gas used by transactions in current block
-* **timestamp**: the time when the block was created 
-* **extra_data**: arbitrary additional data as raw bytes
-* **base_fee_per_gas**: the minimum fee per gas required for a transaction to be included in a block.
-* **block_hash**: Hash of execution payload block
-* **transactions_root**: The Keccak-256 root hash of root node of transactions trie, created over all the transactions included in the block
-* **withdrawals**: list of validator withdrawals
-* **withdrawals_root**: root hash of validator withdrawal data.
-* **blob_gas_used** and **excess_blob_gas** fields have gas usages about blob storage in the consensus layer.
-* **parentBeaconBlockRoot**: hash of the parent beacon block for the given execution block.
-* **total_difficulty**: A field which represents the cumulative difficulty till the current block. This was relevant suring PoW stage of Ethereum.
-* **transaction list**: list of transactions batched together in the block.
-
-Several previous fields like **ommers**, **ommersHash**, **difficulty**, **mixHash**, **nonce**, etc are now deprecated and either contain default or a constant value.
-
-**Block Size**  
-
-The blocks are bound by a size limit. One can't create a block with a huge number of transactions. To execute a transaction, a certain cost must be paid, which is known as gas. Each block has a gas limit, which is the total  amount of gas that can be spent by all transactions in the block. Each block has a target size of 15 million gas, but the size of blocks will increase or decrease under network demands, up until the block limit of 30 million gas. This is because, an arbitrarily large  block will affect the network, due to limitations in space and speed. 
-
-## Ethereum Transaction
-Transactions are the only elements that can change or update the Ethereum state.
-
-Ethereum transaction is an action initiated by an EOA account, normally controlled by users using the private key.
-
-Any state-changing transaction should be broadcasted to the Ethereum network to be verified and recorded in a block.
+Ethereum transactions are actions initiated by externally owned accounts. Transactions are the only elements that can change or update the Ethereum state. These transactions are broadcast to all the nodes in the Ethereum network.
 
 ### Transaction Structure
 
 A basic Ethereum transaction has the following attributes.
 
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/8-ethereum-tx-structure.png?raw=true" width="600" >
+![Transaction Structure](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/106_Transaction-Structure.svg)
 
-* **Nonce**:  Nonce in a transaction is a sequence number of transactions from an Ethereum account.
-* **gasLimit**: It is the maximum amount of gas user is happy to spend on a specific transaction. 
-* **maxPriorityFeePerGas**: the maximum amount of gas to be included as a tip to the validator
-* **maxFeePerGas**:  the maximum amount of gas willing to be paid for the transaction (inclusive of baseFeePerGas and maxPriorityFeePerGas)
-* **To**: Destination account address; this is either an externally owned account (EOA) or a contract account.
-* **Value**: It represents the amount of ether/wei from the sender to the receiver.
-* **v** along with **r**, **s** from the digital signature.
-* **Data**: Data field is for contract activities (deployment or execution of the contract).
+* **nonce**:  Nonce in a transaction is a sequence number of transactions from an Ethereum account.
+* **gasLimit**: It is the maximum amount of gas the user is happy to spend on a specific transaction. 
+* **maxPriorityFeePerGas**: the maximum amount of gas to be included as a tip for the validator.
+* **maxFeePerGas**:  the maximum amount of gas willing to be paid for the transaction (inclusive of baseFeePerGas and maxPriorityFeePerGas).
+* **to**: destination account address; this is either an externally owned account (EOA) or a contract account.
+* **value**: it represents the amount of Ether to be transferred from the sender to the receiver.
+* **digital signature**: the digital signature generated by signing the transaction using the private key of the sender.
+* **data**: the data field is for contract activities (deployment or execution of the contract).
 
-Apart from the above basic structure, there are some specific types of transactions which have additional fields as per their purpose.
+Apart from the above basic structure, there are some specific types of transactions which have additional fields based on their purpose.
 
 ### Transaction Fee
 
-Each transaction has an associated fee, which is paid in ether.
+If you need to perform a transaction in Ethereum, a fee must be paid. Setting a fee for transaction executions prevents malicious actors from spamming the network. It also helps to prevent accidental infinite loops and encourages developers to create optimized code for execution in the EVM. In any case, the unused gas will be returned to the user. The gas is also a way in which EVM ensures the terminable nature of Ethereum World Computer i.e. once the allocated gas for an operation is consumed, the operation stops, irrespective of its completion status.
 
-Gas refers to a unit that estimates the amount of computational work required for executing specific operations under the EVM. Gas cost is expressed in ether.
+Transaction Fee (paid in Ether)  = Gas Limit *(Base fee + Tip)
 
-Gas for every single operation is fixed. However, the smart contract code can be complex. For instance, a small piece of code can generate a lot of computational work, similarly, a long piece of code can generate less computational work. Due to this factor, EVM expenses are calculated based on the measure of finished work.
+The base fee is the minimum price per unit of gas the user has to pay. The base fee will be burnt (destroyed by removing from circulation), so users are expected to include a tip (priority fee) in their transactions. The tip incentivizes validators to process transactions and is usually set automatically by wallets. The burning of the base fees is intended to make ETH deflationary.
+ 
+Gas fees are usually represented in wei. Gas for every single operation is fixed. However, the smart contract code can be complex. For instance, a small piece of code can generate a lot of computational work if its underlying EVM instructions are costly. Similarly, a long piece of code can generate less computational work if its underlying EVM instructions are less expensive. Due to this factor, EVM expenses are calculated based on the measure of work done by the EVM.
 
-**_Transaction Fee (paid in ether)  = Gas Limit *(Base fee + Tip)_**
+# Account-Balance Model
 
-The base fee is the minimum price per unit of gas the user has to pay. The base fee will be burnt (destroyed by removing from circulation), so users are expected to include a tip (priority fee) in their transactions. The tip incentivizes validators to process transactions in blocks and is usually set automatically by wallets. The burning of the base fees is intended to make ETH deflationary. 
+Ethereum represents the state changes caused by transactions using a record-keeping method called the account-balance model. This system is similar to the traditional banking system.
 
-**Note**: Prior to the London upgrade, the transaction fee was calculated as: Transaction Fee  = Gas Limit * Gas Price
+The global state stores a list of accounts with balances, codes, and internal storage. A transaction is valid if the sending account has enough balance to pay for it.  Once the transaction is processed, the value is debited from the sending account, and the receiving account is credited with the amount/value.
 
-The gas is also a way in which EVM ensures the terminable nature of **Ethereum World Computer** i.e. when the allotted gas for an operation is consumed, the operation gets stopped regardless of being completed or not.
+This simple record-keeping model is helpful for developers who develop complex smart contracts, mainly those that require state information. It also helps validate the sender's balance prior to transaction processing.
 
-## Account/Balance Model
-Ethereum records transactions using a record-keeping model called account-balance model. This system is similar to the traditional banking system. Under the Account/Balance Model, network nodes store the world state locally rather than transferring with the blocks.
+The Account-Balance Model may be exposed to [double-spending](https://kbaiiitmk.medium.com/the-bitcoin-double-spending-business-7b78221f501c) attacks. Such attempts are prevented using an incrementing nonce. Each account has a globally accessible nonce, which is a sequence number. Every time a transaction is made from an account, the nonce is increased by one. This nonce value will be included in the transaction also. Even if double spending is attempted, the nonce mismatch can be used to detect it. A block having a transaction with an incorrect nonce is considered invalid.
 
-**Account/Balance Model**
+# Block
 
-The global state stores a list of accounts with balances, code, and internal storage. A transaction is valid if the sending account has enough balance to pay for it. Once the transaction is processed, the sending account is debited and the receiving account is credited with the value.
+The transactions are committed to the ledger in batches called blocks. A block may contain an ordered list of transactions along with some metadata.  They are created by validators selected by the proof of stake consensus.
+ 
+The blocks are strictly ordered in order to maintain the transaction history. Every new block will have a reference to the parent block (previous block). These references are hashes that are cryptographically derived from the data of the block. This prevents fraudulent activities because any change in the block data will change the hash and this can be detected. Thus Ethereum blockchain securely stores the transaction details in its blocks.
 
-**Benefits:**
+Ethereum uses multiple [Merkle Patricia Tries](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490) to represent actual data corresponding to its state and transactions. The Keccak-256 [hash](https://kbaiiitmk.medium.com/hash-function-the-heart-of-blockchain-fa35e90e0bc1) of the root of these trie structures are inserted in the blocks.
+A detailed structure of the Ethereum block is available [here](http://assets/docs/Ethereum%20Block%20Structure.pdf).
 
-* Simplicity:  Ethereum opted for a simple record-keeping model which is helpful for developers who develop a complex smart contract, mainly the ones that require state information.
-* Efficiency:  The Account/Balance Model is considered efficient as it helps in validating the sender's balance prior to transaction processing.
+## Block Size
 
-The Account/Balance Model may be exposed to [double-spending](https://kbaiiitmk.medium.com/the-bitcoin-double-spending-business-7b78221f501c) attacks. Such attempts are prevented using an incrementing nonce. Each account has a globally accessible nonce, which is a sequence number. Every time a transaction is made, the nonce is increased by one. Even if double spending is attempted, the nonce mismatch can be used to detect it. A block having a transaction with an incorrect nonce is considered invalid.
+The blocks are bound by a size limit. Each block has a gas limit, which is the total  amount of gas that can be spent by all transactions in the block. Though the target size is 15 million gas, the size of blocks may vary according to network demands. It can increase  until the maximum block limit of 30 million gas. The size limitation is imposed since processing an arbitrarily large block may limit  the Ethereum network performance. 
+Ethereum protocol will work properly only if all the participants in the network have the exact same copy of the blockchain ledger. This is ensured by the consensus mechanism.
+
+# Consensus
+
+The consensus mechanism defines the rules by which the participants agree on the same copy of the ledger. At the time of launch, Ethereum was based on proof of work consensus, where a miner was responsible for block creation. Later, a multi-stage upgrade plan for changing the consensus to proof of stake was devised. The first phase of the upgrade established the [Beacon chain](https://medium.com/blockchain-stories/ethereum-2-0-the-beacon-chain-d669fa65e50d) as a separate blockchain that runs on Proof of Stake consensus. Ethereum switched its consensus mechanism from proof of work to proof of stake once the merge between the beacon chain and the Ethereum mainnet was complete on September 15, 2022. Under the proof of stake consensus, a group of validators is responsible for creating blocks.
+
+## Beacon Chain  
+
+The Beacon Chain is the consensus engine, that enforces the proof of stake consensus in Ethereum. The beacon chain randomly selects validators for a block based on a pseudorandom process called RANDAO and manages the consensus mechanism. It stores a registry of validator addresses, the state of each validator, attestations (validator votes), and blob data. The Ethereum Beacon Chain is named after the randomness beacon, a cryptographic service that provides a public source of random numbers. 
+
+## Validator
+
+One can become a validator by depositing 32 ETH using a specific transaction in the [deposit contract](https://github.com/ethereum/consensus-specs/blob/dev/specs/phase0/deposit-contract.md) in the Ethereum mainnet. Once the deposit is made and detected by the nodes, the validator is activated. The validators are responsible for creating new blocks (block proposer) and voting on a proposed block (committee). When the block gets approved, the validators get a specific amount of newly created ether as a reward.
+Validators are rewarded for honest behaviour and also penalized for dishonest behaviour. The rewards and penalties are decided based on the specific scenario. Accordingly, each validator’s deposit rises and falls with rewards and penalties.
+
+![Validator Lifecycle](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/108_Validator-Lifecycle.svg)
+
+## Proof of Stake (PoS)
+
+The validators are the participants in the proof of stake consensus. Under this scheme, time is divided into epochs, which are further subdivided into 32 slots of 12 seconds each. Before the start of an epoch, each slot is assigned a validator as a block proposer, and a specific group of validators(minimum 128) as validator committee. A validator can only be in one committee per epoch. There can also be more than one committee per slot. All the committees must be of the same size.
+
+![Proof Of Stake](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/107_Proof-Of-Stake.svg)
+
+During each slot, its block proposer will select a block to append to the existing chain, and the committee will vote to add this to the main chain. These votes are termed attestations and are weighted by the validator’s deposit. The validators broadcast their votes, and a block that gets a two-thirds majority of validator votes is accepted.
+The majority is decided based on the weight of deposits rather than the number of validators. 2/3 rd majority refers to a set of validators whose total deposit size equals 2/3 of the total deposit size of that set of validators. The first block in an epoch is termed as a checkpoint. Only checkpoints can be [justified](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/) and [finalized](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/).
