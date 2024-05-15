@@ -76,3 +76,37 @@ To create a `uint` variable the following syntax is used:
 ```solidity
 uint variable_name = value
 ```
+
+## String
+
+Solidity program supports string literals, these are written with either double or single quotes ("foo" or 'bar'). To declare a string variable, we use the keyword `string` followed by the name of the variable and the optional assignment of value to the variable.
+
+To create a `string` variable the following syntax is used:
+
+```solidity
+string variable_name = value
+```
+
+## Address
+
+Remember, we learned about EOA and Contract Accounts in the Accounts unit. The `address` type is a special type provided by Solidity to store EOA and Contract Account addresses. The size of an `address` is 20 bytes.
+
+To create an address variable the following syntax is used:
+
+```solidity
+address variable_name = value
+```
+
+The address comes in two identical flavors:
+
+* `address`: which is used to hold the Ethereum address of the size 20 bytes (already learned).
+* `address payable`: it is the same as the `address` but with additional member functions `transfer` and `send`. Basically, we can send ether to `address payable` but not to `address`.
+
+`address payable` can be implicitly converted to `address` but to convert from `address` to `address payable` you have to do it explicitly by using `payable(address).`
+
+Supported Operators: `<=`, `<`, `==`, `!=`, `>=` and `>`
+
+#### Members of `address payable`:
+
+* `balance`: to get the balance of a corresponding address
+* `transfer`: to transfer ether to an address from the contract address (the contract will be the one from which it was invoked). In case the transfer is rejected or failed, the function will automatically `revert` the transaction. The transfer has a low-level counterpart known as `send`, which does the same but will not revert the transaction, instead will return a false value upon failure.
