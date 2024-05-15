@@ -296,3 +296,158 @@ contract ExampleStateVariable {
     uint internal var3 = 789;
 }
 ```
+
+# Functions
+
+A function is a block of code that accepts an arbitrary length of solidity types as input and provides an arbitrary length of solidity types as result. The function syntax is as follows:
+
+```solidity
+function name () visibility_modifier {
+}
+```
+
+The declaration starts by using the keyword `function` followed by the name of the function. There are no specific naming conventions in the Solidity official documents, just follow the JavaScript naming convention; like don't use special symbols other than underscore or dash, don't add number at the beginning, can start using underscore etc.; followed by the visibility modifier for the function.
+
+Example:
+
+```solidity
+function store() public {
+}
+```
+
+Here the function name is `store`, has `public` visibility which specifies who can access the function.
+
+## Function Input Parameters
+
+A function may have zero or more input parameters. Function parameters can be declared in the same way as a state variable declaration, without the accessibility modifier. Function parameters can be used as any other local variables and they can also be assigned to.
+
+The syntax for the function when input parameter comes into play is:
+
+```solidity
+function name(parameter_type parameter_label) visibility_modifier {
+}
+```
+
+Example:
+
+```solidity
+function store(uint256 num) public {
+}
+```
+
+When calling a function from other functions, the parameters can be passed as values or as labeled values. The below example depicts that property.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Storage {
+
+    uint256 number;
+    
+    // function to store value to number variable
+    function store(uint256 num) public {
+        number = num;
+    }
+    
+    // calling store function from another function
+    function callStore() public {
+        store(1001);
+    }
+    
+    // calling store function from another function
+    // by specifying input parameter name
+    function callStoreAnother() public {
+        store({num: 1001});
+    }
+
+    // function to retrieve the data in number variable
+    function retrieve() public view returns (uint256){
+        return number;
+    }
+}
+```
+
+## Return Values
+
+Just like function parameters, a function may have zero or more return values. In case if a function does not have any return values the entire return section is omitted. The syntax for the function when input parameter comes into play is:
+
+```solidity
+function name() visibility_modifier mutability returns(parameter_type parameter_label) {
+}
+```
+
+The mutability specifies the function's nature of interaction with the blockchain state.
+
+Example:
+
+```solidity
+function retrieve() public view returns (uint256){
+        return number;
+}
+```
+
+Return values can be specified by specifying each return value data type and then using the `return` keyword to return the values. Another way is to label return values in the function header then assign the result that label. Both options are shown below:
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Storage {
+
+    uint256 number;
+
+    // function to store value to number variable
+    function store(uint256 num) public {
+        number = num;
+    }
+
+    // function to retrieve the data in number variable
+    function retrieve() public view returns (uint256){
+        return number;
+    }
+    
+    // function to retrieve the data in number variable
+    // using output parameter label instead of return keyword
+    function retrieveAnother() public view returns (uint256 _num){
+        _num = number;
+    }
+}
+```
+
+In case you want to store the return value of the function to variable(s), that can be done as follows.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.1;
+
+contract Storage {
+    uint256 square;
+    uint256 total;
+    uint256 product;
+    
+    // a function to find square of a number
+    // which has one output parameter
+    function findSquare(uint256 number1) private pure returns (uint256 _total) {
+        return number1 * number1;
+    }
+    
+    // a function to find the total and Product of two numbers
+    // has two output parameters
+    function findTotalandProduct(uint256 number1, uint256 number2) private pure returns (uint256 _total, uint256 _product) {
+        return (number1 + number2, number1 * number2);
+    }
+    
+    // the function that calls and stores the data
+    function storeValues(uint256 number1, uint256 number2) public {
+        
+        // storing the result of function findSquare() into variable
+        square = findSquare(number1);
+        
+        // storing the result of function findTotalandProduct() into a tuple
+        (total, product) = findTotalandProduct(number1, number2);
+    }
+}
+```
+
+_**Note**: If you use a dynamic variable type as an input or output parameter you should use that type with the keyword `memory`._
