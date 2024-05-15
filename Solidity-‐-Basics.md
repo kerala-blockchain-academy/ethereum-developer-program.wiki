@@ -290,7 +290,7 @@ datatype visibility_modifier name_of_variable = value
 
 pragma solidity 0.8.20;
 
-contract ExmapleStateVariable {
+contract ExampleStateVariable {
     uint public var1 = 123;
     uint private var2 = 456;
     uint internal var3 = 789;
