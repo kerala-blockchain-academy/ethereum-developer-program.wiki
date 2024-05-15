@@ -1070,3 +1070,136 @@ contract testStrct {
     }
 }
 ```
+
+# Data Location
+
+The reference type has an extra annotation to specify the data location, that is where it is stored. The data locations are:
+
+* Memory
+* Storage
+* Calldata
+
+Call data is the same as memory, it is non-modifiable, non-persistent, and is used to store function arguments. Before Solidity version 0.5.0, there was no need to explicitly specify the data location for the reference type variables.
+
+## Data Location and Assignment Behavior
+
+* Assignments between storage and memory (or calldata) always create independent copies.
+* Assignments from memory to memory only create references. That is, change in one place is reflected in another because all the variables point to the same data location.
+* Assignments from storage to a local storage variable also assign references.
+* All other assignments to storage always create copies.
+
+# Mapping
+
+The mapping type is a key-value data structure, which is similar to the [hash table](https://en.wikipedia.org/wiki/Hash_table). A hash table initializes every possible key with a value whose byte representation is all zero, which is usually a type's default value. But in the mapping, even though it's a key-value data structure, the key is not stored in the mapping, instead, the hash value of the key is stored along with the value.
+
+As mapping does not store keys nor have any length, it demands the assigned keys to get erased. Mappings can only be located in storage. If mappings are used in any struct or array the same rules are applied to those instances also.
+
+The syntax for mapping is:
+
+```solidity
+mapping (key => value) name_of_mapping
+```
+
+The mapping is declared with the keyword `mapping` and each key will have a corresponding value. Key and value can be any of the datatypes that you want to map.
+
+In DApp, most of the data are stored with a combination of `mapping` and `struct`.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract testMapping {
+   struct Book { 
+        uint id;
+        string title;
+        string author;
+   }
+   
+   mapping(uint => Book) books;
+
+   function setBook() public {
+        books[1001] = Book(1001, 'Learn Ethereum Part 1', 'KBA');
+   }
+   
+   function setBookAnother() public {
+        books[1002].id = 1002;
+        books[1002].title = 'Learn Ethereum Part 2';
+        books[1002].author = 'KBA';
+   }
+   
+   function getBookDetails() public view returns (uint, string memory, string memory) {
+        return (books[1001].id, books[1001].title, books[1001].author);
+   }
+}
+```
+
+If you mark a state variable of the type `mapping` as `public`, then a getter function is created for that mapping in which the key will be the getter function's argument. If the value is of type struct, then it gets returned. In case it's an array or another mapping, then the function will have one more parameter for each key.
+
+If you create a mapping inside another mapping, declare another mapping for the value part, as shown in the program below.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract testMapping {
+   mapping(uint => mapping(uint => string)) public studentsName;
+   
+   function setName(uint batchNo, uint rollNo, string memory studentName) public {
+       studentsName[batchNo][rollNo] = studentName;
+   }
+}
+```
+
+The below table depicts the suitability of Solidity types as `key` and `value`.
+
+|  Data type  | Key  | Value  |
+| ----------- | ---- | ------ |
+|  `uint`     |  ✅  |   ✅   |
+|  `int`      |  ✅  |   ✅   |
+|  `bool`     |  ✅  |   ✅   |
+|  `string`   |  ✅  |   ✅   |
+|  `bytes`    |  ✅  |   ✅   |
+|  `enum`     |  ✅  |   ✅   |
+|  `address`  |  ✅  |   ✅   |
+|  `contract` |  ✅  |   ✅   |
+|  `array`    |  ❌  |   ✅   |
+|  `struct`   |  ❌  |   ✅   |
+|  `mapping`  |  ❌  |   ✅   |
+
+## Iterable Mappings
+
+One cannot iterate over mapping due to the fact that mappings are not sequential. But it is possible to do so if one build a data structure using mapping and iterate over that. For example, if we want to make the example of the previous unit for mapping-struct, we can simply implement a count variable and use it as a key for the mapping. Then we can iterate over mapping.
+
+The example below depicts this.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract testStrct {
+   struct Book { 
+        uint id;
+        string title;
+        string author;
+   }
+   
+   mapping(uint => Book) books;
+   uint bookCont = 0;
+
+   function setBook() public {
+        books[bookCont] = Book(1001, 'Learn Blockchain Part 1', 'KBA');
+        bookCont += 1;
+   }
+   
+   function setBookAnother() public {
+        books[bookCont].id = 1002;
+        books[bookCont].title = 'Learn Blockchain Part 2';
+        books[bookCont].author = 'KBA';
+        bookCont += 1;
+   }
+   // Change index to get details
+   function getBookDetails() public view returns (uint, string memory, string memory) {
+        return (books[1].id, books[1].title, books[1].author);
+   }
+}
+```
