@@ -260,12 +260,12 @@ Dencun upgrade introduced the below changes:
 
 * [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844) — Shard Blob Transactions: Introduces a new type of “blob-carrying transactions” that contain a large amount of data that EVM cannot directly access. The blob transaction processing relies on a cryptographic commitment technique known as [KZG](https://ethereum.org/en/roadmap/danksharding/#what-is-kzg) scheme which serves as an alternative to Merkle proofs. The commitment will be accessible to EVM and persist, while the transaction data in the blobs will be periodically pruned. The blobs will be stored in the consensus client.
 
-The blob storage will be measured in terms of blob gas, which is cheaper than gas. The blob gas has a different set of rules for fee calculation. The block header has two new fields:
+    The blob storage will be measured in terms of blob gas, which is cheaper than gas. The blob gas has a different set of rules for fee calculation. The block header has two new fields:
 
-  * **blob_gas_used** denotes the total amount of blob gas consumed by the transactions within the block.
-  * **excess_blob_gas** is a running total of blob gas consumed in excess of the target prior to the block. This is needed to compute the blob gas base fee.
+    * **blob_gas_used** denotes the total amount of blob gas consumed by the transactions within the block.
+    * **excess_blob_gas** is a running total of blob gas consumed in excess of the target prior to the block. This is needed to compute the blob gas base fee.
 
-For blob-carrying transactions, the TransactionType is **BLOB_TX_TYPE**. It has new fields **max_fee_per_blob_gas** for calculating blob gas fees and **blob_versioned_hashes**, representing a list of hash outputs from **kzg_to_versioned_hash**.
+    For blob-carrying transactions, the TransactionType is **BLOB_TX_TYPE**. It has new fields **max_fee_per_blob_gas** for calculating blob gas fees and **blob_versioned_hashes**, representing a list of hash outputs from **kzg_to_versioned_hash**.
 
 * [EIP-5656](https://eips.ethereum.org/EIPS/eip-5656)- MCOPY — A new Memory copying instruction. Currently copying data from one location to another in memory is done by MSTORE and MLOAD opcodes. MCOPY combines both functionalities, and it can efficiently handle copying between non-overlapping areas of memory and overlapping areas, as well as move memory backwards. It helps reduce the number of instructions for memory copy operations, thereby saving gas.
 
