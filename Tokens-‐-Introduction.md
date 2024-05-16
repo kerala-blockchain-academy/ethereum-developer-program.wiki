@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Introduction
 
 Tokens serve as an integral part of the blockchains. They encourage a disparate group of individuals to organize themselves around the purpose of a specific blockchain or decentralized application, regardless of these individuals knowing each other or trusting each other. There are various aspects that lead to the purpose of Tokens. First is the currency aspect. Tokens serve as fungible stores of value that can be transferred P2P without a bank or middlemen. Second, it serves the purpose of fuel for the Blockchain network. A token is needed to pay for the usage of the network. For example, Ether serves as the fuel or the computing power for running Ethereum Blockchain. Third, being an integral part of the incentive scheme. Tokens are directly proportional to network economics. The stakeholders of the blockchain network (miners or token holders) are incentivized to contribute to the network by being rewarded with a stake in the network. The best example is bitcoin. The miners are rewarded with bitcoins for adding new blocks to the bitcoin blockchain network.
@@ -71,3 +73,5 @@ The ERC-20 introduces a standard for Fungible Tokens, meaning that each of them 
 The ERC-721 introduces a standard for NFT, meaning each of these tokens has unique characteristics that set them apart from others, and cannot be interchanged like fungible tokens.
 
 It provides functionalities like transferring tokens from one account to another, to get the current token balance of an account, to get the owner of a specific token, and also the total supply of the token available on the network. Besides these it also has some other functionalities like to approve that an amount of token from an account can be moved by a third party account.
+
+</div>
