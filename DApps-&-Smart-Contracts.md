@@ -162,4 +162,44 @@ function retrieve() public view returns (uint256){
 
 So our `Storage` smart contract maintains the `number` variable. Any user can assign a value to the `number` using the `store` function and anyone can view the current value of the `number` using the `retrieve` function.
 
+# Executing Smart Contract
+
+Now that we have written our first smart contract, let us see how to execute it. Copy the code below.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Storage {
+
+    uint256 number;
+
+    function store(uint256 num) public {
+        number = num;
+    }
+
+    function retrieve() public view returns (uint256){
+        return number;
+    }
+}
+```
+
+We use an online IDE called `Remix IDE` to run our smart contract program. Kindly go to https://remix.ethereum.org/
+
+The site will show you a quick review of its function. Kindly read through it. After that, create a new file by clicking on the '**Create New File**' symbol in the top left corner.
+
+Provide '**Storage.sol**' as the file name. Now, a new file will be created and opened on the right side of the page. Paste our code there.
+
+Go to the '**SOLIDITY COMPILER**' tab by clicking the tab switch icon, then click '**Compile Storage.sol**'.
+
+If there are no errors, the compilation process will be successful. We can see the following results under the '**Compile Storage.sol**' button: a green tick next to the '**SOLIDITY COMPILER**' tab button.
+
+Now go to the '**DEPLOY & RUN TRANSACTIONS**' tab. Click on the '**Deploy**' button.
+
+If there are no errors, we can see the following results under the 'Deployed/Unpinned Contracts' section.
+
+Expand the '**STORAGE**' contract entry.
+
+Here we can access the functions written in the smart contract. Write a number onto the blockchain using the text box next to the '**store**' button and click the button. Click on the '**retrieve**' button to read the value from the blockchain.
+
 </div>
