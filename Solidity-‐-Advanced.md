@@ -315,8 +315,6 @@ We can also incorporate constructor with the function `modifier`. In the followi
 Let's try it out.
 
 ```solidity
-
-Constructor with Function ModifierCopy
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
@@ -338,3 +336,210 @@ contract Test {
 }
 ```
 
+# Interface
+
+The `interface` is similar to an abstract contract in behavior except that no function in them is defined, along with the following restrictions:
+
+* Can't inherit other contracts but can inherit other interfaces
+* All function declarations must have the external visibility
+* Can't declare a constructor and state variable
+* All functions in the interface are implicitly `virtual`; this means they can be overridden and do not need to be marked as virtual.
+
+The below example depicts how an interface is declared and used.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+interface Test {
+    function calculate(uint a, uint b) external pure returns(uint);
+    function sum(uint a, uint b) external pure returns(uint);
+}
+
+contract A is Test {
+    
+    function calculate(uint a, uint b) public pure override returns(uint) {
+        return a * b;
+    }
+    function sum(uint a, uint b) public pure override returns(uint) {
+        return a + b;
+    }
+}
+```
+
+# Library
+
+A library is similar to a contract but is only deployed once to a specific address and reused many times. Libraries enable a modular way of development.
+
+## Advantages of libraries
+
+* Usability: A library can be used by many contracts, if those contracts have to use common codes, which can be coded and deployed as a library.
+* Economical: Deploying common code as a library saves gas costs by reducing the size of the contract.
+* Member Functions: Libraries can be added as member functions to Solidity types.
+
+## Limitations
+
+Libraries in Solidity are considered stateless, so the following restrictions are applicable.
+
+* Can not have state variables
+* Can not hold or receive ether
+* Can not inherit nor be inherited
+* Can not be destroyed
+
+Ideally, libraries are used to perform simple operations based on input and return the result, not to replace a contract. The interesting fact is that the same piece of code is reused throughout multiple contracts, which makes it more secure. Due to this fact that it will be scrutinized by all those developers.
+
+Now let us define a library to search and find the power of a number.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+library Lib {
+
+    function powerOf(uint a, uint b) public pure returns (uint) {
+        return (a ** b);
+    }
+}
+
+contract LibraryTest {
+    
+    using Lib for uint;
+
+    function getPower(uint num1, uint num2) public pure returns (uint) {
+        return num1.powerOf(num2);
+    }
+}
+```
+
+# Receive and Fallback Functions
+
+## Receive
+
+The `receive` function enables the contract to receive ether, just like transferring ether between two externally owned accounts. The receive function should be of external visibility with payable mutability. It neither has any arguments nor returns anything.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Test {
+   receive() external payable { }
+}
+```
+
+## Fallback
+
+The `fallback` function is triggered when the call to the contract does not match any existing function signature. In the case of a contract with no receive function and a call containing ether transactions, the fallback function has to be marked payable to receive ether. The fallback function should be of external visibility. The function neither has any argument nor returns anything.
+
+```solidity
+
+FallbackCopy
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Test {
+   fallback() external payable { }
+}
+```
+
+# Events
+
+Events are a top-level EVM logging facility to which applications can subscribe and listen. They can be inherited by other contracts or interfaces. When an event is triggered, arguments can be stored in the transaction log, a special data structure in the blockchain. Events can be declared using the keyword event and triggered using the keyword emit.
+
+Syntax,  for declaring an event is:
+
+```solidity
+event <name>(<type> <variable_name>);
+```
+
+There is no definition for the event; it's only declared. We start by using the keyword `event` followed by the event's `name`, and inside the parenthesis, we specify the parameters name and type to be passed when an event is triggered; by triggered means the event is executed.
+
+Example:
+
+```solidity
+event bookAdded(uint bookId);
+```
+
+Now, to trigger an event, we use the keyword `emit` followed by the event's name and then pass in the parameter values.
+
+Example:
+
+```solidity
+emit bookAdded(1001);
+```
+
+The events are usually used by the developer to indicate whether a state change occurred or not, so they will be called inside functions.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract BookContract {
+   struct Book { 
+        uint id;
+        string title;
+        string author;
+   }
+   
+   mapping(uint => Book) books;
+   uint bookCont = 0;
+
+    event bookAdded(uint bookId);
+    
+   function addBook() public {
+        books[bookCont] = Book(1001, 'Learn Blockchain Part 1', 'KBA');
+        bookCont += 1;
+        
+        emit bookAdded(1001);
+   }
+   
+   function getBookDetails() public view returns (uint, string memory, string memory) {
+        return (books[1].id, books[1].title, books[1].author);
+   }
+}
+```
+
+# Error Handling
+
+Solidity uses state-reverting exceptions to handle errors, which reverts all the changes made to the state by the current call and its sub-calls and returns an error to the caller.
+
+## `assert` and `require`
+
+assert and require can be used to check for conditions and throw an exception in case the conditions are not met. The assert function should be used to test for internal errors. require function should be used to check conditions that can only be checked at runtime. Like verifying user inputs, require function can also rely on a message on fail to the caller.
+
+## revert
+
+The revert function can be used to flag an error and revert the current call. It is possible to provide a string message containing details about the error that will be passed back to the caller. The exceptions can also be triggered manually by relaying an error message to the caller.
+
+```solidity
+
+Error HandlingCopy
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.1;
+
+contract Test {
+    address public owner;
+    
+    constructor() {
+        owner = msg.sender;    
+    }
+    
+    function checkIsOwner() public view returns(bool) {
+        require(msg.sender == owner, "Not owner");
+        return true;
+    }
+    
+    function isBalanceGreaterThanZero() public view returns(bool) {
+        assert(address(this).balance > 0);
+        return true;
+    }
+    
+    function checkIsOwnerAnother() public view returns(bool) {
+        if(msg.sender == owner) {
+            return true;
+        }
+        else {
+            revert("Not owner");
+        }
+    }
+}
+```
