@@ -657,3 +657,33 @@ contract ContractB {
     
 }
 ```
+
+Now in the above method, we created a contract type variable of an existing/deployed contract. But it is also possible to create a new instance of `ContractA` using `ContractB` and link `obj` to the newly deployed `ContractA` using the `new` keyword. Then, our `contract` type declaration will change, as shown below.
+
+```solidity
+ContractA obj = new ContractA();
+```
+
+Everything else will be the same as the above example, now go ahead and run it in Remix IDE.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract ContractA { 
+    string public message = "Default Value";
+    
+    function setMessage(string memory _message) public {
+        message = _message;
+    }
+}
+
+contract ContractB {
+    ContractA obj = new ContractA();
+    
+    function getMessageFromContractA() public returns(string memory) {
+        return obj.message();
+    }
+    
+}
+```
