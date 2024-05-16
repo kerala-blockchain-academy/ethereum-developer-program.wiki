@@ -5,7 +5,7 @@
 One of the major goals of Ethereum is to provide a set of tools that will move the information network infrastructure from a centralized, constrained to a decentralized, shared network infrastructure. The applications built on top of Ethereum maintain a decentralized nature and are known as **Decentralized Applications** (DApps).
 
 <div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/201_DApp.svg" alt="DApp" width="50%" height="50%">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/201_DApp.svg" alt="DApp" width="100%" height="100%">
 </div>
 
 DApp is an application built on decentralized technology, rather than being built and controlled by a single, centralized entity or company. The control gets distributed and shared among the network participants. The code is kept open and transparent so anyone can audit and suggest changes to the instructions.
@@ -53,7 +53,7 @@ The business logic for DApps is embedded in a self-executing program called a sm
 ## How do smart contracts work:
 
 <div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/203_Smart-Contract.svg" alt="Smart Contract" width="50%" height="50%">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/203_Smart-Contract.svg" alt="Smart Contract" width="100%" height="100%">
 </div>
 
 The smart contracts are simple and expressive. But, they possess some flaws. Smart contracts can get out of hand sometimes. Any bug in the smart contract can lead to the failure or collapse of the DApp.
@@ -76,7 +76,7 @@ Smart contracts are tamper-resistant and the outcome of the smart contract can b
 Consider a house ownership transfer. Imagine Bob wants to sell his house for a certain amount. Under the traditional registry process, he has to depend on a central authority in order to complete his transaction. Take a look.
 
 <div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/204_Smart-Contract-Scenario.svg" alt="Smart Contract Scenario" width="50%" height="50%">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/204_Smart-Contract-Scenario.svg" alt="Smart Contract Scenario" width="100%" height="100%">
 </div>
 
 ### Enter smart contract
@@ -92,7 +92,7 @@ While a computer run program represents a set of instructions for a specific tas
 ### Benefits of Smart Contracts
 
 <div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/205_Smart-Contract-Benefits.svg" alt="Smart Contract Benefits" width="50%" height="50%">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/205_Smart-Contract-Benefits.svg" alt="Smart Contract Benefits" width="100%" height="100%">
 </div>
 
 # First Smart Contract
