@@ -280,3 +280,5 @@ For blob-carrying transactions, the TransactionType is **BLOB_TX_TYPE**. It has 
 [EIP-7516](https://eips.ethereum.org/EIPS/eip-7516)- BLOBBASEFEE opcode: Add a BLOBBASEFEE (0x4a) instruction that returns the value of the blob base-fee of the current block it is executing in.
 
 Overall the updates are aimed at helping L2, reducing the transaction fee, make Ethereum more affordable, support validator operations in a user-friendly way.
+
+</div>
