@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Introduction
 
 Many of us have known about the new game on the Ethereum blockchain called  [CryptoKitties](https://www.cryptokitties.co/). This game made several trending news within the cryptocurrency community since it is a completely different idea and it's done on the Ethereum network. **CryptoKitties** is a game where players can purchase, sell, exchange, and breed digital cats. They can be considered as "breedable Beanie Babies'' such that each cat is unique. This uniqueness makes the CryptoKitties amazingly collectible, as somebody could check out the characteristics of cats and wish to own many of them.
@@ -720,3 +722,5 @@ contract ERC721 is Context, ERC165, IERC721, IERC721Metadata {
 }
 
 ```
+
+</div>
