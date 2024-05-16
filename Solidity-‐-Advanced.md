@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Inheritance
 
 Solidity supports multiple inheritance. The contract that inherits another contract is known as **derived** or **child contract**. The contract that gets inherited is known as the **base** or **parent contract**.
@@ -687,3 +689,5 @@ contract ContractB {
     
 }
 ```
+
+</div>
