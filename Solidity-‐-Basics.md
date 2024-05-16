@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Solidity: Smart Contract Language
 
 In the previous section, we learned what a smart contract is and even written and executed one. We need to understand more about the smart contract programing language Solidity. Let us start with what it is and why we use it.
@@ -1203,3 +1205,5 @@ contract testStrct {
    }
 }
 ```
+
+</div>
