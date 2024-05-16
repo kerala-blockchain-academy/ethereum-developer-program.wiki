@@ -1,7 +1,5 @@
 # Ethereum World Computer
 
-![Ethereum World Computer](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/102_Ethereum-World-Computer.svg)
-
 Ethereum World Computer denotes the blockchain network formed by connecting individual machines spread across the globe. These machines connected by the network are termed as nodes. The blockchain ledger is equipped to store smart contracts. Whenever a smart contract is deployed, each node in the network also gets a copy of the smart contract. If someone tries to invoke a function in the smart contract, this information is passed to all the nodes in the network. Each node can independently execute the function with the given input in their local copy of the smart contract and verify the result. The function invocations and their results are recorded as transactions on the blockchain ledger. Altogether this network simulates a single computer. 
 
 Such a decentralized global computer requires some properties for persistent functioning.
@@ -29,15 +27,17 @@ To ensure the above properties, it is critical for a contract to be kept isolate
 
 The Ethereum Virtual Machine (EVM) is the runtime environment for smart contracts in Ethereum.
 
-![EVM Architecture](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/103_EVM-Architecture.svg)
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/103_EVM-Architecture.svg" alt="EVM Architecture" width="50%" height="50%">
+</div>
 
-The components within an EVM may belong to a volatile machine state or a persistent world state or a virtual ROM.  
+The components within an EVM may belong to a volatile machine state, a persistent world state or a virtual ROM.  
 
 ## Machine state
 
 This area corresponds to elements which depict the state of a smart contract execution. This is a volatile area and it changes with each instruction executed by the EVM. 
 
-* Program Counter stores the address of next instruction to be executed.
+* Program Counter stores the address of the next instruction to be executed.
 * Stack is used by EVM for storing intermediate values in computations. It can hold 256-bit words and has a maximum size of 1024 elements.
 * Gas available refers to the amount of gas paid by the originator of a transaction. Each basic instruction in a smart contract has an estimated effort (gas) assigned to it. 
 * The memory area holds temporary variables of a smart contract. It is only accessible during contract execution and the contents get removed between calls.
@@ -56,7 +56,7 @@ Ethereum’s world state is defined by the account balances, contract storage an
 
 Ethereum is a transaction-based state machine. Any network participant can initiate a transaction which may cause a state change.  When a smart contract code is executed, the EVM updates the Ethereum state by computing valid state transitions as defined by the Ethereum protocol.
 
-Before executing a transaction, the EVM is initialized with the required data. The ROM will be loaded with the code of that specific smart contract in bytecode format. The program counter is set to zero. The smart contract’s state will be loaded to the storage and the memory is initialized to all zeros. The gas available is set to the amount of gas paid by the transaction sender. As code execution progresses, the gas is reduced according to the cost of the required operations. If the gas hits 0, the execution will be halted. Otherwise, if the execution completes successfully, the remaining gas (if any) will be returned to the sender. Finally the world state will be updated to reflect the state changes imposed by the transaction.
+Before executing a transaction, the EVM is initialized with the required data. The ROM will be loaded with the code of that specific smart contract in bytecode format. The program counter is set to zero. The smart contract’s state will be loaded to the storage and the memory is initialized to all zeros. The gas available is set to the amount of gas paid by the transaction sender. As code execution progresses, the gas is reduced according to the cost of the required operations. If the gas hits 0, the execution will be halted. Otherwise, if the execution completes successfully, the remaining gas (if any) will be returned to the sender. Finally, the world state will be updated to reflect the state changes imposed by the transaction.
 
 EVM has only a limited instruction set that supports only deterministic operations. The EVM executes smart contracts in an isolated environment which doesn't have direct access to the network, data or any other processes. A fee-meter mechanism is used to ensure program terminability. Consequently, each transaction execution has an associated fee corresponding to the total effort required. This pre-paid fee is represented in Ethereum’s native currency- Ether. The execution stops when the cost exceeds the pre-paid fee.
 
@@ -85,7 +85,9 @@ Ether (ETH) is the native currency of Ethereum. Ether is a metric unit and it ha
 
 Let us see how an ether transfer transaction is initiated and committed in Ethereum.
 
-![Transaction Flow](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/104_Transaction-Flow.svg)
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/104_Transaction-Flow.svg" alt="Transaction Flow" width="50%" height="50%">
+</div>
 
 # Ethereum Account
 
@@ -116,7 +118,9 @@ Ethereum contracts live in virtual ROM inside the Ethereum Virtual Machine and e
 
 ### Address Generation
 
-![Account Types](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/105_Account-Types.svg)
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/105_Account-Types.svg" alt="Account Types" width="100%" height="100%">
+</div>
 
 In the case of externally owned accounts, the address is derived from the [public key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm), which is, in turn, derived from the [private key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm). The public key resembles a bank account number. Similarly, the private key corresponds to the secret PIN. The private key allows access to the account the same way a secret PIN does for the bank account. A private key is just a randomly picked 256-bit number. The public key is calculated from the private key using an irreversible function. EOA addresses are derived from the last 20 bytes of the Keccak-256 hash of the public key. EOAs are also termed user accounts, as these are controlled by users who own the private key.
 
@@ -139,7 +143,9 @@ Ethereum transactions are actions initiated by externally owned accounts. Transa
 
 A basic Ethereum transaction has the following attributes.
 
-![Transaction Structure](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/106_Transaction-Structure.svg)
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/106_Transaction-Structure.svg" alt="Transaction Structure" width="60%" height="60%">
+</div>
 
 * **nonce**:  Nonce in a transaction is a sequence number of transactions from an Ethereum account.
 * **gasLimit**: It is the maximum amount of gas the user is happy to spend on a specific transaction. 
@@ -170,7 +176,7 @@ The global state stores a list of accounts with balances, codes, and internal st
 
 This simple record-keeping model is helpful for developers who develop complex smart contracts, mainly those that require state information. It also helps validate the sender's balance prior to transaction processing.
 
-The Account-Balance Model may be exposed to [double-spending](https://kbaiiitmk.medium.com/the-bitcoin-double-spending-business-7b78221f501c) attacks. Such attempts are prevented using an incrementing nonce. Each account has a globally accessible nonce, which is a sequence number. Every time a transaction is made from an account, the nonce is increased by one. This nonce value will be included in the transaction also. Even if double spending is attempted, the nonce mismatch can be used to detect it. A block having a transaction with an incorrect nonce is considered invalid.
+The Account-Balance Model may be exposed to [double-spending](https://kbaiiitmk.medium.com/the-bitcoin-double-spending-business-7b78221f501c) attacks. Such attempts are prevented using an incrementing nonce. Each account has a globally accessible nonce, which is a sequence number. Every time a transaction is made from an account, the nonce is increased by one. This nonce value will also be included in the transaction. Even if double spending is attempted, the nonce mismatch can be used to detect it. A block having a transaction with an incorrect nonce is considered invalid.
 
 # Block
 
@@ -199,13 +205,17 @@ The Beacon Chain is the consensus engine, that enforces the proof of stake conse
 One can become a validator by depositing 32 ETH using a specific transaction in the [deposit contract](https://github.com/ethereum/consensus-specs/blob/dev/specs/phase0/deposit-contract.md) in the Ethereum mainnet. Once the deposit is made and detected by the nodes, the validator is activated. The validators are responsible for creating new blocks (block proposer) and voting on a proposed block (committee). When the block gets approved, the validators get a specific amount of newly created ether as a reward.
 Validators are rewarded for honest behaviour and also penalized for dishonest behaviour. The rewards and penalties are decided based on the specific scenario. Accordingly, each validator’s deposit rises and falls with rewards and penalties.
 
-![Validator Lifecycle](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/108_Validator-Lifecycle.svg)
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/108_Validator-Lifecycle.svg" alt="Validator Lifecycle" width="50%" height="50%">
+</div>
 
 ## Proof of Stake (PoS)
 
 The validators are the participants in the proof of stake consensus. Under this scheme, time is divided into epochs, which are further subdivided into 32 slots of 12 seconds each. Before the start of an epoch, each slot is assigned a validator as a block proposer, and a specific group of validators(minimum 128) as validator committee. A validator can only be in one committee per epoch. There can also be more than one committee per slot. All the committees must be of the same size.
 
-![Proof Of Stake](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/107_Proof-Of-Stake.svg)
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/107_Proof-Of-Stake.svg" alt="Proof Of Stake" width="100%" height="100%">
+</div>
 
 During each slot, its block proposer will select a block to append to the existing chain, and the committee will vote to add this to the main chain. These votes are termed attestations and are weighted by the validator’s deposit. The validators broadcast their votes, and a block that gets a two-thirds majority of validator votes is accepted.
 The majority is decided based on the weight of deposits rather than the number of validators. 2/3 rd majority refers to a set of validators whose total deposit size equals 2/3 of the total deposit size of that set of validators. The first block in an epoch is termed as a checkpoint. Only checkpoints can be [justified](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/) and [finalized](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/).
