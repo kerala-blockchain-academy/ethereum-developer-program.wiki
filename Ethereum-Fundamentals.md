@@ -1,4 +1,5 @@
 <div align="justify">
+
 # Ethereum World Computer
 
 Ethereum World Computer denotes the blockchain network formed by connecting individual machines spread across the globe. These machines connected by the network are termed as nodes. The blockchain ledger is equipped to store smart contracts. Whenever a smart contract is deployed, each node in the network also gets a copy of the smart contract. If someone tries to invoke a function in the smart contract, this information is passed to all the nodes in the network. Each node can independently execute the function with the given input in their local copy of the smart contract and verify the result. The function invocations and their results are recorded as transactions on the blockchain ledger. Altogether this network simulates a single computer. 
