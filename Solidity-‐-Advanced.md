@@ -11,7 +11,7 @@ The derived contract will have access to all public and internal state variables
 `is` keyword is used to inherit another contract. The syntax is as follows,
 
 ```solidity
-<derived contract name> is <base contract name>
+<derived-contract-name> is <base-contract-name>
 ```
 
 In the example below, we have a contract called `BaseOne`, which contains a `struct` to store the details of a book named `Book`, and created a variable of the type `Book` named `book`. Also, we have a function called `setBook` to store values to the `book` variable.
@@ -99,7 +99,7 @@ Will see an example where this scenario occurs.
 
 ```solidity
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.1;
+pragma solidity ^0.8.20;
 
 contract X {}
 contract A is X {}
