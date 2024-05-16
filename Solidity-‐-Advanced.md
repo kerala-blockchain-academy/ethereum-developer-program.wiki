@@ -502,19 +502,17 @@ contract BookContract {
 
 Solidity uses state-reverting exceptions to handle errors, which reverts all the changes made to the state by the current call and its sub-calls and returns an error to the caller.
 
-## `assert` and `require`
+## `assert` & `require`
 
-assert and require can be used to check for conditions and throw an exception in case the conditions are not met. The assert function should be used to test for internal errors. require function should be used to check conditions that can only be checked at runtime. Like verifying user inputs, require function can also rely on a message on fail to the caller.
+`assert` and `require` can be used to check for conditions and throw an exception in case the conditions are not met. The `assert` function should be used to test for internal errors. `require` function should be used to check conditions that can only be checked at runtime. Like verifying user inputs, the `require` function can also rely on a message on failure to the caller.
 
 ## revert
 
-The revert function can be used to flag an error and revert the current call. It is possible to provide a string message containing details about the error that will be passed back to the caller. The exceptions can also be triggered manually by relaying an error message to the caller.
+The `revert` function can be used to flag an error and revert the current call. It is possible to provide a `string` message containing details about the error that will be passed back to the caller. The exceptions can also be triggered manually by relaying an error message to the caller.
 
 ```solidity
-
-Error HandlingCopy
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.1;
+pragma solidity ^0.8.20;
 
 contract Test {
     address public owner;
@@ -541,5 +539,121 @@ contract Test {
             revert("Not owner");
         }
     }
+}
+```
+
+# Delete & Self-Destruct
+
+## `delete` 
+
+`delete` is used to reset a Solidity type to its default value. For example, if we reset an `int` type, the value will be set to `0`.
+
+## `selfdestruct`
+
+If we want to remove a contract in action from blockchain, the only way to do so is to call `selfdestruct` on the contract which will send the ether balance in the contract to the specified address and clear the storage and code associated with the contract address.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Test {
+   struct Book { 
+        uint id;
+        string title;
+        string author;
+   }
+   
+   mapping(uint => Book) books;
+    
+   function addBook() payable public {
+        books[1001] = Book(1001, 'Learn Blockchain Part 1', 'KBA');
+   }
+   
+   function getBookDetails() public view returns (uint, string memory, string memory) {
+        return (books[1001].id, books[1001].title, books[1001].author);
+   }
+   
+   function deleteBookDetails() public {
+       delete books[1001];
+   }
+   
+   function deleteContract() public {
+       address payable addr = payable(msg.sender);
+        selfdestruct(addr);
+   }
+}
+```
+
+# Contract Type
+
+The ones we have seen so far are simple types where we have a variable, and the variable can hold a particular type of value. For example, a `bool` can hold `true` or `false`. On the other hand, a `contract` type will have all the members of the contract that it's created from, so this type can be called a **user-defined type**.
+
+Each contract defines its own type. Explicit conversion of `contract` to `address` type and vice versa is possible. However, explicit conversion from `address payable` and vice versa is only possible if the `contract` type has a `payable` function or a `fallback` function.
+
+Contracts do not support any operators.
+
+We can declare a variable of the type of a deployed contract and then call the function of that contract using the variable, just like class-object relation in other languages. We only need to provide the deployed contract address as a parameter to do this.
+
+Now let's see how we can declare one contract data type, the basic syntax is:
+
+```solidity
+<contract_name> <variable_name> = <contract_name> (<deployed_contract_address>)
+```
+
+First, write a contract named `ContractA`, with a state variable `message` of the type `string` with `public` accessibility and has a value "Default value".
+
+```solidity
+string public message = "Default Value";
+```
+
+Now, let's write a `function` to change the value of the message variable.
+
+```solidity
+function setMessage(string memory _message) public {
+    message = _message;
+}
+```
+
+Deploy `ContractA` and copy the contract address. Then, we need to create another contract named `ContractB`, which creates a `contract` type variable.
+
+```solidity
+ContractA obj = ContractA(0x5Dfbf2e1b1473b8076298a845AA42D179c787B54);
+```
+
+The `contract` type variable will have access to all the members of the created contract. Now, let's try to get `ContractA`'s `message` variable's data using this `contract` type variable named `obj`.
+
+```solidity
+obj.message();
+```
+
+But we cannot just simply call this; we have to call this inside another `function`.
+
+```solidity
+function getMessageFromContractA() public returns(string memory) {
+    return obj.message();
+}
+```
+
+Now go ahead and try executing the contract to get a feel for the `contract` type. However, don't forget the order: deploy `ContractA`, copy the address, and edit the address specified at the time of the `obj` declaration. Then, deploy `ContractB` and interact with it.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract ContractA { 
+    string public message = "Default Value";
+    
+    function setMessage(string memory _message) public {
+        message = _message;
+    }
+}
+
+contract ContractB {
+    ContractA obj = ContractA(0x5Dfbf2e1b1473b8076298a845AA42D179c787B54);
+    
+    function getMessageFromContractA() public returns(string memory) {
+        return obj.message();
+    }
+    
 }
 ```
