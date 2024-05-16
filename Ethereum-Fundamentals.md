@@ -1,3 +1,4 @@
+<div align="justify">
 # Ethereum World Computer
 
 Ethereum World Computer denotes the blockchain network formed by connecting individual machines spread across the globe. These machines connected by the network are termed as nodes. The blockchain ledger is equipped to store smart contracts. Whenever a smart contract is deployed, each node in the network also gets a copy of the smart contract. If someone tries to invoke a function in the smart contract, this information is passed to all the nodes in the network. Each node can independently execute the function with the given input in their local copy of the smart contract and verify the result. The function invocations and their results are recorded as transactions on the blockchain ledger. Altogether this network simulates a single computer. 
@@ -219,3 +220,5 @@ The validators are the participants in the proof of stake consensus. Under this 
 
 During each slot, its block proposer will select a block to append to the existing chain, and the committee will vote to add this to the main chain. These votes are termed attestations and are weighted by the validator’s deposit. The validators broadcast their votes, and a block that gets a two-thirds majority of validator votes is accepted.
 The majority is decided based on the weight of deposits rather than the number of validators. 2/3 rd majority refers to a set of validators whose total deposit size equals 2/3 of the total deposit size of that set of validators. The first block in an epoch is termed as a checkpoint. Only checkpoints can be [justified](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/) and [finalized](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/).
+
+</div>
