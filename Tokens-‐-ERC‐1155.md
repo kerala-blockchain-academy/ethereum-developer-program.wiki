@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Introduction
 
 ERC1155 is a multi-token standard. It has adopted some properties from ERC20 & ERC721. On the case of ERC20 & ERC 721, we have to deploy different tokens to create tokens of different types. But ERC1155 makes non-fungible tokens fungible. Here with a single smart contract we can create multiple types of tokens. This is just like a non-fungible token; it has the concept of id, but there will be multiple copies of tokens of a particular id. In the case of ERC 721, the balanceOf function gives the number of different nfts a particular address holds, but in the case of ERC1155, the balanceOf function gives the balance of particular token with an id.
@@ -716,3 +718,5 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
     }
 }
 ```
+
+</div>
