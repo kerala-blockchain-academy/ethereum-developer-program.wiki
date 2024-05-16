@@ -110,3 +110,231 @@ contract C is A, X {}
 What happens here is that Contract `C` requests Contract `X` to override Contract `A` (by specifying the inheritance order `A`, `X`), but the contradiction here is that Contract `A` itself requests to override Contract `X`. This leads to an unresolved circumstance.
 
 The execution order of the constructor in the inheritance hierarchy will follow the linearized order.
+
+# Function Overload
+
+The instance in which a contract has multiple functions with the same name but different parameters is called **function overloading**.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Test {
+    function sum(uint a, uint b) public pure returns(uint) {
+        return a + b;
+    }
+    
+    function sum(uint a, uint b, uint c) public pure returns(uint) {
+        return a + b + c;
+    }
+    
+    function sum(uint a, uint b, uint c, uint d) public pure returns(uint) {
+        return a + b + c + d;
+    }
+}
+```
+
+In the below example, even though both are different types (one being contract while other being address), to an external interface, both functions will receive an address argument.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Test {
+    function fun(A) public pure returns (A) { }
+
+    function fun(address) public pure returns (address) { }
+}
+
+contract A { }
+```
+
+# Function Override
+
+The base contract function can be overridden by the derived contract to change the behaviors of the function. For a function to be overridable, it has to be marked with the keyword `virtual`, and the overriding function has to use the `override` keyword in the function header to complete the process.
+
+Apart from changing the process defined inside the function, the overriding function can change the function's visibility from `external` to `internal`. The function's mutability can be changed from `non-payable` to `view` and `view` to `pure`. The exception here is that `payable` functions can't be changed to any other mutability.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Test {
+    function calculate(uint a, uint b) public view virtual returns(uint){
+        return a + b;
+    }
+}
+
+contract A is Test { 
+    function calculate(uint a, uint b) public pure override returns(uint){
+        return a * b;
+    }
+}
+```
+
+# Abstract Contract
+
+A contract can be called an abstract contract when at least one of the functions in the contract lacks a definition. In this case, it must be marked as an abstract contract using the keyword `abstract`.
+
+_**Note**: The contract can be marked abstract even if all the functions are defined._
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+abstract contract Test {
+    function calculate(uint a, uint b) public pure returns(uint){
+        return a * b;
+    }
+    
+    function sum(uint a, uint b) public pure virtual returns(uint);
+}
+```
+
+The abstract contract can't be deployed directly; it must be inherited by another contract to be deployed.
+
+_**Note**: If the inherited contract does not define the function not defined in abstract class it too has to be marked abstract._
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+abstract contract Test {
+    function calculate(uint a, uint b) public pure returns(uint) {
+        return a * b;
+    }
+    
+    function sum(uint a, uint b) public pure virtual returns(uint);
+}
+
+contract A is Test {
+    function sum(uint a, uint b) public pure override returns(uint) {
+        return a + b;
+    }
+}
+```
+
+# Constructor
+
+The constructor is an optional function executed at the time of contract creation. The constructor can be used to run the initialization code for your contract. The keyword `constructor` is used to declare it.
+
+If they are not initialized with the values inline, state variables are initialized with their default values before the constructor is executed.
+
+After the constructor is run, the final code is deployed to the contract. The deployment will cost additional gas linear to the length of the code. The deployed code will include all public functions and code reachable through public functions. Constructor code and any function that is only called from the constructor will not be included in the final code.
+
+If there is no constructor then the default one is used
+
+```solidity
+constructor() {}
+```
+
+There will be only one constructor per contract, and the constructor's visibility will be public unless it is an abstract contract. 
+
+A specific way of using constructor is to say the address of the one who deployed the contract, which can be accessed through the global variable `msg.sender`. It always returns the address of the caller entity.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract A {
+    address public owner;
+    constructor () public {
+        owner = msg.sender;
+    }
+}
+```
+
+If the constructor has arguments, they need to be passed and inherited at the time of contract creation. If a derived contract does not pass arguments, it should be marked as abstract.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.1;
+
+contract A {
+    uint number;
+    constructor (uint _number) public {
+        number = _number;
+    }
+}
+
+contract B is A(4) { }
+
+contract C {
+    A obj = new A(4);
+}
+
+abstract contract D is A {}
+```
+
+If you want to initialize the base contract constructor inside the derived contract, it can be done as follows.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+// Base contracts just to make this compile
+contract B {
+    uint x;
+    
+    constructor(uint _x) {
+        x = _x;
+    }
+}
+contract C {
+    uint a;
+    uint b;
+    
+    constructor(uint _a, uint _b) {
+        a = _a;
+        b = _b;
+    }
+}
+contract D {
+    uint y;
+    
+    constructor(uint _y) {
+        y = _y;
+    }
+}
+
+contract A is B, C, D {
+    uint z;
+
+    constructor(uint param1, uint param2, uint param3, uint param4, uint param5)
+        B(param1)
+        C(param2, param3)
+        D(param4)
+    {
+        z = param5;
+    }
+}
+```
+
+We can also incorporate constructor with the function `modifier`. In the following example, we set the address of the entity who deploys the contract as `owner`. Using modifier, we can write a function only accessible to this particular address.
+
+Let's try it out.
+
+```solidity
+
+Constructor with Function ModifierCopy
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Test {
+    address public owner;
+    
+    constructor() {
+        owner = msg.sender;    
+    }
+    
+    modifier isOwner() {
+        require(msg.sender == owner, "Not owner");
+        _;
+    }
+    
+    function changeOwner(address _owner)isOwner public {
+        owner = _owner;
+    }
+}
+```
+
