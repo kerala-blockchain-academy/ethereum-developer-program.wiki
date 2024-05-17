@@ -1,3 +1,5 @@
+<div align="justify">
+
 # DApp Development with Events
 
 In traditional applications, we often use logs to catch and depict what’s happening at a particular time. These logs are regularly used to debug applications, detect particular events, or notify the watcher of the logs that something occurred. These logs are very useful when writing or interacting with smart contracts. So, here we discuss how Ethereum works.
@@ -260,3 +262,5 @@ Execute the file using Node.js.
 ```sh
 node ./event-listener.js
 ```
+
+</div>
