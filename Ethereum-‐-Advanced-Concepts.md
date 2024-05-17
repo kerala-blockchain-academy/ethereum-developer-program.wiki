@@ -176,3 +176,110 @@ contract CallOracle {
 ```
 
 `CallOracle` is another contract that needs to get ether price data. For this, the contract has to make an object, `OracleV2Obj`, of the `OracleV2` contract with `OracleV2`'s contract address. With this object, the `CallOracle` contract can directly interact with the `OracleV2` contract. With this object, `CallOracle` can get the price data details using the `priceData()` function.
+
+# Layer 2
+
+Ethereum is currently home to thousands of DApps and smart contracts. This number could have been much more extensive. The main factor which prevents DApps from choosing Ethereum is its low scalability. Researchers in the domain have come up with various ideas to solve the scalability issue. Some straight suggestions are: changing the consensus mechanism, optimizing data storage in a block, sharding and alternatives to blockchain storage structures such[ DAG](https://kbaiiitmk.medium.com/directed-acyclic-graph-dag-based-distributed-ledgers-e2f42c39366) and so on. These solutions propose changes to the underlying blockchain infrastructure and protocols. They are termed **Layer 1** or **L1 solutions**. However, changing the fundamentals of a currently live blockchain platform is both challenging and risky. It can root for compatibility issues that may impulse forking.
+
+But in Ethereum, we do have the option to bring changes that do not affect the live blockchain layer. Ethereum has built a programmable base layer for deploying smart contracts and facilitating ether transfers. It also supports creating applications on top of this base layer, which can help improve the scalability. Such solutions are termed **Layer 2** or **L2**.
+
+L2 is a collective term used to denote those protocols which try to push the majority of activities “off-chain” and report to a smart contract on-chain (L1) with a summary of its off-chain activity. Since L1 is freed from intensive computations and storage requirements, it helps improve the scalability.
+
+## Working Off-chain
+ 
+Every time a transaction happens, it should be broadcasted to all the nodes, verified by all of them and finally added in a block by a validator. The transaction will take a minimum of 12 seconds to get included in a block. If we had a smaller network with a different consensus mechanism, the transaction processing time could have been reduced.
+
+Let us see an example.
+
+In the Ethereum network, transactions from an account can only occur sequentially. Alice wishes to transfer some tokens to Bob, Carol, David and Elsa. She has to first transact with Bob, wait for it to be confirmed, next transact with Carol and so on. When she finishes the transactions, it will take approximately 48 seconds (assuming an optimal situation) or longer.
+Imagine we have a sidechain: A minor blockchain running alongside the leading Ethereum network. It will have its consensus mechanism and an independent ledger. In this sidechain, Alice can perform the same transactions, using its native assets (let’s say TKN) at a lower cost and faster pace.
+
+**How can Alice use the sidechain to perform the transactions?**
+
+* Alice will transfer a part of her assets to the sidechain using a bridge. The bridge is a two-way peg component that allows the transfer of assets back and forth between blockchains. Just like how you transfer money from your bank account to wallet applications like Paytm, Mobikwik etc. But this may take longer.
+* Alice then initiates the transfer to Bob, Carol, David and Elsa on the sidechain. The nodes in the sidechain network process these transactions. Since it’s a shorter and faster chain, the transactions happen faster.
+* Occasionally, the sidechain pushes a proof, which will be a comprehensive representation of a list of L2 transactions, onto the Ethereum chain. It can be a hash of headers of sidechain blocks, a[ Merkle proof](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9) and so on. Proofs are usually based on cryptographic algorithms. A simple example will be[ Merkle tree](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9). A list of data items is represented using repeated hashing in a Merkle tree. The Merkle root serves as the finger print of the data set. Other techniques include Zero-knowledge proofs, polynomial commitments etc. This will be done using a smart contract deployed on the mainchain. Anytime the state of the sidechain can be confirmed by referring to the proof on Ethereum.
+* The users can transact on the sidechain without informing the main chain. If the users want to transfer the funds to the main chain, they use the bridge. Since chains are independent, assets are typically locked on one chain and minted(created) on another. They are burned(destroyed) and unlocked when they are transferred back.
+
+[image]
+
+An off-chain process will facilitate all the interactions between sidechain and Ethereum. This process will act as an intermediary by interacting with smart contracts on both chains.
+
+## L2 Scaling Solutions
+
+The basic idea of L2 is to build a secondary framework which can handle transactions off-chain. The L2 does the transaction processing, whereas the state changes will be summarized and updated to L1. A fundamental requirement is L2 should preserve the security and risk models of L1. This also implies that, if in case, the L2 needs to be abandoned, users should be able to recover their state from L1.
+So, strictly speaking, the sidechain model we described cannot be counted as L2 scaling. Remember that sidechains are independent blockchains that work on their consensus mechanism and exist differently from the leading network. Nodes within the sidechain network are responsible for processing transactions, adding transactions to blocks, and maintaining consensus across the network. Note that security is the responsibility of the sidechain; it is not directly inherited from Ethereum.
+
+Some popular sidechains are Polygon and Gnosischain.
+
+## L2 and Ethereum
+
+L2 options offer the advantage of smaller and faster networks alongside utilizing the security and decentralization of Ethereum.
+L2 applications try to reduce the workload of the main network. It will perform the major computations to itself (off-chain) and occasionally communicate with the main chain. It uses the decentralized security features offered by L1 as a guarantee. So main chain will continue to serve decentralization, security and data availability, whereas the L2 protocol will handle scalability.
+State channels, Rollups, and Plasma chains are well-known L2 solutions.
+
+# Rollup
+
+Rollups offer a solution to perform transactions secured by blockchain at a lower cost. The basic idea strongly resembles the concept of[ shadow chains](https://blog.ethereum.org/2014/09/17/scalability-part-1-building-top) proposed by Vitalik Buterin in 2014.Rollup is an L2 scaling solution that extends the concept of sidechains. They help reduce the load of Ethereum by performing transaction executions on L2 (off-chain). Unlike the sidechain example which we discussed, rollups save certain data corresponding to each transaction on Ethereum. Rollups group transactions into batches, execute them off-chain and store some data related to each transaction on the main chain. 
+Rollups execute transactions “off-chain” from the main network (L1), batch (“rollup”) these transactions into a single block, and then send that block to the L1 as a single transaction. In short, thousands of transactions can be processed off-chain and represented by submitting a single transaction to the main network. In this way, rollups can significantly increase the scalability and throughput of the underlying L1 blockchain.
+
+## Rollup Vs Sidechain
+
+Sidechains are secondary blockchains which occasionally communicate with the main chain (L1). Sidechains have independent consensus mechanisms and protocols; thus, Ethereum cannot guarantee the security of a sidechain. Whereas a rollup relies on the security of the L1 blockchain. It will function properly as long as the Ethereum is live. All transactions are stored on the blockchain and executed off-chain by a central entity. Rollups group transactions into batches and compress them. It increases the throughput by reducing the size of each transaction and by removing the need for execution on L1. The verification part is done on the blockchain.
+
+## Working of Rollups
+
+Let us see an example.
+
+In the Ethereum network, transactions from an account can only occur sequentially. Alice wishes to transfer some tokens to Bob, Carol and David. She has to first transact with Bob, wait for it to be confirmed, next transact with Carol and so on. When she finishes the transactions, it will take approximately 36 seconds (assuming an optimal situation) or longer.
+
+Rollups offer a solution to reduce the overall time and price to carry out these transactions by exempting Ethereum from doing the execution. To understand this concept, let’s review what happens when a user submits a transaction.
+
+Ethereum maintains the state of the blockchain, which refers to the current balance held by each account (contract & user accounts), and current values assigned to the state variables in the contract. This data is represented using Merkle Patricia Tries, which are stored in Key-Value databases like LevelDB or CouchDB. A transaction is a request for state transition. When the transaction: Alice transfers 10 ETH to Bob is processed, Ethereum will check if Alice has enough amount to pay Bob, debits her account balance and credits Bob’s account. This will alter the data stored in the trie, which will generate a new root value.
+
+Assume we have a rollup. Rollup will maintain a state that records the addresses and account states being handled by them. The state of a rollup is stored on the L1 chain by a rollup smart contract.
+
+* Alice will submit all three transactions to the rollup. Each transaction will require a state change.
+* The rollup will process the transactions into a batch (block). This will generate the new state root.
+* The compressed set of transaction batch, previous state root and current state root will be sent to the smart contract.
+* The rollup contract on the L1 checks if the previous state root in the batch matches its current state root. It will update the state root to the new value if it is a match.
+
+[image]
+
+## Compression Techniques in Rollups
+
+Many fields typical to an Ethereum transaction can be omitted or represented in a storage-efficient way in rollup transactions. For example, every Ethereum transaction has a nonce value, which is incremented for every subsequent transaction of the sender. However a rollup transaction does not require a nonce value since it can be computed from the previous state. Another example is the recipient’s address. In rollups, the address is replaced by an index value much smaller.
+Rollups try to replace data with computation wherever possible. They can reduce the overall size of a transaction to almost one-tenth of its Ethereum equivalent.
+
+## Cost reduction in Rollups
+
+Batching multiple transactions together reduces overall transaction fees by spreading fixed costs over all transactions within a given batch. The L2 operators also apply some compression techniques to minimize the data posted to Ethereum. Rollups convey their state roots back to Ethereum using calldata for storage. After the recent Dencun upgrade, blobs in the consensus layer are another storage location that can be used for storing the proofs at a lower cost.
+
+## Securing Rollup transactions
+
+Though Ethereum is not executing the rollup transactions, Ethereum guarantees the genuineness of the state updates.  This approval is represented in the form of proof. Rollups prove their correctness to Ethereum using particular proofs that allow Ethereum to verify the transaction processing without actually executing the transactions. This is the unique factor which makes rollups different from a sidechain.
+
+## Types of Rollups
+
+Rollups are categorized based on the nature of the proof.
+
+**Optimistic rollups** such as[ Arbitrum](https://arbitrum.io/) and[ Optimism](https://www.optimism.io/) are based on fraud proofs. They follow an optimistic perspective and assume that transactions are valid unless someone challenges them. They post the updated state to Ethereum without posting any proof. Anyone can post a batch of transactions. To challenge it, one should execute the same transactions and submit a proof of incorrect computation called fraud-proof on the rollup smart contract. The contract will verify this. If incorrect computation is detected, that batch of transactions and subsequent batches will be reverted. The contract maintains a history of previous state root upgrades and the corresponding batch hashes. An incentive mechanism rewards the participating entities so that they are tempted to produce correct claims and challenge incorrect claims.
+
+**ZK-Rollups** (Zero-knowledge) submits a validity proof along with every batch of transactions. The validity proof is a cryptographic proof which proves the new root has been computed correctly from the submitted batch of transactions. This proof is checked by the contract. ZK-proof represents the mathematical certainty that whatever is posted on L1 is valid and occurred on the rollup. If the proof evaluates to true, the transaction can be considered final.[ StarkWare](https://starkware.co/) and[ Zksync](https://zksync.io/) are working on ZK-rollups in Ethereum.
+
+Optimistic rollups are less expensive and suitable for general-purpose computations.
+Generally optimistic rollups are EVM-compatible. However, they have limited throughput. Though the proof computation is technically challenging and costly, ZK-rollups offer better data compression and faster finality. This makes ZK-rollups fit for financial applications. EVM compatibility of ZK-rollups is an active research area.
+
+The proofs ensure that even if the validators/operators of the rollup act wrongly, they cannot steal any funds since the ultimate security guarantees are derived from Ethereum.
+
+# Zero Knowledge Proof
+
+[Zero-knowledge proofs](https://kbaiiitmk.medium.com/zero-knowledge-proofs-a-beginners-take-a11adfa3e085) fully convince that a statement is true without yielding additional knowledge.
+
+> “A zero-knowledge protocol is a method by which one party (the prover) can prove to another party (the verifier) that a statement is true, without revealing any information apart from the fact that this specific statement is true” . [[Ref](http://users.cms.caltech.edu/~vidick/teaching/101_crypto/GMR85_ZeroKnowledge.pdf)]
+
+Zero-knowledge proofs must satisfy three properties:
+
+* Completeness: An honest prover can convince an honest verifier if the statement is true.
+* Soundness: If the statement is false, there should not be a way by which a dishonest prover may convince an honest verifier.
+* Zero-Knowledge: If the statement is true, the verification process will not reveal anything beyond the fact that the statement is true.
