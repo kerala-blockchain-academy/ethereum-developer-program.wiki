@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Introduction to DApp Development
 
 In this section, we will build an application to store certificates on the Ethereum blockchain. We aim to create a decentralized application for storing and distributing certificates to students who pass various courses.
@@ -313,3 +315,5 @@ console.log("Transaction Hash:", trx.hash);
 const message = await contract.retrieve();
 console.log("Message:", message);
 ```
+
+</div>
