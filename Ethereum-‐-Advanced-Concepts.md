@@ -487,27 +487,27 @@ Decentralized Autonomous Organizations are offering a compelling alternative to 
 
 DAOs hold the potential to unlock unprecedented levels of collaboration, efficiency, and fairness in group decision-making. By understanding the core components and governance flow, you can play an active role in shaping the DAOs of tomorrow.
 
-# Usecase
+## Usecase
 
 The approval process for issuing certificates in universities can involve several entities depending on the type of certificate and the university's structure. Here's a breakdown of the typical players involved:
 
-## University Level
+### University Level
 
 * **Department/Program Coordinator**: The department or program coordinator responsible for the specific course or program usually initiates the process. They ensure students meet all the course requirements and program completion criteria.
 * **Examination Committee**: The university's examination committee, consisting of faculty members, reviews and approves the results of examinations and assessments.
 * **Dean/Head of Faculty**: The Dean or Head of the Faculty overseeing the department or program may need to approve the issuance of certificates.
 
-## Central University Bodies
+### Central University Bodies
 
 * **Academic Council/Board of Studies**: This university-level body, comprising senior faculty, approves academic programs, curriculum, and student evaluation methods. Their approval might be required for certain certificates, especially newly introduced programs.
 * **Controller of Examinations**: This central university office manages the overall examination process, including the issuance of certificates. They typically oversee the final printing and distribution of certificates.
 
-## External Regulatory Bodies (for specific programs)
+### External Regulatory Bodies (for specific programs)
 
 * **University Grants Commission (UGC)**: The UGC regulates higher education in India. Their approval might be necessary for specific professional programs or certificates.
 * **All India Council for Technical Education (AICTE):** AICTE regulates technical education programs (engineering, pharmacy, etc.) in India. They approve the curriculum and grant permission to offer technical programs. Other regulatory bodies might be involved depending on the specific field (medical, legal, etc.).
 
-## Additional Approvals (in some cases)
+### Additional Approvals (in some cases)
 
 * **Industry Associations**: Certain professional programs might require approval from relevant industry associations to ensure graduates meet specific industry standards.
 * **Government Agencies**: Government agencies might need to approve certificates for specific professions requiring licenses or certifications (e.g., teacher training programs).
