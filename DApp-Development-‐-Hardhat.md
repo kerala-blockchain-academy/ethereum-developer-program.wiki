@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Introduction to Hardhat
 
 Before integrating Hardhat with our project, let us understand the framework itself.
@@ -211,3 +213,5 @@ CertModule#Cert - 0x5FbDB2315678afecb367f032d93F642f64180aa3
 ```
 
 For further communication with the smart contract, we can use the abi from the '**CertModule#Cert.json**' file inside the '**ignition/deployments/chain-ID/artifacts**' folder. The contract address is displayed on the console. If we want, we can use the '**deployed_addresses.json**' file inside the '**ignition/deployments/chain-ID**' folder.
+
+</div>
