@@ -444,7 +444,6 @@ Decentralized Autonomous Organizations are offering a compelling alternative to 
 ## Essential Smart Contracts
 
 1. **DAO Token Contract (ERC-20 Compatible)**:
-
     * This contract establishes the governance token representing voting rights and ownership stakes within the DAO. Standard ERC-20 token functionality includes:
       * `transfer()` : Sending tokens between members
       * `balanceOf()` : Tracking token holdings
@@ -454,7 +453,6 @@ Decentralized Autonomous Organizations are offering a compelling alternative to 
     * Distribution: Determine an initial distribution strategy: token sales, airdrops, rewards programs, etc.
 
 2. **Governor Contract**:
-
     * This is the central nervous system of DAO governance. Key elements include:
       * **Proposal Submission**: The process for members to submit proposals for changes or actions within the DAO.
       * Voting Delay: An optional period after a proposal is submitted before voting begins, allowing for review and discussion.
@@ -462,6 +460,9 @@ Decentralized Autonomous Organizations are offering a compelling alternative to 
       * **Quorum**: The minimum percentage of votes required for a proposal to pass.
       * **Vote Weighting**: How voting power is calculated (e.g., one token, one vote, or alternative schemes).
 
-
+3. Timelock Contract:
+      * This contract introduces a critical safeguard. Key functions include:
+        * **Delayed Execution**: A mandatory delay between proposal approval and execution, giving the community a chance to intervene if malicious actions are passed.
+        * **Role-based Permissions**: Setting up specific roles (e.g., 'Proposer', 'Executor', 'Admin') to manage the contract and control proposal execution.
 
 </div>
