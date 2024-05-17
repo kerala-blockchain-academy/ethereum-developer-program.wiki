@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Oracles
 
 Blockchain creates a restricted system environment which is separated from the real world. Smart contracts can only passively receive the data into the chain but cannot actively obtain the data out of the chain. A large number of blockchain use cases are based on retrieving and storing real-time data: like location, temperature, price, quantity, quality etc. For this, we need specific services that can feed real-time data onto smart contracts. They are termed Oracles.
@@ -283,3 +285,5 @@ Zero-knowledge proofs must satisfy three properties:
 * Completeness: An honest prover can convince an honest verifier if the statement is true.
 * Soundness: If the statement is false, there should not be a way by which a dishonest prover may convince an honest verifier.
 * Zero-Knowledge: If the statement is true, the verification process will not reveal anything beyond the fact that the statement is true.
+
+</div>
