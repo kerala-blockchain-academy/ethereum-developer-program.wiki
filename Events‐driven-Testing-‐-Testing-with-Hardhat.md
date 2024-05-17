@@ -139,28 +139,85 @@ it("Should issue the certificate", async function () {
 
 Now, let's check whether we can retrieve a certificate issued by the contract. Since we are using fixtures, the state will be switched to the initial one for each test; we first need to issue and then retrieve. Instead of using events, we use our public mapping Certificates in the smart contract to retrieve the data corresponding to the id. The Ethers.js library returns the result as an array. So, we need to check all arguments in their exact order as defined in the struct.
 
+```js
 it("Should read the certificate", async function () {
+    const { cert } = await loadFixture(deployCertFixture);
+    await cert.issue(1024, "Deren", "CED", "S", "24-04-2024");
+    const certificate = await cert.Certificates(1024);
 
-const { cert } = await loadFixture(deployCertFixture);
-await cert.issue(1024, "Deren", "CED", "S", "24-04-2024");
-const certificate = await cert.Certificates(1024);
-
-expect(certificate[0]).to.equal("Deren");
-expect(certificate[1]).to.equal("CED");
-expect(certificate[2]).to.equal("S");
-expect(certificate[3]).to.equal("24-04-2024");
-
+    expect(certificate[0]).to.equal("Deren");
+    expect(certificate[1]).to.equal("CED");
+    expect(certificate[2]).to.equal("S");
+    expect(certificate[3]).to.equal("24-04-2024");
 });
+```
 
-Lastly, we are going to ensure the issue function is only accessible by the deployer. Hence, we return the second signer from the fixture and use that account to issue a certificate. This can be achieved with the connect function in the contract instance cert. Since we are checking the modifier onlyAdmin we have to handle the revert operation initiated by the smart contract if require return false. For that, we can use revertedWith function from the Hardhat test suite.
+Lastly, we are going to ensure the issue function is only accessible by the deployer. Hence, we return the second signer from the fixture and use that account to issue a certificate. This can be achieved with the connect function in the contract instance cert. Since we are checking the modifier `onlyAdmin` we have to handle the revert operation initiated by the smart contract if require return false. For that, we can use revertedWith function from the Hardhat test suite.
 
+```js
 it("Should revert the issuing", async function () {
-
-const { cert, other } = await loadFixture(deployCertFixture);
-await expect(cert.connect(other).issue(1024, "Shalom", "CBR", "S", "23-03-2023")).to.be.revertedWith("Access Denied");
-
+    const { cert, other } = await loadFixture(deployCertFixture);
+    await expect(cert.connect(other).issue(1024, "Shalom", "CBR", "S", "23-03-2023")).to.be.revertedWith("Access Denied");
 });
+```
 
 The final test file is as follows:
+
+```js
+const { loadFixture } = require("@nomicfoundation/hardhat-toolbox/network-helpers");
+const { expect } = require("chai");
+
+describe("Cert", function () {
+  async function deployCertFixture() {
+    const [admin, other] = await ethers.getSigners();
+
+    const Cert = await ethers.getContractFactory("Cert");
+    const cert = await Cert.deploy();
+
+    return { cert, admin, other };
+  }
+
+  it("Should set the right admin", async function () {
+    const { cert, admin } = await loadFixture(deployCertFixture);
+
+    expect(cert.deploymentTransaction().from).to.equal(admin.address);
+  });
+
+  it("Should issue the certificate", async function () {
+    const { cert } = await loadFixture(deployCertFixture);
+
+    await expect(cert.issue(1024, "Deren", "CED", "S", "24-04-2024"))
+      .to.emit(cert, "Issued")
+      .withArgs("CED", 1024, "S");
+  });
+
+  it("Should read the certificate", async function () {
+    const { cert } = await loadFixture(deployCertFixture);
+
+    await cert.issue(1024, "Deren", "CED", "S", "24-04-2024");
+
+    const certificate = await cert.Certificates(1024);
+
+    expect(certificate[0]).to.equal("Deren");
+    expect(certificate[1]).to.equal("CED");
+    expect(certificate[2]).to.equal("S");
+    expect(certificate[3]).to.equal("24-04-2024");
+  });
+
+  it("Should revert the issuing", async function () {
+    const { cert, other } = await loadFixture(deployCertFixture);
+
+    await expect(
+      cert.connect(other).issue(1024, "Shalom", "CBR", "S", "23-03-2023"),
+    ).to.be.revertedWith("Access Denied");
+  });
+});
+```
+
+For the full list of assert commands, please read [Chai API docs.](https://www.chaijs.com/api/assert/) To execute the test, Use the following command in the root directory.
+
+```sh
+npx hardhat test
+```
 
 </div>
