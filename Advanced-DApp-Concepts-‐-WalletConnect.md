@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Introduction
 
 **WalletConnect** is a utility provider that can be leveraged to integrate wallet applications with dapps. 
@@ -162,3 +164,5 @@ export default App
 ```
 
 When we click the '**Sign**' button, we must authenticate the connected wallet. After signing, we can view the signature by inspecting the browser console.
+
+</div>
