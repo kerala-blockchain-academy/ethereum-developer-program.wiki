@@ -286,4 +286,109 @@ Zero-knowledge proofs must satisfy three properties:
 * Soundness: If the statement is false, there should not be a way by which a dishonest prover may convince an honest verifier.
 * Zero-Knowledge: If the statement is true, the verification process will not reveal anything beyond the fact that the statement is true.
 
+## Types of ZK Proofs
+
+ZK-Proofs are broadly classified into interactive and non-interactive proofs.
+
+Interactive zero-knowledge proofs require the prover and verifier to engage in a two-way conversation. The verifier might be asking the prover some questions, and based on the prover’s response to the questions, the verifier may be able to confirm or reject the prover’s statement. This requires the verifier and prover to be available at the same time. If another verifier needs to be convinced, a new set of interactions is required between the new verifier and the prover. So the proof cannot be re-used to prove the same statement to others.
+So interactive proofs are inefficient when a prover needs to convince multiple verifiers (for example, in a distributed system like blockchain). We have a non-interactive version of ZK- proofs to deal with such issues.
+
+In the case of non-interactive zero-knowledge proofs, the prover sends a single message to the verifier, who can then check the statement’s validity without further communication from the prover. So the prover sends out one proof that anyone with access to the verification algorithm can verify. This proof should be trustworthy, available to the public, and infeasible to be misused.
+
+## Zero-Knowledge and Ethereum
+
+Privacy is a significant concern in the blockchain domain. As we try to include transparency and decentralisation by distributing the data, it is unsuitable for domains with strict privacy concerns. ZK-proofs can help overcome this problem.
+
+Transactions in a public blockchain are recorded in an open ledger. Though users are pseudonymous, they may not be able to remain anonymous. Transparency is also required since all the nodes should verify the transactions. But using ZK-proofs, nodes may be able to verify transactions without getting access to the details of the sender/receiver, amount or token involved.
+
+In public blockchains like Ethereum, Layer-2 solutions like rollups use Zero knowledge techniques to scale the network and decrease transaction costs. Zero-knowledge rollups batch transactions together and post them to the layer-1 blockchain with validity proof of the computation. The validity proofs can be either[ SNARKs or STARKs](https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof).
+
+Zero-knowledge proofs have transitioned from purely academic to practical, real-life applications in access control, network communications, blockchain transactions, etc. ZK techniques can help applications maintain decentralization without compromising privacy.
+
+# DAO
+
+In the realm of blockchain technology, a fascinating concept has emerged that promises to revolutionize traditional organizational structures – the Decentralized Autonomous Organization (DAO). Built upon the foundations of Ethereum, DAOs present a model where decision-making and operations are driven by transparent code rather than centralized hierarchies.
+
+Take ownership in a decentralized community, collaborate with global strangers guided by shared purpose, and confidently invest in a cause you support.
+
+## Understanding DAOs
+
+In essence, a DAO is a digital entity governed by a set of rules encoded in smart contracts on the Ethereum blockchain. These smart contracts act as the organisation's bylaws, dictating everything from how funds are allocated to how members can vote on proposals. Key features of DAOs include:
+
+* **Decentralization**: No single individual or group holds absolute power within a DAO. Decision-making is distributed among the token-holding members of the community.
+* **Transparency**: All transactions, rules, and voting processes are publicly recorded on the blockchain, ensuring accountability and minimizing the potential for corruption.
+* **Automation**: Smart contracts enable many of the DAO's operations to run autonomously, reducing the need for human intervention and increasing efficiency.
+
+## Ethereum's Role in Enabling DAOs
+
+Ethereum has become the primary platform for creating and deploying DAOs due to its key characteristics:
+
+* **Smart Contract Functionality**: Ethereum's core strength is its ability to execute sophisticated smart contracts, providing the building blocks for DAO governance and operations.
+* **Turing-Completeness**: Ethereum's programming language allows for complex logic and rulesets, essential for creating the intricate structures of DAOs.
+* **Robust Developer Community**: Ethereum boasts a large and active community of developers, constantly improving tools and infrastructure to support DAO development.
+
+## Use Cases of DAOs
+
+DAOs offer a wide array of potential applications across various industries:
+
+* **Venture Capital Funds**: DAOs allow investors to pool resources and collectively decide on investment strategies, democratizing the venture capital process.
+* **Charities**: DAOs can provide unprecedented transparency in the donation and distribution process of charitable funds.
+* **Freelance Networks**: DAOs streamline collaboration and project management for decentralized groups of freelancers.
+* **DeFi Protocols**: Decentralized finance (DeFi) protocols like lending platforms and exchanges often utilize DAOs for governance and collective decision-making.
+
+## Notable DAO Projects
+
+* **The DAO (2016)**: An early pioneer, The DAO was a venture capital fund that raised a staggering amount of Ether before a security vulnerability led to its demise. It serves as both a success and cautionary tale within DAO history.
+* **MakerDAO**: One of the most successful DAOs governing the Maker Protocol, a stablecoin system on Ethereum.
+* **Uniswap**: A popular decentralized exchange (DEX) governed by its community through a DAO structure.
+
+## Challenges and Considerations
+
+While DAOs hold immense promise, there are several challenges and considerations to keep in mind:
+
+* **Legal Status**: The legal framework surrounding DAOs is still uncertain, creating regulatory and jurisdictional questions.
+* **Security**: Smart contracts are complex and vulnerable to exploits. Rigorous security audits and testing are crucial to protect DAO funds.
+* **Participation**: Maintaining active participation and preventing voter apathy is essential for the health of a DAO's decision-making.
+
+## The Future of DAOs
+
+DAOs represent an ongoing experiment in decentralized governance, demonstrating the power of blockchain technology to reshape how we organize and collaborate. As tools and platforms mature, we can anticipate a greater proliferation of DAOs, potentially disrupting industries and empowering communities in unprecedented ways.
+
+# DID
+
+Currently, our online identities are often fragmented and controlled by centralized entities like corporations and governments. Many internet giants hold vast stores of user data, creating vulnerabilities for privacy breaches and making it difficult for individuals to truly own and manage their online presence. Decentralized identity (DID),  designed for decentralized systems, offers a revolutionary solution to these challenges. Let us check the concept of decentralized identity and its profound potential on the Ethereum blockchain.
+
+## What is Decentralized Identity?
+
+Decentralized Identity empowers individuals with sovereign ownership and control over their digital identity information. Instead of relying on traditional identity providers that act as gatekeepers, DID systems leverage distributed ledger technology (DLT). This creates identifiers (DIDs), directly linked to users, that reside on the blockchain. These DIDs are not controlled by a single organization; they are owned and managed by the user themselves.
+
+With decentralized identity, one can achieve:
+
+* **User Sovereignty**: Individuals become the sole custodians of their identity data. It's no longer tied to and controlled by external organizations.
+* **Privacy and Security**: DLT's immutability and cryptographic security enhance privacy. Users choose what data to share and with whom, minimizing exposure to data breaches.
+* **Data Portability**: DIDs and associated data are not locked into specific platforms, giving users the freedom to use their identity across different services without depending on a central source.
+
+## Ethereum's Role in Powering Decentralized Identity
+
+Ethereum stands as a leading force in fostering DID development. Its key attributes align seamlessly with decentralized identity principles:
+
+* **Decentralized Infrastructure**: Ethereum's blockchain network acts as a decentralized ledger, offering a secure and tamper-proof foundation for storing and managing DIDs and associated data.
+* **Smart Contracts**: The flexibility of smart contracts enables sophisticated identity management mechanisms. They automate identity verification processes and define the conditions under which personal data can be shared.
+* **Cryptographic Security**: Ethereum's robust cryptography underpins user-controlled private keys that grant access to DIDs and their corresponding data, ensuring security and ownership.
+
+## Prominent Examples of DID Implementation on Ethereum
+
+* **Ethereum Name Service (ENS)**: ENS is a popular example of DID on Ethereum. It translates complex Ethereum wallet addresses into human-readable domains (e.g., yourname.eth). This simplifies interaction with the Ethereum network and promotes broader adoption. ENS domains act as DIDs, offering users an easily verifiable digital identity within the Ethereum ecosystem.
+* **Verifiable Credentials (VCs)**: VCs are digital equivalents of physical credentials like passports or degrees. They can be verified cryptographically by relying on the attestations of trusted issuers (like universities or government agencies). Ethereum-based projects explore VCs, enabling tamper-proof and user-controlled sharing of credentials for various use cases.
+
+## Beyond the Basics: DIDs in the Wider Ecosystem
+
+DIDs on Ethereum impact numerous areas of our digital lives:
+
+* **Digital Reputation**: VCs can facilitate the creation of portable reputation systems, where users can accumulate verifications of skills or experiences throughout their digital interactions.
+* **Secure Online Voting**: DIDs and their associated verifications offer a potential way to ensure voter anonymity while preventing double voting
+* **Decentralized Finance** (DeFi): DID systems streamline onboarding and Know Your Customer (KYC) processes in DeFi, allowing users to prove their identity while maintaining control over data.
+
+Decentralized identity built on Ethereum marks a paradigm shift in how we think of online identity. It empowers users to regain agency over their digital selves. As the technology matures, expect to see far-reaching implications for privacy, data portability, and the way we interact with online services.
+
 </div>
