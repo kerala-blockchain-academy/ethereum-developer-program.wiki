@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Introduction
 
 Smart contract testing is essential to DApp development because smart contracts are immutable programs. Once a contract is deployed, it can not be altered. If you create a contract with vulnerability, it is there forever.
@@ -23,3 +25,5 @@ The [upgradability](https://docs.openzeppelin.com/learn/upgrading-smart-contract
 One more important thing for upgradability of the smart contract is the consensus of the community, Therefore these are avoided unless it is inevitable.
 
 In short, finding errors and potential bugs before the application launches is significant. This can be seen as the first line of defence.
+
+</div>
