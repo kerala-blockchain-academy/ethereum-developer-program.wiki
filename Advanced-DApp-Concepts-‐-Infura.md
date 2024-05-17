@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Introduction
 
 If we wanted to deploy your application to the main Ethereum network or any other test network, you had to connect to that particular network using the Go Ethereum client. It must also wait to sync with the network, connect to the client, and then deploy and run your application. But sometimes, running a client might not be possible due to system capabilities or something else. 
@@ -64,3 +66,5 @@ Afterwards, run the application and see the changes yourself.
 ```sh
 npm run dev
 ```
+
+</div>
