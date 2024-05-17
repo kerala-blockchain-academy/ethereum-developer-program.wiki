@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Create a Frontend Application
 
 Just like we have communicated through our server-side application, we can do the same from the client's side.
@@ -374,3 +376,5 @@ function App() {
 
 export default App
 ```
+
+</div>
