@@ -1,3 +1,5 @@
+<div align="justify">
+
 # Writing Smart Contract
 
 The first step in developing a decentralized application is to design and code the smart contract. The use case scenario is to develop a DApp for issuing and delivering certificates for the students who pass the various courses of a university.
@@ -162,3 +164,5 @@ Now open the Remix IDE.
 * Issue and retrieve certificates using the deployed instance.
 
 _**Note**: Details on how to use Remix can be found in the Remix IDE unit._
+
+</div>
