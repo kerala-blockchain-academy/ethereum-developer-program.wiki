@@ -445,13 +445,23 @@ Decentralized Autonomous Organizations are offering a compelling alternative to 
 
 1. **DAO Token Contract (ERC-20 Compatible)**:
 
-  * This contract establishes the governance token representing voting rights and ownership stakes within the DAO. Standard ERC-20 token functionality includes:
-    * `transfer()` : Sending tokens between members
-    * `balanceOf()` : Tracking token holdings
-    * `approve()` and `transferFrom()`: Enabling spending allowances
+    * This contract establishes the governance token representing voting rights and ownership stakes within the DAO. Standard ERC-20 token functionality includes:
+      * `transfer()` : Sending tokens between members
+      * `balanceOf()` : Tracking token holdings
+      * `approve()` and `transferFrom()`: Enabling spending allowances
 
-  * Minting and Burning: The contract may incorporate functions to create (mint) or destroy (burn) tokens, influencing circulating supply and voting power dynamics.
-  * Distribution: Determine an initial distribution strategy: token sales, airdrops, rewards programs, etc.
+    * Minting and Burning: The contract may incorporate functions to create (mint) or destroy (burn) tokens, influencing circulating supply and voting power dynamics.
+    * Distribution: Determine an initial distribution strategy: token sales, airdrops, rewards programs, etc.
+
+2. **Governor Contract**:
+
+    * This is the central nervous system of DAO governance. Key elements include:
+      * **Proposal Submission**: The process for members to submit proposals for changes or actions within the DAO.
+      * Voting Delay: An optional period after a proposal is submitted before voting begins, allowing for review and discussion.
+      * **Voting Period**: The timeframe for members to cast votes.
+      * **Quorum**: The minimum percentage of votes required for a proposal to pass.
+      * **Vote Weighting**: How voting power is calculated (e.g., one token, one vote, or alternative schemes).
+
 
 
 </div>
