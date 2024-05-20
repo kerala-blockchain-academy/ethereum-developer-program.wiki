@@ -71,7 +71,7 @@
 * [Interacting with the Ethereum Network](https://github.com/ananthanir/ethereum-developer-program/wiki/Interacting-with-the-Ethereum-Network)
 
 * [Tokens ‐ Introduction](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-Introduction)
-  * [tokenization](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-Introduction#tokenization)
+  * [Tokenization](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-Introduction#tokenization)
   * [Fungible v/s Non-fungible Tokens](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-Introduction#fungible-vs-non-fungible-tokens)
   * [Tokens in Ethereum](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-Introduction#tokens-in-ethereum)
   * [Tokens: How and Why?](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-Introduction#tokens-how-and-why)
