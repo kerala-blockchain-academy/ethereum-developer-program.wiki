@@ -66,7 +66,7 @@ Thus EVM enforces the key properties required to maintain a decentralized world 
 
 # Gas
 
-Gas refers to the unit that measures the computational effort required to execute specific operations on the Ethereum network.  Just like how electricity is measured in units, fuel consumption is measured in litre, computational effort in Ethereum is measured in units of Gas. Once the effort is measured in gas, the fee for those specific units of gas is calculated in Ether, the native cryptocurrency of Ethereum.
+[Gas](https://medium.com/@kbaiiitmk/how-the-gas-fuels-ethereum-blockchain-84dce1f0c7c7) refers to the unit that measures the computational effort required to execute specific operations on the Ethereum network.  Just like how electricity is measured in units, fuel consumption is measured in litre, computational effort in Ethereum is measured in units of Gas. Once the effort is measured in gas, the fee for those specific units of gas is calculated in Ether, the native cryptocurrency of Ethereum.
 Gas fees are usually represented in wei, the smallest denomination of Ether.
 
 # Ether
