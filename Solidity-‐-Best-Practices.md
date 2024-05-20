@@ -312,4 +312,120 @@ Modifiers are a very important part of writing smart contracts. Use them if you 
 
 You can reuse the modifier as many times as you want, apply multiple modifiers to a single method, and call the same modifier more than once in a single method.
 
+## 14. Access Restriction
+
+Allow authorized parties only to access certain functions. We can use modifiers to achieve this result.
+
+## 15. Trapped Ether in contract
+
+If you are accepting payments to your contract you need to have a way to transfer that balance out of the contract. You can set your smart contract to receive payments (`payable`) but in that case, you should have functions that allow the owner to transfer the balance of the contract to themselves or others.
+
+## 16. Use the Checks-Effects-Interactions Pattern
+
+If you are making a call to an untrusted external contract, avoid state changes after the call. This pattern is also sometimes known as the checks-effects-interactions pattern.
+
+Most functions will first perform some checks (who called the function, are the arguments in range, did they send enough Ether, does the person have tokens, etc.). These checks should be done first. As the second step, if all checks are passed, effects to the state variables of the current contract should be made. Interaction with other contracts should be the very last step in any function.
+
+## 17. Use modifiers only for checks
+
+The code inside a modifier is usually executed before the function body, so any state changes or external calls will violate the Checks-Effects-Interactions pattern. Moreover, these statements may also remain unnoticed by the developer, as the code for modifiers may be far from the function declaration.
+
+## 18. Integer Overflow and Underflow
+
+If an integer value reaches the maximum uint value (`2^256`) it will circle back to zero which checks for the condition. This may or may not be relevant, depending on the implementation. Think about whether or not the `uint` value has an opportunity to approach such a large number. Think about how the uint variable changes state, and who has the authority to make such changes. If any user can call functions that update the uint value, it's more vulnerable to attack. If only an admin has access to change the variable's state, you might be safe. If a user can increment by only 1 at a time, you are probably also safe because there is no feasible way to reach this limit.
+
+The same is true for underflow. If a `uint` is made to be less than zero, it will cause underflow and get set to its maximum value.
+
+Be careful with the smaller data-types like `uint8`, `uint16`, `uint24`...etc: they can even more easily hit their maximum value.
+
+Note: Be aware there are around [20 cases of overflow and underflow](https://github.com/ethereum/solidity/issues/796#issuecomment-253578925).
+
+Solved By Default from **0.8.0** versions onwards.
+
+## 19. Lock pragmas to specific compiler version
+
+Contracts should be deployed with the same compiler version and flags that they have been tested the most with. Locking the pragma helps ensure that contracts do not accidentally get deployed using, for example, the latest compiler which may have higher risks of undiscovered bugs. Contracts may also be deployed by others and the pragma indicates the compiler version intended by the original authors.
+
+## 20. Use events to monitor contract activity
+
+It can be useful to have a way to monitor the contract's activity after it is deployed. One way to accomplish this is to look at all the transactions of the contract. However, that may be insufficient, as message calls between contracts are not recorded on the blockchain. Moreover, it shows only the input parameters, not the actual changes being made to the state. So, in this situation, you can use events to flag certain activities that are happening in the smart contract. Also, events could be used to trigger functions in the user interface.
+
+## 21. Use Fallback functions
+
+Fallback functions are triggered when the function signature does not match any of the available functions in a Solidity contract. Keep fallback functions simple, either use revert() or just log an event.
+
+## 22. Remember that Ether can be forcibly sent to an account
+
+Beware of coding an invariant that strictly checks the balance of a contract.
+
+An attacker can forcibly send ether to any account and this cannot be prevented (not even with a fallback function that does a revert()).
+
+The attacker can do this by creating a contract, funding it with 1 Wei, and invoking `selfdestruct(victimAddress)`. No code is invoked in `victimAddress`, so it cannot be prevented. This is also true for block reward which is sent to the address of the miner, which can be any arbitrary address.
+
+Also, since contract addresses can be precomputed, ether can be sent to an address before the contract is deployed.
+
+## 23. Be aware of the tradeoffs between abstract contracts and interfaces
+
+Both interfaces and abstract contracts provide one with a customizable and reusable approach for smart contracts. Interfaces, which were introduced in Solidity 0.4.11, are similar to abstract contracts but cannot have any functions implemented. Interfaces also have limitations such as not being able to access storage or inherit from other interfaces which generally makes abstract contracts more practical.
+
+Although, interfaces are certainly useful for designing contracts prior to implementation. Additionally, it is important to keep in mind that if a contract inherits from an abstract contract it must implement all non-implemented functions via overriding or it will be abstract as well.
+
+## 24. Be aware that 'Built-ins' can be shadowed
+
+It is currently possible to shadow built-in globals in Solidity. This allows contracts to override the functionality of built-ins such as msg and revert(). Although this is intended, it can mislead users of a contract as to the contract's true behavior.
+
+```solidity
+contract PretendingToRevert {
+    function revert() internal view {}
+}
+
+contract ExampleContract is PretendingToRevert {
+    function somethingBad() public {
+        revert();
+    }
+}
+```
+
+## 25. Be aware of blockchain properties
+
+While much of your programming experience will be relevant to Ethereum programming, there are some pitfalls to be aware of.
+
+* Be extremely careful about external contract calls, which may execute malicious code and change control flow.
+* Understand that your public functions are public, and may be called maliciously and in any order. The private data in smart contracts is also viewable by anyone.
+* Keep gas costs and the block gas limit in mind.
+* Be aware that timestamps are imprecise on a blockchain, miners can influence the time of execution of a transaction within a margin of several seconds.
+* Randomness is non-trivial on the blockchain, most approaches to random number generation are gameable on a blockchain.
+* Always remember that anyone can interact with the blockchain directly without going through the system.
+* Always use standard libraries as is (for example OpenZeppelin). Do not modify the library code. Upgrade if a newer version is available.
+
+## 26. Hybrid database/blockchain system
+
+Until blockchain technology gets better, it does not make sense to use the blockchain as a database. You can store record indexes in a smart contract and use the database to keep all of the contextual information. And in case you are worried about data integrity, you may also store the hash of the data store in the database.
+
+Example:
+
+```solidity
+struct registration {
+    uint studentID;
+    uint courseID;
+    uint sessionID;
+}
+```
+
+The rest of the associated data can be stored in other storage mediums.
+
+## 27. Some points for gas optimization
+
+* Prefer fixed-sized variables to dynamic-sized.
+* Make fewer external calls.
+* Delete storage variables that you don’t require.
+* Don’t initialize variables with the default value of the type. For example, the default value of `uint` is `0`, no need to initialize it with `0`.
+* Write reason strings with require but keep it short.
+* Use events to store data not required to persist.
+* Prefer mapping over arrays when appropriate.
+
+## 28. Maximum size for smart contracts
+
+To avoid the colossal size of a smart contract deployed into the Ethereum blockchain, a size restriction of [24 KB](https://eips.ethereum.org/EIPS/eip-170) was introduced per contract address. Because large data size will affect the performance of the protocols in Ethereum, but in some cases you might want more space for writing your code, then you can split these into multiple contracts.
+
 </div>
