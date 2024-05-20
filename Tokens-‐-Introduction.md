@@ -32,9 +32,9 @@ ERC stands for Ethereum Request for Comments. ERC Protocol is an official way of
 
 Following are some of the popular token standards on Ethereum:
 
-[ERC-20 - A standard interface for fungible tokens](https://ethereum.org/en/developers/docs/standards/tokens/erc-20/)
-[ERC-721 - A standard interface for non-fungible tokens](https://ethereum.org/en/developers/docs/standards/tokens/erc-721/)
-[ERC-1155 -  A standard interface for contracts managing multiple token types](https://ethereum.org/en/developers/docs/standards/tokens/erc-1155/)
+* [ERC-20 - A standard interface for fungible tokens](https://ethereum.org/en/developers/docs/standards/tokens/erc-20/)
+* [ERC-721 - A standard interface for non-fungible tokens](https://ethereum.org/en/developers/docs/standards/tokens/erc-721/)
+* [ERC-1155 -  A standard interface for contracts managing multiple token types](https://ethereum.org/en/developers/docs/standards/tokens/erc-1155/)
 
 These are not the only token standards in Ethereum. To know more, go [here](https://eips.ethereum.org/erc).
 
