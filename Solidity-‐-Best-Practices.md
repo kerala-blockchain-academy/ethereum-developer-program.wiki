@@ -25,7 +25,7 @@ Wrapped lines should conform to the following guidelines.
 1. The first argument should not be attached to the opening parenthesis.
 2. One, and only one, indent should be used.
 3. Each argument should fall on its line.
-4. The terminating element, );, should be placed on the final line by itself.
+4. The terminating element,` );`, should be placed on the final line by itself.
 
 ### Source File Encoding
 
@@ -146,15 +146,15 @@ To avoid confusion, the following names will be used to refer to different namin
 
 ### Letters to Avoid
 
-* l - Lowercase letter el
-* O - Uppercase letter oh
-* I - Uppercase letter eye
+* `l` - Lowercase letter el
+* `O` - Uppercase letter oh
+* `I` - Uppercase letter eye
 
 Never use any of these for single-letter variable names. They are often indistinguishable from the numerals one, zero, and sometimes other letters.
 
 ### Contract and Library Names
 
-Contracts and libraries should be named using the CapWords style. Examples: SimpleToken, MyContract, StudentDetails, etc.
+Contracts and libraries should be named using the CapWords style. Examples: `SimpleToken`, `MyContract`, `StudentDetails`, etc.
 
 Contract and library names should also match their filenames.
 
@@ -162,37 +162,37 @@ If a contract file includes multiple contracts and/or libraries, then the filena
 
 ### Struct Names
 
-Structs should be named using the CapWords style. Examples: MyBook, Student, Details.
+Structs should be named using the CapWords style. Examples: `MyBook`, `Student`, `Details`, etc.
 
 ### Event Names
 
-Events should be named using the CapWords style. Examples: NewBook, Add, StudentAdded.
+Events should be named using the CapWords style. Examples: `NewBook`, `Add`, `StudentAdded`, etc.
 
 ### Function Names
 
-Functions should use camelCase. Examples: getBalance, transfer, getDetails, addStudent, changeOwner.
+Functions should use camelCase. Examples: `getBalance`, `transfer`, `getDetails`, `addStudent`, `changeOwner`, etc.
 
 ### Function Argument Names
 
-Function arguments should use camelCase. Examples: firstName, status, projectPhase, senderAddress, newOwner.
+Function arguments should use camelCase. Examples: `firstName`, `status`, `projectPhase`, `senderAddress`, `newOwner`, etc.
 
 When writing library functions that operate on custom data, the data should be the first argument and should always be named self.
 
 ### Local and State Variable Names
 
-Use camelCase. Examples: firstName, middleName, lastName.
+Use camelCase. Examples: `firstName`, `middleName`, `lastName`, etc.
 
 ### Constants
 
-Constants should be named with all capital letters and underscores separating words. Examples: MAX_COUNT, MAX_VALUE.
+Constants should be named with all capital letters and underscores separating words. Examples: `MAX_COUNT`, `MAX_VALUE`, etc.
 
 ### Modifier Names
 
-Use camelCase. Examples: onlyOwner, isContract.
+Use camelCase. Examples: `onlyOwner`, `isContract`, etc.
 
 ### Enums
 
-Enums should be named using the CapWords style, in the style of simple type declarations. Examples: ProjectPhase, Light, Door.
+Enums should be named using the CapWords style, in the style of simple type declarations. Examples: `ProjectPhase`, `Light`, `Door`, etc.
 
 # Best Practices
 
@@ -308,7 +308,7 @@ uint denominator = 2;
 
 ## 13. Modifiers
 
-Modifiers are a very important part of writing smart contracts. Use them if you want to ensure that certain conditions are met before proceeding to execute the rest of the code in the method. Modifiers can also receive arguments and allow you to write require() inside which is a way of saying if the condition is not true, throw an exception.
+Modifiers are a very important part of writing smart contracts. Use them if you want to ensure that certain conditions are met before proceeding to execute the rest of the code in the method. Modifiers can also receive arguments and allow you to write `require()` inside, which is a way of saying that if the condition is not true, you should throw an exception.
 
 You can reuse the modifier as many times as you want, apply multiple modifiers to a single method, and call the same modifier more than once in a single method.
 
