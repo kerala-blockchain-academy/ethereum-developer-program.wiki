@@ -46,13 +46,13 @@ Here are some of the most popular token standards on Ethereum:
 [ERC-721 - A standard interface for non-fungible tokens](https://ethereum.org/en/developers/docs/standards/tokens/erc-721/)
 These are not the only token standards in Ethereum to know more go [here](https://eips.ethereum.org/erc).
 
-If We Have Ether – Why Do We Need Tokens?
+**If We Have Ether – Why Do We Need Tokens?**
 
 Now that we have learned about Ethereum, you might be wondering about the need for the token standards, which means we have ether right so why do we need tokens? Can't DApps just use ether rather than tokens?
 
 Mmm.., let us see. Remember the Video Game Arcades and Casinos; if we want to play first we need to convert our money to either coins or chips. In this case, the Arcade or Casinos are DApps, and coins or chips are tokens. By using tokens to execute certain functions in the smart contract of the DApps you make the process much more simple and seamless.
 
-Tokens: How and Why?
+**Tokens: How and Why?**
 
 With the advent of the Ethereum blockchain, there is a beginning of a new decade for the technology. The nascent technology is bringing dramatic growth spurts coupled with several industry solutions, thus constantly pushing the boundaries of blockchain. Ethereum Tokens, in other words, ERC-20 tokens are the driving force of the Ethereum ecosystem. The special attribute of Ethereum token is that it can represent any form of physical assets including gold, silver, or any native currency. Ethereum token serves as a digital asset built on top of the Ethereum blockchain. 
 
