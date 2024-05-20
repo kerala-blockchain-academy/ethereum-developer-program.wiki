@@ -207,13 +207,13 @@ This fork introduced 4 main EIPs in Ethereum.
 
 This upgrade Implemented 5 EIPs -EIP-1559,EIP 3198, EIP 3541, EIP 3554 and EIP 3529. We have already discussed EIP-1559, the other upgrades are:
 
-* EIP 3198- added a new BASEFEE opcode that returns the value of the base fee of the current block, which will be useful for smart contracts, based on the fee changes as per the 1559 proposal. This can help to reduce the cost of executing smart contracts by providing more accurate information about the minimum required fees for transactions. It can also reduce the number of failed transactions due to insufficient fees. 
+* EIP-3198- added a new BASEFEE opcode that returns the value of the base fee of the current block, which will be useful for smart contracts, based on the fee changes as per the 1559 proposal. This can help to reduce the cost of executing smart contracts by providing more accurate information about the minimum required fees for transactions. It can also reduce the number of failed transactions due to insufficient fees. 
 
-* EIP 3541-  Every time the EVM processes an instruction, it should do a series of checks regarding the existence of that instruction, compatibility with the environment, gas availability etc. EVM Object Format (EOF) brings a structure to smart contracts so that the EVM can analyze a smart contract before it is deployed on-chain and if it fails, it can be rejected outright. This EIP specified a byte sequence that doesn’t exist in any of the already deployed contracts. Starting from a specific block number, any new code deployment is restricted if it commences with the that specific sequence. The proposal suggests disallowing the starting byte of the format to narrow down the analysis to the contracts which were deployed before this fork.
+* EIP-3541-  Every time the EVM processes an instruction, it should do a series of checks regarding the existence of that instruction, compatibility with the environment, gas availability etc. EVM Object Format (EOF) brings a structure to smart contracts so that the EVM can analyze a smart contract before it is deployed on-chain and if it fails, it can be rejected outright. This EIP specified a byte sequence that doesn’t exist in any of the already deployed contracts. Starting from a specific block number, any new code deployment is restricted if it commences with the that specific sequence. The proposal suggests disallowing the starting byte of the format to narrow down the analysis to the contracts which were deployed before this fork.
 
-* EIP 3554: This update was launched to delay the difficulty bomb further so that it will not happen before the Merge.
+* EIP-3554: This update was launched to delay the difficulty bomb further so that it will not happen before the Merge.
 
-* EIP 3529: This removed gas refunds for SELFDESTRUCT and reduced refunds for SSTORE. Gas refunds allow users to acquire a refund of unused gas following the execution of a transaction or contract. This was introduced to incentivize users to write efficient code and only use the gas they need, thereby preventing network spamming. But this factor serves as a motivation for many exploits. The removal of refunds from the code won't affect its ability to run, but it might turn certain applications economically unviable.
+* EIP-3529: This removed gas refunds for SELFDESTRUCT and reduced refunds for SSTORE. Gas refunds allow users to acquire a refund of unused gas following the execution of a transaction or contract. This was introduced to incentivize users to write efficient code and only use the gas they need, thereby preventing network spamming. But this factor serves as a motivation for many exploits. The removal of refunds from the code won't affect its ability to run, but it might turn certain applications economically unviable.
 
 ## 2021 - Altair
 
@@ -248,7 +248,7 @@ From the launch of the Beacon chain, users may stake ETH to become a validator, 
 
 The Capella upgrade was the third major upgrade to the consensus layer and enabled staking withdrawals. Capella occurred synchronously with the execution layer upgrade, Shanghai, and enabled staking withdrawal functionality. This upgrade provided a way for stakers to update their withdrawal credentials, thereby enabling withdrawals. The upgrade also changed the way historical roots are stored in the beacon state.
 
-### 2024 - Dencun Upgrade
+## 2024 - Dencun Upgrade
 The consensus layer updates are called Deneb, and the execution layer updates are called Cancun. 
 The inclusion of a new type of transaction allowing blob spaces has introduced some changes in the basic block structure, as shown below.
 
