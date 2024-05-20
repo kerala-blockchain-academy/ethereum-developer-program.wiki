@@ -187,7 +187,7 @@ The transactions are committed to the ledger in batches called blocks. A block m
 The blocks are strictly ordered in order to maintain the transaction history. Every new block will have a reference to the parent block (previous block). These references are hashes that are cryptographically derived from the data of the block. This prevents fraudulent activities because any change in the block data will change the hash and this can be detected. Thus Ethereum blockchain securely stores the transaction details in its blocks.
 
 Ethereum uses multiple [Merkle Patricia Tries](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490) to represent actual data corresponding to its state and transactions. The Keccak-256 [hash](https://kbaiiitmk.medium.com/hash-function-the-heart-of-blockchain-fa35e90e0bc1) of the root of these trie structures are inserted in the blocks.
-A detailed structure of the Ethereum block is available [here](http://assets/docs/Ethereum%20Block%20Structure.pdf).
+A detailed structure of the Ethereum block is available [here](https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/docs/Ethereum%20Block%20Structure.pdf).
 
 ## Block Size
 
