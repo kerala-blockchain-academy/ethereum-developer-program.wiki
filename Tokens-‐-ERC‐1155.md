@@ -1,16 +1,12 @@
 <div align="justify">
 
-# Introduction
+ERC1155 is a multi-token standard. It has adopted some properties from ERC-20 & ERC-721.In the case of ERC-20 and ERC-721, one contract can represent only one type of token. Multiple contract deployments are necessary to create tokens of different types. However, we can create multiple types of tokens by using ERC-1155 with a single smart contract. Just like an NFT, it will have a unique ID but allows multiple copies of tokens with a particular ID. ERC-1155 allows batch operations where a batch of tokens can be transferred at once.
 
-ERC1155 is a multi-token standard. It has adopted some properties from ERC20 & ERC721. On the case of ERC20 & ERC 721, we have to deploy different tokens to create tokens of different types. But ERC1155 makes non-fungible tokens fungible. Here with a single smart contract we can create multiple types of tokens. This is just like a non-fungible token; it has the concept of id, but there will be multiple copies of tokens of a particular id. In the case of ERC 721, the balanceOf function gives the number of different nfts a particular address holds, but in the case of ERC1155, the balanceOf function gives the balance of particular token with an id.
-
-In the case of ERC1155 batch operations are possible. In the case of NFTs, we can transfer only one token at a time. But in the case of ERC1155, batch transactions are possible. We can generate a number of tokens of a particular id and also transfer the same.
-
-We can utilize ERC1155 to monitor numerous items within our game, each possessing its distinct attributes. All items will be generated and allocated to the contract deployer, who can subsequently transfer them to players. Players have the autonomy to retain their tokens or engage in trading with others, treating them as they would any other asset on the blockchain!
+A predominant use of ERC-1155 is in online games. This standard can monitor numerous items within a game, each possessing its distinct attributes.
 
 # ERC-1155
 
-Considering ERC1155, It was actually proposed as an Ethereum Improvement Proposal by Witek Radomski and team on the year 2018. It actually made a great change in Gaming by reducing gas cost because of this optimized contract.
+Considering ERC1155, It was actually proposed as an Ethereum Improvement Proposal by Witek Radomski and the team in the year 2018. It actually made a great change in Gaming by reducing gas costs because of this optimized contract.
 
 Every ERC-1155 must implement ERC-165.
 
