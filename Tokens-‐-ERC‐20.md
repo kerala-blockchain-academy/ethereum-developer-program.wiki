@@ -1,12 +1,10 @@
 <div align="justify">
 
-The ERC-20 (Ethereum Request for Comments 20), proposed by Fabian Vogelsteller in November 2015, is a Token Standard that implements an API for tokens within Smart Contracts.
+The ERC-20 (Ethereum Request for Comments 20, was proposed by Fabian Vogelsteller in November 2015. This token standard implements an API for tokens within smart contracts.
 
-It provides functionalities like transferring tokens from one account to another, to get the current token balance of an account and also the total supply of the token available on the network. Besides these it also has some other functionalities like to approve that an amount of token from an account can be spent by a third party account.
+It provides various functionalities like transferring tokens from one account to another,  getting the current token balance of an account and also the total supply of the tokens available on the network. Besides these it also has some other functionalities which allows a third party to perform token transfers.
 
-# ERC-20
-
-When it comes to Ethereum blockchain, the token standard followed is ERC-20. The standard was proposed by Vitalik Buterin in June 2015 allowing tech enthusiasts to create any kind of application and process any kind of transaction on top of the blockchain. ERC-20 token standard defines a set of rules that enables easy interaction in the network. The token standard is applicable to all ERC-20 tokens and it includes common rules like what is the total supply of token, how the tokens are transferred, etc. The ERC-20 standard contains 6 key functions that must be implemented to meet the standard.
+ERC-20 token standard defines a set of rules that enables easy interaction in the network. The token standard is applicable to all ERC-20 tokens and it includes common rules like what is the total supply of token, how the tokens are transferred, etc. The ERC-20 standard contains 6 key functions that must be implemented to meet the standard.
 
 If a Smart Contract implements the following methods and events it can be called an ERC-20 Token Contract and, once deployed, it will be responsible to keep track of the created tokens on Ethereum.
 
