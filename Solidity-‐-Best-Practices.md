@@ -108,4 +108,208 @@ Strings should be quoted with double quotes instead of single quotes.
 
 _**Note**: These guidelines are intended to improve readability. Authors should use their best judgment as this unit does not try to cover all possible ways of code writing._
 
+## Order of Layout
+
+Layout contract elements in the following order:
+
+* SPDX License Identifier statement
+* Pragma statement
+* Import statements
+* Interfaces
+* Libraries
+* Contracts
+
+Inside each contract, library or interface, use the following order:
+
+* Type declarations
+* State variables
+* Events
+* Functions
+
+## Naming Conventions
+
+The naming convention can be used to convey metadata about variables, contracts, functions, etc. The naming recommendations given here are intended to improve the readability, and thus they are not rules, but rather guidelines to try and help convey the most information through the names of things.
+
+### Naming Styles
+
+To avoid confusion, the following names will be used to refer to different naming styles.
+
+* b (single lowercase letter)
+* B (single uppercase letter)
+* lowercase
+* lower_case_with_underscores
+* UPPERCASE
+* UPPER_CASE_WITH_UNDERSCORES
+* CapitalizedWords (or CapWords)
+* mixedCase (differs from CapitalizedWords by initial lowercase character!)
+* Capitalized_Words_With_Underscores
+
+### Letters to Avoid
+
+* l - Lowercase letter el
+* O - Uppercase letter oh
+* I - Uppercase letter eye
+
+Never use any of these for single-letter variable names. They are often indistinguishable from the numerals one, zero, and sometimes other letters.
+
+### Contract and Library Names
+
+Contracts and libraries should be named using the CapWords style. Examples: SimpleToken, MyContract, StudentDetails, etc.
+
+Contract and library names should also match their filenames.
+
+If a contract file includes multiple contracts and/or libraries, then the filename should match the core contract, though it is not a strict recommendation.
+
+### Struct Names
+
+Structs should be named using the CapWords style. Examples: MyBook, Student, Details.
+
+### Event Names
+
+Events should be named using the CapWords style. Examples: NewBook, Add, StudentAdded.
+
+### Function Names
+
+Functions should use camelCase. Examples: getBalance, transfer, getDetails, addStudent, changeOwner.
+
+### Function Argument Names
+
+Function arguments should use camelCase. Examples: firstName, status, projectPhase, senderAddress, newOwner.
+
+When writing library functions that operate on custom data, the data should be the first argument and should always be named self.
+
+### Local and State Variable Names
+
+Use camelCase. Examples: firstName, middleName, lastName.
+
+### Constants
+
+Constants should be named with all capital letters and underscores separating words. Examples: MAX_COUNT, MAX_VALUE.
+
+### Modifier Names
+
+Use camelCase. Examples: onlyOwner, isContract.
+
+### Enums
+
+Enums should be named using the CapWords style, in the style of simple type declarations. Examples: ProjectPhase, Light, Door.
+
+# Best Practices
+
+## 1. Keep it simple
+
+Write clean code and keep the contract simple. A clean code will allow us to understand and identify any problem that we could encounter easily. The solidity styling standards we learned in the earlier section can be used as a reference when coding.
+
+Complexity increases the likelihood of errors.
+
+* Ensure that the contract logic is simple.
+* Modularize code to keep contracts and functions small.
+* Use already-written tools or code wherever possible (eg. don't roll your own random number generator).
+* Prefer clarity to performance whenever possible.
+* Only use the blockchain for the parts of your project that require decentralization or immutability.
+
+## 2. Stay up to date
+
+Keep track of new security developments.
+
+* Check your contracts for any new bug as soon as it is discovered.
+* Upgrade to the latest version of any tool or library as soon as possible.
+* Adopt new security techniques that appear useful.
+
+## 3. Test it in every way you can
+
+Test contracts thoroughly, and add test cases whenever new attack vectors are discovered.
+
+Do manual testing, set up your own blockchain network, deploy the smart contract, then record the transactions and analyze the results with the smart contract logic. Repeat the same with any public test network.
+
+Do testing using a framework, you should write test cases for all the functions in the smart contract, the test cases should be in alignment with the logic of the smart contract.
+
+## 4. Use of dynamic variables
+
+Variable types like string and bytes occupy a large memory. Instead of using these, fixed-size variables like bytes32, bytes30, etc, can lead to better gas optimization. As for strings, replacing them with bytes will be a reliable method.
+
+## 5. Keep contracts deterministic
+
+You should be able to look at your smart contract functions and understand how many statements need to be executed to run it. If you can’t make an estimate or it multiplies based on a control structure, you might have problems. The below code is a bad practice for a smart contract.
+
+```solidity
+function findCharacter(string paragraph, bytes1 char) public returns (bool) {
+    for (i=0; i<paragraph.length; i++) {
+        if (paragraph[i]==char) {
+            if (findCharacter(paragraph, "!")) {
+                return true;
+            }
+        }
+    }
+}
+```
+
+## 6. When using arrays
+
+Arrays in Solidity are not meant to hold a lot of information.
+
+If you have designed your contract with an array that can grow over time then you may just break the contract.  When your array becomes large enough, it will consume much gas over your gas limit (especially in the case of multi-dimensional arrays), and even if you increase that you may hit the block gas limit. If you find you are using arrays that way, consider using an off-chain database instead.
+
+Avoid arrays with unknown iterations whenever possible. Always prefer fixed size over dynamic arrays. It is not possible to resize memory arrays. Keep in mind that dynamically sized memory arrays cannot be assigned to fixed-size memory arrays.
+
+## 7. Memory caching
+
+Instead of performing operations on state variables, do it on local ones and write to state once.
+
+## 8. Always specify Solidity visibility modifiers
+
+Public functions can be called by anyone (by functions from inside the contract, by functions from inherited contracts, or by outside users). External functions can be accessed by another contract.
+
+`private` and `internal`: `private` means that the function can only be called from inside the contract, while `internal` proves a more relaxed restriction allowing contracts that inherit from the parent contract to use that function.
+
+Even though, keep your functions `private` or `internal` unless there is a need for outside interaction.
+
+The same can be said for the state variables, explicitly specifying the visibility of each state variable.
+
+## 9. External calls
+
+The best practice is to use `external` call if you expect that function will only be called externally, and `public` if you need to call the function internally. The difference is that in a `public` function, arguments are copied to memory, while in an `external` function, they are read directly from call data which is cheaper than memory allocation.
+
+Internal calls are executed via jumps in the code and array arguments are passed internally by pointers to memory. The `internal` function expects its arguments to be located in memory when the compiler generates the code for it.
+
+Avoid calling contract functions externally. Calls to untrusted contracts can lead to several unexpected risks or errors. External calls may execute malicious code in that contract or any other contract on which it depends.
+
+## 10. Favor pull over push for external calls
+
+External calls can fail accidentally or deliberately. To minimize the damage caused by such failures, it is often better to isolate each external call into its own transaction that can be initiated by the recipient of the call. This is especially relevant for payments, where it is better to let users withdraw funds rather than push funds to them automatically. (This also reduces the chance of problems with the gas limit.) Avoid combining multiple ether transfers in a single transaction.
+
+## 11. Libraries
+
+The libraries are a great way to achieve code reusability. It is a different type of contract, that doesn’t have any storage or event log and cannot hold ether (doesn’t allow payable functions and cannot have a fallback function). 
+
+A good practice is to use libraries in large contracts because they provide clean and smaller code. Avoid using them in small contracts because calling library functions is overhead, and it may be cheaper to implement the library functionality in your contract.
+
+One of the most used libraries is SafeMath which is written by [OpenZeppelin ](https://github.com/OpenZeppelin/openzeppelin-contracts)and is designed to support safe math operations that help prevent overflow. The libraries within the OpenZeppelin have gone through many iterations rectifying their error, so can be used as a reference.
+
+## 12. Beware of rounding with integer division
+
+All integer division rounds down to the nearest integer. If you need more precision, consider using a multiplier, or store both the numerator and denominator.
+
+Hopefully, in the near future, Solidity will implement fixed-point types.
+
+Using a multiplier prevents rounding down; this multiplier needs to be accounted for when working with `x` in the future:
+
+```solidity
+uint multiplier = 10;
+uint x = (5 * multiplier) / 2;
+```
+
+Storing the numerator and denominator means you can calculate the result of numerator/denominator off-chain:
+
+```solidity
+uint numerator = 5;
+uint denominator = 2;
+```
+
+## 13. Modifiers
+
+Modifiers are a very important part of writing smart contracts. Use them if you want to ensure that certain conditions are met before proceeding to execute the rest of the code in the method. Modifiers can also receive arguments and allow you to write require() inside which is a way of saying if the condition is not true, throw an exception.
+
+You can reuse the modifier as many times as you want, apply multiple modifiers to a single method, and call the same modifier more than once in a single method.
+
 </div>
