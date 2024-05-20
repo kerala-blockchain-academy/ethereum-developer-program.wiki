@@ -1,13 +1,8 @@
 <div align="justify">
 
-# Introduction
+The origin of Ethereum non-fungible tokens is related to the [CryptoKitties](https://www.cryptokitties.co/) DApp on Ethereum. **CryptoKitties** is a game where players can purchase, sell, exchange, and breed unique digital cats. This uniqueness makes the CryptoKitties amazingly collectible, as somebody could check out the characteristics of cats and wish to own many of them.
 
-Many of us have known about the new game on the Ethereum blockchain called  [CryptoKitties](https://www.cryptokitties.co/). This game made several trending news within the cryptocurrency community since it is a completely different idea and it's done on the Ethereum network. **CryptoKitties** is a game where players can purchase, sell, exchange, and breed digital cats. They can be considered as "breedable Beanie Babies'' such that each cat is unique. This uniqueness makes the CryptoKitties amazingly collectible, as somebody could check out the characteristics of cats and wish to own many of them.
- 
-
-But collectibles are not limited to digital cats. People have always had a background marked by gathering things; it’s a hobby. People always love collecting things, from physical coins to Pokémon cards. The worth of a collectible thing to a collector is associated with its rareness among other things.
-
-We can mirror rare, collectible things with Ethereum tokens, and each of these tokens follows the standard in the Ethereum community known as **ERC-721** (Ethereum Request for Comments 721), proposed by William Entriken, Dieter Shirley, Jacob Evans, Nastassia Sachs in January 2018, is a Non-Fungible Token Standard that implements an API for tokens within Smart Contracts. It's a proposed standard that would permit keen agreements to work as tradeable tokens like ERC-20. ERC-721 tokens are unique in that the tokens are 'non-fungible', hence the term **NFT**.
+Such rare, collectable things like cryptokitties can be represented with Ethereum tokens. These tokens follow an Ethereum community standard ERC-721 (Ethereum Request for Comments 721)
 
 # ERC-721
 
