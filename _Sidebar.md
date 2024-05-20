@@ -65,4 +65,7 @@
   * [Why is Unit Testing important?](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing-%E2%80%90-Introduction#why-is-unit-testing-important)
   * [Querying Events](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing-%E2%80%90-Solidity-Events#querying-events)
   * [Querying Specific Events](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing-%E2%80%90-Solidity-Events#querying-specific-events)
-  [Listening Events Concurrently](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing-%E2%80%90-Solidity-Events#listening-events-concurrently)
+  * [Listening Events Concurrently](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing-%E2%80%90-Solidity-Events#listening-events-concurrently)
+  * [Testing with Hardhat](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing-%E2%80%90-Testing-with-Hardhat)
+  * [Writing Tests](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing-%E2%80%90-Testing-with-Hardhat#writing-tests)
+
