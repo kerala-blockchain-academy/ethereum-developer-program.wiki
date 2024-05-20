@@ -75,3 +75,7 @@
   * [Fungible v/s Non-fungible Tokens](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-Introduction#fungible-vs-non-fungible-tokens)
   * [Tokens in Ethereum](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-Introduction#tokens-in-ethereum)
   * [Tokens: How and Why?](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-Introduction#tokens-how-and-why)
+  * [Tokens: ERC-20](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-ERC%E2%80%9020)
+  * [Tokens: ERC-721](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-ERC%E2%80%90721)
+  * [Tokens: ERC-1155](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-ERC%E2%80%901155)
+
