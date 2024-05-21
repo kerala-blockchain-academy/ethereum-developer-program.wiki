@@ -91,5 +91,15 @@
     * [Mythril](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#mythril)
     * [Echidna](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#echidna)
   * [Report](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#report)
+* [Ethereum ‐ Advanced Concepts](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts)
+  * [Oracles](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#oracles)
+  * [Layer 2](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#layer-2)
+  * [Rollup](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#rollup)
+  * [Zero Knowledge Proof](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#zero-knowledge-proof)
+  * [DAO](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#dao)
+  * [DID](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#did)
+  * [DeFi](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#defi)
+  * [Build A DAO](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#build-a-dao)
+  * [Communication Libraries](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#communication-libraries)
 
     
