@@ -270,7 +270,7 @@ Scope of local variables is limited to the function in which they are defined, b
 The default visibility of a state variable is `internal`. The table below provides a quick reference on how other entities can gain access based on the above access modifiers:
 
 |   | User | Self | External Contract | Derived Contract |
-| ------ | ------ | ------ | ------ | ------ |
+| ------ | :----: | :-----: | :----: | :----: |
 | `public` | ✅ | ✅ | ✅ | ✅ |
 | `private` | ❌ | ✅ | ❌ | ❌ |
 | `internal` | ❌ | ✅ | ❌ | ✅ |
@@ -464,7 +464,7 @@ Functions also have visibility/access modifiers. Functions have four access modi
 Visibility types for functions defined in contracts have to be specified explicitly, they do not have a default. The below table provides a quick reference on the interaction of different entities to the contract based on the above access modifiers:
 
 |            | User | Self | External Contract | Derived Contract |
-| ---------- | ---- | ---- | ----------------- | ---------------- |
+| ---------- | ---- | :--: | :---------------: | :--------------: |
 | `public`   |  ✅  |  ✅  |  ✅  |  ✅  |
 | `private`  |  ❌  |  ✅  |  ❌  |  ❌  |
 | `internal` |  ❌  |  ✅  |  ❌  |  ✅  |
