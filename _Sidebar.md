@@ -81,6 +81,8 @@
 * [Solidity: Best Practises](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices)
   * [Coding Style](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices#coding-style)
   * [Best Practices](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices#best-practices)
+  * [Solidity by Examples](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices-II#solidity-by-examples)
+  * [Upgradeable Smart Contracts](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices-II#upgradeable-smart-contracts)
 * [Smart Contract Audit](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit)
   * [Need for Smart Contract Audit](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#need-for-smart-contract-audit)
   * [The Purpose of an Audit](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#the-purpose-of-an-audit)
