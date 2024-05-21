@@ -78,4 +78,15 @@
   * [Tokens: ERC-20](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-ERC%E2%80%9020)
   * [Tokens: ERC-721](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-ERC%E2%80%90721)
   * [Tokens: ERC-1155](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-ERC%E2%80%901155)
-
+* [Solidity: Best Practises](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices)
+  * [Coding Style](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices#coding-style)
+  * [Best Practices](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices#best-practices)
+* [Smart Contract Audit](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit)
+  * [Need for Smart Contract Audit](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#need-for-smart-contract-audit)
+  * [The Purpose of an Audit](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#the-purpose-of-an-audit)
+  * [Benefits of Smart Contract Audits](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#benefits-of-smart-contract-audits)
+  * [The Process](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#the-process)
+  * [Technical Tools](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#technical-tools)
+    * []()
+* []()
+    
