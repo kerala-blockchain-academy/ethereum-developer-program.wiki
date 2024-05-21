@@ -78,7 +78,7 @@
   * [Tokens: ERC-20](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-ERC%E2%80%9020)
   * [Tokens: ERC-721](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-ERC%E2%80%90721)
   * [Tokens: ERC-1155](https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens-%E2%80%90-ERC%E2%80%901155)
-* [Solidity: Best Practises](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices)
+* [Solidity - Best Practises](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices)
   * [Coding Style](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices#coding-style)
   * [Best Practices](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices#best-practices)
   * [Solidity by Examples](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity-%E2%80%90-Best-Practices-II#solidity-by-examples)
