@@ -135,8 +135,6 @@ Here we imported 8 contracts
 
 We can copy these contracts from the respective links and create files in the remix IDE.
 
-Here Address.sol library is used for confirming whether an address is a contract or an externally owned account. Context.sol contract provides information about the current execution context, including the sender of the transaction and data through msg.sender and msg.data. If you need to perform any string operations in your contract, we can use Strings.sol library.
-
 ```solidity
 import "./IERC721.sol";
 import "./IERC721Receiver.sol";
@@ -146,7 +144,7 @@ import "../../utils/Context.sol";
 import "../../utils/Strings.sol";
 import "../../utils/introspection/ERC165.sol";
 ```
-
+Here Address.sol library is used for confirming whether an address is a contract or an externally owned account. Context.sol contract provides information about the current execution context, including the sender of the transaction and data through msg.sender and msg.data. If you need to perform any string operations in your contract, we can use Strings.sol library.
 Next, we can inherit our imported contracts to the ERC721 contract and we can define mappings and state variables used in this contract.
 
 ```solidity
@@ -174,29 +172,7 @@ contract ERC721 is Context, ERC165, IERC721, IERC721Metadata {
 }
 ```
 
-```solidity
-mapping (uint256 => address) private _owners;
-```
-
-This mapping created for retrieving the owner's address using token ID.
-
-```solidity
-mapping (address => uint256) private _balances;
-```
-
-Using this mapping, we can query token count using the owner's address.
-
-```solidity
-mapping (uint256 => address) private _tokenApprovals;
-```
-
-This mapping provides an approved address with respect to token ID
-
-```solidity
-mapping (address => mapping (address => bool)) private _operatorApprovals;
-```
-
-The owner can provide a privilege to an account for operating tokens. So this mapping is used for checking that operator privileges.
+The _owners mapping is created for retrieving the owner's address using token ID. Using _balances mapping, we can query token count using the owner's address. The _tokenApprovals mapping provides an approved address with respect to token ID. The _operatorApprovals is used by owners to provide a privilege to an account for operating tokens. This mapping is used for checking these operator privileges.
 
 Next, we have a constructor for setting token name and token symbol at the time of deployment.
 
@@ -207,7 +183,7 @@ constructor (string memory name_, string memory symbol_) {
 }
 ```
 
-Next, let us go through the functions used in the ERC721 contract implementation.
+Now, let us go through the functions used in the ERC721 contract implementation.
 
 ### `supportsInterface`
 
@@ -312,7 +288,7 @@ function getApproved(uint256 tokenId) public view virtual override returns (addr
 
 ### `setApprovalforAll`
 
-This function sets who is authorized to use all your tokens(operators).
+This function sets who(operators) is authorized to use all your tokens.
 
 ```solidity
 function setApprovalForAll(address operator, bool approved) public virtual override {
@@ -324,7 +300,7 @@ function setApprovalForAll(address operator, bool approved) public virtual overr
 
 ### `isApprovedForAll`
 
-It checks, Is that operator under that specific owner. It returns a true/false value.
+It checks whether the operator is under the specific owner. It returns a true/false value.
 
 ```solidity
 function isApprovedForAll(address owner, address operator) public view virtual override returns (bool) {
@@ -346,7 +322,7 @@ function transferFrom(address from, address to, uint256 tokenId) public virtual 
 
 ### `safeTransferFrom`
 
-This function is almost similar to transferFrom function, except that they check whether the receiver is a valid ERC721 receiver contract.
+This function is similar to transferFrom function, except that they check whether the receiver is a valid ERC721 receiver contract.
 
 ```solidity
 function safeTransferFrom(address from, address to, uint256 tokenId) public virtual override {
@@ -354,7 +330,7 @@ function safeTransferFrom(address from, address to, uint256 tokenId) public virt
 }
 ```
 
-Here we have two functions with similar names, but with different arguments.
+Here we have two functions with similar names, but with different arguments. This function can be chosen based on the required parameters.
 
 ```solidity
 function safeTransferFrom(address from, address to, uint256 tokenId, bytes memory _data) public virtual override {
@@ -365,9 +341,9 @@ function safeTransferFrom(address from, address to, uint256 tokenId, bytes memor
 
 ### `_safeTransfer`
 
-This function safely transfers tokens from sender to receiver, it also checks those contract receivers are knowledgeable of the ERC721 standard.
+This function safely transfers tokens from sender to receiver, it also checks those contract receivers are aware of the ERC721 standard.
 
-Safely transfers tokenId token from "from" to "to", checking first that contract recipients are aware of the ERC721 protocol to prevent tokens from being forever locked.
+Safely transfers tokenId token from "from" address to "to" address, checking first that contract recipients are aware of the ERC721 protocol to prevent tokens from being forever locked.
 
 ```solidity
 function _safeTransfer(address from, address to, uint256 tokenId, bytes memory _data) internal virtual {
@@ -386,9 +362,9 @@ function _exists(uint256 tokenId) internal view virtual returns (bool) {
 }
 ```
 
-### `_isApprovedorOwner`
+### `_isApprovedOrOwner`
 
-This function checks the spender account of that specific token id is the owner or approved operator.
+This function checks whether the spender account of that specific token id is the owner or approved operator.
 
 ```solidity
 function _isApprovedOrOwner(address spender, uint256 tokenId) internal view virtual returns (bool) {
