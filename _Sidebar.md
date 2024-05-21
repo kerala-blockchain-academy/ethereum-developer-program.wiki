@@ -101,5 +101,9 @@
   * [DeFi](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#defi)
   * [Build A DAO](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#build-a-dao)
   * [Communication Libraries](https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-%E2%80%90-Advanced-Concepts#communication-libraries)
-
+* [Evolution of Ethereum](https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum)
+  * [The Ethereum Roadmap](https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum#the-ethereum-roadmap)
+  * [Ethereum Improvement Proposals (EIP)](https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum#ethereum-improvement-proposals-eip)
+  * [Some Major EIPs](https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum#some-major-eips)
+  * [Some Major Upgrades](https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum#some-major-upgrades)
     
