@@ -200,7 +200,7 @@ Imagine we have a sidechain: A minor blockchain running alongside the leading Et
 
 * Alice will transfer a part of her assets to the sidechain using a bridge. The bridge is a two-way peg component that allows the transfer of assets back and forth between blockchains. Just like how you transfer money from your bank account to wallet applications like Paytm, Mobikwik etc. But this may take longer.
 * Alice then initiates the transfer to Bob, Carol, David and Elsa on the sidechain. The nodes in the sidechain network process these transactions. Since it’s a shorter and faster chain, the transactions happen faster.
-* Occasionally, the sidechain pushes a proof, which will be a comprehensive representation of a list of L2 transactions, onto the Ethereum chain. It can be a hash of headers of sidechain blocks, a[ Merkle proof](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9) and so on. Proofs are usually based on cryptographic algorithms. A simple example will be[ Merkle tree](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9). Other techniques include Zero-knowledge proofs, polynomial commitments etc. This will be done using a smart contract deployed on the mainchain. Anytime the state of the sidechain can be confirmed by referring to the proof on Ethereum.
+* Occasionally, the sidechain pushes a proof, which will be a comprehensive representation of a list of L2 transactions, onto the Ethereum chain. It can be a hash of headers of sidechain blocks, a[ Merkle proof](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9) and so on. Proofs are usually based on cryptographic algorithms. A simple example will be[ Merkle tree](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9). Other techniques include Zero-Knowledge proofs, polynomial commitments etc. This will be done using a smart contract deployed on the mainchain. Anytime the state of the sidechain can be confirmed by referring to the proof on Ethereum.
 * The users can transact on the sidechain without informing the main chain. If the users want to transfer the funds to the main chain, they use the bridge. Since chains are independent, assets are typically locked on one chain and minted(created) on another. They are burned(destroyed) and unlocked when they are transferred back.
 
 [image]
@@ -267,7 +267,7 @@ Rollups are categorized based on the nature of the proof.
 
 **Optimistic rollups** such as[ Arbitrum](https://arbitrum.io/) and[ Optimism](https://www.optimism.io/) are based on fraud proofs. They follow an optimistic perspective and assume that transactions are valid unless someone challenges them. They post the updated state to Ethereum without posting any proof. Anyone can post a batch of transactions. To challenge it, one should execute the same transactions and submit a proof of incorrect computation called fraud-proof on the rollup smart contract. The contract will verify this. If incorrect computation is detected, that batch of transactions and subsequent batches will be reverted. The contract maintains a history of previous state root upgrades and the corresponding batch hashes. An incentive mechanism rewards the participating entities so that they are tempted to produce correct claims and challenge incorrect claims.
 
-**ZK-Rollups** (Zero-knowledge) submits a validity proof along with every batch of transactions. The validity proof is a cryptographic proof which proves the new root has been computed correctly from the submitted batch of transactions. This proof is checked by the contract. ZK-proof represents the mathematical certainty that whatever is posted on L1 is valid and occurred on the rollup. If the proof evaluates to true, the transaction can be considered final.[ StarkWare](https://starkware.co/) and[ Zksync](https://zksync.io/) are working on ZK-rollups in Ethereum.
+**ZK-Rollups** (Zero-Knowledge) submits a validity proof along with every batch of transactions. The validity proof is a cryptographic proof which proves the new root has been computed correctly from the submitted batch of transactions. This proof is checked by the contract. ZK-proof represents the mathematical certainty that whatever is posted on L1 is valid and occurred on the rollup. If the proof evaluates to true, the transaction can be considered final.[ StarkWare](https://starkware.co/) and[ Zksync](https://zksync.io/) are working on ZK-rollups in Ethereum.
 
 Optimistic rollups are less expensive and suitable for general-purpose computations.
 Generally optimistic rollups are EVM-compatible. However, they have limited throughput. Though the proof computation is technically challenging and costly, ZK-rollups offer better data compression and faster finality. This makes ZK-rollups fit for financial applications. EVM compatibility of ZK-rollups is an active research area.
@@ -301,7 +301,7 @@ Privacy is a significant concern in the blockchain domain. As we try to include 
 
 Transactions in a public blockchain are recorded in an open ledger. Though users are pseudonymous, they may not be able to remain anonymous. Transparency is also required since all the nodes should verify the transactions. But using ZK-proofs, nodes may be able to verify transactions without getting access to the details of the sender/receiver, amount or token involved.
 
-In public blockchains like Ethereum, Layer-2 solutions like rollups use Zero knowledge techniques to scale the network and decrease transaction costs. Zero-knowledge rollups batch transactions together and post them to the layer-1 blockchain with validity proof of the computation. The validity proofs can be either[ SNARKs or STARKs](https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof).
+In public blockchains like Ethereum, Layer-2 solutions like rollups use zero-knowledge techniques to scale the network and decrease transaction costs. Zero-Knowledge rollups batch transactions together and post them to the layer-1 blockchain with validity proof of the computation. The validity proofs can be either[ SNARKs or STARKs](https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof).
 
 Zero-knowledge proofs have transitioned from purely academic to practical, real-life applications in access control, network communications, blockchain transactions, etc. ZK techniques can help applications maintain decentralization without compromising privacy.
 
@@ -309,11 +309,12 @@ Zero-knowledge proofs have transitioned from purely academic to practical, real-
 
 In the realm of blockchain technology, a fascinating concept has emerged that promises to revolutionize traditional organizational structures – the Decentralized Autonomous Organization (DAO). Built upon the foundations of Ethereum, DAOs present a model where decision-making and operations are driven by transparent code rather than centralized hierarchies.
 
-Take ownership in a decentralized community, collaborate with global strangers guided by shared purpose, and confidently invest in a cause you support.
+The concept of decentralized governance will give one the confidence to take ownership in a decentralized community, collaborate with strangers guided by shared purpose, and confidently invest in a cause they support.
 
 ## Understanding DAOs
 
-In essence, a DAO is a digital entity governed by a set of rules encoded in smart contracts on the Ethereum blockchain. These smart contracts act as the organisation's bylaws, dictating everything from how funds are allocated to how members can vote on proposals. Key features of DAOs include:
+In essence, a DAO is a digital entity governed by a set of rules encoded in smart contracts on the Ethereum blockchain. Smart Contracts function as the bylaw of the organisation, which dictates every process, including fund allocation and member voting. 
+Key features of DAOs include:
 
 * **Decentralization**: No single individual or group holds absolute power within a DAO. Decision-making is distributed among the token-holding members of the community.
 * **Transparency**: All transactions, rules, and voting processes are publicly recorded on the blockchain, ensuring accountability and minimizing the potential for corruption.
@@ -430,7 +431,7 @@ DeFi built on Ethereum offers numerous advantages over traditional finance:
 
 While DeFi holds significant promise, it's still a nascent space with several challenges to overcome:
 
-* **Scalability**: Ethereum's scalability limitations can result in comparatively high transaction fees (gas) and slower processing.
+* **Scalability**: Being the most popular public blockchain, transaction fees can be higher and occasionally the network load may impose slower processing.
 * Security: The complexity of smart contracts makes them vulnerable to bugs and exploits. Rigorous auditing and security practices are crucial.
 * **Regulation**: The regulatory landscape for DeFi remains uncertain, posing challenges for wider adoption.
 * **User Experience**: DeFi's technical complexities can be a barrier to entry for less tech-savvy users.
@@ -478,10 +479,10 @@ Decentralized Autonomous Organizations are offering a compelling alternative to 
     * **Timelock Queue**: The proposal enters the Timelock queue.
     * **Execution**: After the delay, the proposal can be executed, affecting changes to the DAO's contracts, treasury, or rules.
 
-## Beyond the Basics
+## Note
 
-* **Advanced Governance**: Explore nuanced voting systems like quadratic voting or conviction voting to mitigate imbalances caused by large token holders.
-* **Reputation Systems**: Implement reputation-based voting where participation and contributions can influence voting weight.
+* **Advanced Governance**: Voting systems like quadratic voting or conviction voting may help mitigate imbalances caused by large token holders.
+* **Reputation Systems**: Reputation-based voting systems use participation and contributions to influence voting weight.
 * **Sub-DAOs**: Large DAOs often fragment into sub-DAOs focusing on specific projects or areas, with their own governance structures.
 * **Legal Considerations**: Always seek legal advice, as DAOs operate in a developing regulatory landscape.
 
