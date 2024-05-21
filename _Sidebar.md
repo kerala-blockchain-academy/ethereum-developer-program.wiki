@@ -87,6 +87,9 @@
   * [Benefits of Smart Contract Audits](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#benefits-of-smart-contract-audits)
   * [The Process](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#the-process)
   * [Technical Tools](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#technical-tools)
-    * []()
-* []()
+    * [Slither](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#slither)
+    * [Mythril](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#mythril)
+    * [Echidna](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#echidna)
+  * [Report](https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit#report)
+
     
