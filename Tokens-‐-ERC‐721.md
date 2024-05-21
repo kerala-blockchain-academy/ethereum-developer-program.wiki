@@ -40,7 +40,7 @@ This function returns the address of the owner of a token. Because each ERC721 t
 
 There are two functions with similar names, but with different arguments. These functions internally call transferFrom function. They check if the recipient's address is valid for receiving the token or not. This helps in the security of the token.
 
-### `TransferFrom`
+### `transferFrom`
 
 It also transfers the ownership of an NFT from one address to another. However, there is a difference between this function and the safeTransferFrom function. In TransferFrom function, the caller is the one responsible to confirm that the receiver of the NFT is capable of receiving NFTs. Otherwise, the NFTs may be lost as soon as the execution of this function is completed.
 
@@ -343,7 +343,7 @@ function safeTransferFrom(address from, address to, uint256 tokenId, bytes memor
 
 This function safely transfers tokens from sender to receiver, it also checks those contract receivers are aware of the ERC721 standard.
 
-Safely transfers tokenId token from "from" address to "to" address, checking first that contract recipients are aware of the ERC721 protocol to prevent tokens from being forever locked.
+Safely transfers tokenId token from `from` address to `to` address, checking first that contract recipients are aware of the ERC721 protocol to prevent tokens from being forever locked.
 
 ```solidity
 function _safeTransfer(address from, address to, uint256 tokenId, bytes memory _data) internal virtual {
