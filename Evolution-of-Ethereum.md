@@ -1,5 +1,4 @@
 <div align="justify">
-# History
 
 Right from its beginning, the Ethereum community is trying to improve the ecosystem constantly. Ethereum gets frequent upgrades that improve its scalability, security, or sustainability. The main focus of the upgrades are:
 
