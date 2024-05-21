@@ -151,9 +151,10 @@ This pattern requires the deployment of a new smart contract with updated code b
 
 ## Data Separation Pattern
 
-Here, there are two contracts: 
+Here, there are two contracts:
 * storage contract, which preserves the states 
 * business logic contract, which has a code that needs to be modified. 
+
 End users interact with the logic contract, while the storage contract provides access to data only to authorized contract versions. In case of any upgrades, developers will deploy a new logic contract and then update the address specified as a variable in the storage contract. As all states are stored in the storage contract, there is no need for state migration.
 
 [image]
