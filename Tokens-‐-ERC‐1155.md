@@ -1,14 +1,12 @@
 <div align="justify">
 
-ERC1155 is a multi-token standard. It has adopted some properties from ERC-20 & ERC-721.In the case of ERC-20 and ERC-721, one contract can represent only one type of token. Multiple contract deployments are necessary to create tokens of different types. However, we can create multiple types of tokens by using ERC-1155 with a single smart contract. Just like an NFT, it will have a unique ID but allows multiple copies of tokens with a particular ID. ERC-1155 allows batch operations where a batch of tokens can be transferred at once.
+ERC1155 is a multi-token standard. It has adopted some properties from ERC-20 & ERC-721. In the case of ERC-20 and ERC-721, one contract can represent only one type of token. Multiple contract deployments are necessary to create tokens of different types. However, we can create multiple types of tokens in ERC-1155 with a single smart contract. Similar to NFT, it will have a unique ID but allows multiple copies of tokens with a particular ID. ERC-1155 allows batch operations where a batch of tokens can be transferred at once.
 
 A predominant use of ERC-1155 is in online games. This standard can monitor numerous items within a game, each possessing its distinct attributes.
 
 # ERC-1155
 
-Considering ERC1155, It was actually proposed as an Ethereum Improvement Proposal by Witek Radomski and the team in the year 2018. It actually made a great change in Gaming by reducing gas costs because of this optimized contract.
-
-Every ERC-1155 must implement ERC-165.
+ERC-1155 was proposed as an Ethereum Improvement Proposal by Witek Radomski and the team in the year 2018. The optimized contract helped in reducing gas costs.
 
 ```solidity
 function safeTransferFrom(address _from, address _to, uint256 _id, uint256 _value, bytes calldata _data) external;
@@ -32,15 +30,15 @@ This Function is used to safely transfer tokens with a particular ID from owner 
 
 #### `safeBatchTransferFrom`
 
-This function is used to transfer a batch of tokens from owner to recipient. Since ERC1155 makes fungible tokens this particular function is useful to transfer a set of tokens other than transferring one by one token of a particular type.
+This function is used to transfer a batch of tokens from owner to recipient. Since ERC-1155 creates fungible tokens, this function is useful to transfer a set of tokens as a batch rather than transferring them one by one.
 
 #### `balanceOf`
 
-This Function is to get the number of tokens with a specific id the given address holds.
+This function returns the number of tokens with a specific id, that the given address holds.
 
 #### `balanceOfBatch`
 
-This Function to get the balance of multiple account/token pairs
+This function returns the balance of multiple account/token pairs
 
 #### `setApprovalForAll`
 
@@ -48,7 +46,7 @@ This function is used to enable or disable approval for third party to manage to
 
 #### `isApprovedForAll`
 
-This function to know the approval status of  an operator
+This function is used to know the approval status of  an operator
 
 #### Events on ERC-1155
 
@@ -66,7 +64,7 @@ event URI(string value, uint256 indexed id);
 
 * `TransferSingle`: This event is emitted when value is transferred from the owner to recipient by an operator
 
-* `TransferBatch`: This event is emitted when a set of tokens got transferred from owner to recipient by  an operator
+* `TransferBatch`: This event is emitted when a set of tokens gets transferred from owner to recipient by  an operator
 
 * `ApprovalForAll`: This event is emitted when the owner allow/disallow an operator to manage all of his tokens
 
@@ -74,7 +72,7 @@ event URI(string value, uint256 indexed id);
 
 # Contract
 
-Every ERC-1155 compliant contract must implement the ERC1155 and ERC165. ERC165 interface is used to publish and detect interfaces used in a smart contract.
+Every ERC-1155 compliant contract must implement the ERC1155 and ERC165 interfaces. ERC165 interface is used to publish and detect interfaces used in a smart contract.
 
 ```solidity
 interface ERC165 {
@@ -82,11 +80,11 @@ interface ERC165 {
 }
 ```
 
-So your contract has a function called supportsInterface, which receives a single argument representing interfaceID (bytes4) of an interface and returns true (bool) if that interface is supported.
+The supportsInterface function receives a single argument representing interfaceID (bytes4) of an interface and returns true (bool) if that interface is supported.
 
 ## ERC-1155 Contract
 
-Now let us take a look at the implementation of ERC1155 by OpenZeppelin. We are going to inherit multiple contracts in this contract.
+let us take a look at the implementation of ERC1155 by OpenZeppelin. We are going to inherit multiple contracts in this contract.
 
 Here we imported 6 contracts
 
@@ -106,8 +104,6 @@ Here we imported 6 contracts
 
 We can copy these contracts from the respective links and create files in the remix IDE.
 
-Here Arrays.sol library is used to perform some array-specific operations like sort, swap etc. Context.sol contract provides information about the current execution context, including the sender of the transaction and data through msg.sender and msg.data.
-
 ```solidity
 import {IERC1155} from "./IERC1155.sol";
 import {IERC1155MetadataURI} from "./extensions/IERC1155MetadataURI.sol";
@@ -117,8 +113,9 @@ import {IERC165, ERC165} from "../../utils/introspection/ERC165.sol";
 import {Arrays} from "../../utils/Arrays.sol";
 import {IERC1155Errors} from "../../interfaces/draft-IERC6093.sol";
 ```
+Here Arrays.sol library is used to perform some array-specific operations like sort, swap etc. Context.sol contract provides information about the current execution context, including the sender of the transaction and data through msg.sender and msg.data.
 
-Next, we can inherit our imported contracts to the ERC1155 contract and we can define mappings and state variables used in this contract.
+Next, we can inherit our imported contracts in the ERC-1155 contract and we can define mappings and state variables used in this contract.
 
 ```solidity
 abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IERC1155Errors {
@@ -135,16 +132,8 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
     string private _uri;
 }
 ```
-
-```solidity
-mapping(uint256 id => mapping(address account => uint256)) private _balances;
-```
-
-This mapping is used to track the number of tokens of a specific id, hold by an address .
-
-```solidity
-mapping(address account => mapping(address operator => bool)) private _operatorApprovals;
-```
+The _balances mapping is used to track the number of tokens of a specific id, hold by an address. The _operatorApprovals;
+The _operatorApprovals keeps track of operator approvals. An operator is an address that has been authorized to manage tokens on behalf of an owner.
 
 Next, we have a constructor for setting URI of a token.
 
@@ -154,11 +143,11 @@ constructor(string memory uri_) {
 }
 ```
 
-Next, let us go through the functions used in the ERC-1155 contract implementation.
+let us go through the functions used in the ERC-1155 contract implementation.
 
 #### `supportsInterface`
 
-We already covered supportInterface under the ERC165 interface. This function will check provided interface-id is implemented in that contract or not.
+The supportInterface function is inherited from ERC-165, and it will check whether the provided interface-id is implemented in that contract or not.
 
 ```solidity
 function supportsInterface(bytes4 interfaceId) public view virtual override(ERC165, IERC165) returns (bool) {
@@ -181,7 +170,7 @@ function uri(uint256 /* id */) public view virtual returns (string memory) {
 
 #### `balanceOf`
 
-This function is used to get the number of tokens with specific id, the address holds.
+This function is used to get the number of tokens with specific id, the given address holds.
 
 ```solidity
 function balanceOf(address account, uint256 id) public view virtual returns (uint256) {
@@ -191,7 +180,7 @@ function balanceOf(address account, uint256 id) public view virtual returns (uin
 
 #### `balanceOfBatch`
 
-This function is used to get the balance of a set of tokens hold by a set of  addressess.
+This function is used to get the balance of a set of tokens held by a set of addresses.
 
 ```solidity
 function balanceOfBatch(address[] memory accounts, uint256[] memory ids ) public view virtual { 
@@ -213,7 +202,7 @@ function balanceOfBatch(address[] memory accounts, uint256[] memory ids ) public
 
 #### `setApprovalforAll`
 
-This function sets who is authorized to use all your tokens(operators).
+This function sets who is authorized to use all your tokens. Such authorized entities are called operators.
 
 ```solidity
 function setApprovalForAll(address operator, bool approved) public virtual {
@@ -224,7 +213,7 @@ function setApprovalForAll(address operator, bool approved) public virtual {
 
 #### `isApprovedForAll`
 
-It checks, Is that operator under that specific owner. It returns a true/false value.
+This function checks whether that operator is under the specific owner. It returns a true/false value.
 
 ```solidity
 function isApprovedForAll(address account, address operator) public view virtual returns (bool) {
@@ -234,7 +223,7 @@ function isApprovedForAll(address account, address operator) public view virtual
 
 #### `safeTransferFrom`
 
-This function is used for transferring tokens from one address to another and also  check whether the receiver is an EOA or a contract account. If it is a contract account, checks whether a  valid ERC1155 receiver contract.
+This function transfers tokens from one address to another and checks whether the receiver is an EOA or a contract account. If it is a contract account, it checks whether it is a valid ERC1155 receiver contract.
 
 ```solidity
 function safeTransferFrom(address from, address to, uint256 id, uint256 value, bytes memory data) public virtual {
@@ -247,7 +236,7 @@ function safeTransferFrom(address from, address to, uint256 id, uint256 value, b
 }
 ```
 
-Here we have two functions with similar names but with different arguments.
+Here we have two functions with similar names but with different arguments. The choice will depend on the parameters required.
 
 ```solidity
 function safeBatchTransferFrom( address from, address to, uint256[] memory ids, uint256[] memory values,  bytes memory data ) public virtual {
@@ -262,7 +251,7 @@ function safeBatchTransferFrom( address from, address to, uint256[] memory ids, 
 
 #### `_update`
 
-This function is used to transfer tokens from owner to recipient. This will also mint new tokens, if 'from' is the zero address. Also this will burn new tokens, if 'to' is a zero address.
+This function is used to transfer tokens from owner to recipient. This will also mint new tokens, if 'from' is the zero address. This will burn new tokens, if 'to' is a zero address.
 
 ```solidity
 function _update(address from, address to, uint256[] memory ids, uint256[] memory values) internal virtual {
@@ -304,7 +293,7 @@ function _update(address from, address to, uint256[] memory ids, uint256[] memor
 
 #### `_updateWithAcceptanceCheck`
 
-This function is same as _update function. This function will do an additional check whether the contract receivers are knowledgeable of the ERC1155 standard.
+This function is similar to  _update function. This function will do an additional check whether the contract receivers are aware of the ERC-1155 standard.
 
 ```solidity
 function _updateWithAcceptanceCheck(address from, address to, uint256[] memoryids, uint256[] memory values,bytes memory data ) internal virtual {
@@ -388,7 +377,7 @@ function _mint(address to, uint256 id, uint256 value, bytes memory data) interna
 
 #### `_mintBatch`
 
-Function used to mint a group of tokens to a group of address.
+This function is used to mint a group of tokens to a group of addresses.
 
 ```solidity
 function _mintBatch(address to, uint256[] memory ids, uint256[] memory values, bytes memory data) internal {
@@ -402,7 +391,7 @@ function _mintBatch(address to, uint256[] memory ids, uint256[] memory values, b
 
 #### `_burn`
 
-If you want to destroy a set of tokens of  specific tokenId.
+The _burn function is used if you want to remove a set of tokens of specific tokenId from circulation.
 
 ```solidity
 function _burn(address from, uint256 id, uint256 value) internal {
@@ -417,7 +406,7 @@ function _burn(address from, uint256 id, uint256 value) internal {
 
 #### `_burnBatch`
 
-Function to destroy a set of tokens with  a set of IDs.
+This is a function to destroy a set of tokens of a given set of IDs.
 
 ```solidity
 function _burnBatch(address from, uint256[] memory ids, uint256[] memory values) internal {
@@ -452,9 +441,6 @@ function _asSingletonArrays(uint256 element1, uint256 element2) private pure ret
     }
 }
 ```
-
-This mapping is used to track the approval status of an operator.
-
 The complete contract is given below.
 
 ```solidity
