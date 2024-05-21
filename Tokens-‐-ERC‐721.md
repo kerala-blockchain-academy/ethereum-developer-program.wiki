@@ -341,7 +341,7 @@ function safeTransferFrom(address from, address to, uint256 tokenId, bytes memor
 
 ### `_safeTransfer`
 
-This function safely transfers tokens from sender to receiver, it also checks those contract receivers are aware of the ERC721 standard.
+This function safely transfers tokens from sender to receiver and confirms that the contract receivers are aware of the ERC721 standard.
 
 Safely transfers tokenId token from `from` address to `to` address, checking first that contract recipients are aware of the ERC721 protocol to prevent tokens from being forever locked.
 
@@ -386,7 +386,7 @@ function _safeMint(address to, uint256 tokenId) internal virtual {
 
 ### `_mint`
 
-It mints tokenId and send to "to" address:
+It mints token with given tokenId and sends it to the specified address:
 
 ```solidity
 function _mint(address to, uint256 tokenId) internal virtual {
@@ -401,7 +401,7 @@ function _mint(address to, uint256 tokenId) internal virtual {
 
 ### `_burn`
 
-If you want to destroy a specific tokenId, you can trigger this function with that particular tokenId.
+If you want to remove a specific tokenId, you can trigger this function with that particular tokenId.
 
 ```solidity
 function _burn(uint256 tokenId) internal virtual {
@@ -433,9 +433,9 @@ function _transfer(address from, address to, uint256 tokenId) internal virtual {
 }
 ```
 
-### `_appove`
+### `_approve`
 
-This function approves a  'to' address to operates on a tokenId.
+This function approves the given address to operate on the given tokenId.
 
 ```solidity
 function _approve(address to, uint256 tokenId) internal virtual {
@@ -446,7 +446,7 @@ function _approve(address to, uint256 tokenId) internal virtual {
 
 ### `_checkOnERC721Received`
 
-This is an internal function to invoke IERC721Receiver. It checks onERC721Received on a target address. The call is not executed if the target address is not a contract.
+This is an internal function to invoke IERC721Receiver. It checks on ERC721Received on a target address. The call is not executed if the target address is not a contract. This function ensures that the destination address can accept the ERC721 tokens.
 
 ```solidity
 function _checkOnERC721Received(address from, address to, uint256 tokenId, bytes memory _data) private returns (bool) {
