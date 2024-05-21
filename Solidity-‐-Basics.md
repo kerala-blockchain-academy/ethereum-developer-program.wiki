@@ -4,11 +4,9 @@
 
 In the previous section, we learned what a smart contract is and even written and executed one. We need to understand more about the smart contract programing language Solidity. Let us start with what it is and why we use it.
 
-Solidity is an object-oriented, statically typed high-level programming language for writing smart contracts for the Ethereum blockchain network. The solidity language is influenced by C++, Javascript and Python. The syntax of the solidity programing language closely resembles the JavaScript programming language.
+Solidity is an object-oriented, statically typed high-level programming language for writing smart contracts for the Ethereum blockchain network. The solidity language is influenced by C++, JavaScript and Python. The syntax of the solidity programming language closely resembles the JavaScript. Solidity is also known as a Contract-Oriented programming language.
 
-Note: Solidity is also known as a Contract-Oriented programming language.
-
-Gavin James Wood has invented solidity in August 2014. Later got developed as a programming language targeting the EVM by the Ethereum Solidity team led by Christian Reitwiessner.
+Gavin James Wood has invented solidity in August 2014. Later it got developed as a programming language targeting the EVM by the Ethereum Solidity team led by Christian Reitwiessner.
 
 ## Features
 
@@ -18,7 +16,7 @@ Gavin James Wood has invented solidity in August 2014. Later got developed as a 
 
 ## Why Solidity, why not an existing language?
 
-Unlike general purpose applications, smart contracts are a piece of code that runs on EVM. These codes are metered in a very specific way - certain instructions have certain monetary costs associated with them, and creating a custom VM gives the freedom to define which instructions will exist and how much they will cost. While retroactively adding cost calculations to existing language, which was never made with that in mind, would probably not work well.
+Unlike general-purpose applications, smart contracts are a piece of code that runs on EVM. These codes are metered in a very specific way - the instructions have certain monetary costs associated with them, and creating a custom VM gives the freedom to define which instructions will exist and how much they will cost. Whereas retroactively adding cost calculations to existing language, which was never made with that in mind, would probably not work well.
 
 You can also write Ethereum smart contracts in Vyper and LLL (besides just writing EVM bytecode directly). Solidity is JavaScript-like, Vyper is Python-like while LLL is Lisp-like.
 
@@ -66,12 +64,12 @@ Apart from the above components, a solidity contract will have the following com
 
 Integer data types are used to store numbers in Solidity contracts. There are two types of integer data types available in Solidity language.
 
-* `uint` - is used to store unsigned integer values, which means only the positive integers along with zero. Keywords `uint8` to `uint256` in steps of 8 are used to define unsigned integer from 8 bits to 256 bits. `uint256` is the same as uint.
-* `int` - is used to store signed integer values, which means both positive and negative integer numbers along with zero. Keywords `int8` to `int256` in steps of 8 are used to define signed integer from 8 bits to 256 bits. `int256` is the same as int.
+* `uint` - is used to store unsigned integer values, representing only the positive integers along with zero. Keywords `uint8` to `uint256` in steps of 8 are used to define unsigned integer from 8 bits to 256 bits. `uint256` is the same as uint.
+* `int` - is used to store signed integer values, representing both positive and negative integer numbers along with zero. Keywords `int8` to `int256` in steps of 8 are used to define signed integer from 8 bits to 256 bits. `int256` is the same as int.
 
-Integers in Solidity are restricted into certain ranges. That is `uint32` means that it can contain values from 0 to 2^32 - 1 (^ exponential, and -1 because 0 takes up one space). If any operations of two `uint32` numbers exceed these ranges, the result will be truncated which isn't good. The same is true for the `int` data type.
+Integers in Solidity are restricted into certain range: `uint32` means that it can contain values from 0 to 2^32 - 1 (^ exponential, and -1 because 0 takes up one space). If any operations of two `uint32` numbers exceed these ranges, the result will be truncated which may give inaccurate results. The same is true for the `int` data type.
 
-To declare a `uint` variable, we use the appropriate keyword for the required size then followed by the name of the variable. It is also possible to assign a value to the variable at the time of defining it.
+To declare a `uint` variable, we use the appropriate keyword for the required size, followed by the name of the variable. It is also possible to assign a value to the variable at the time of defining it.
 
 To create a `uint` variable the following syntax is used:
 
@@ -101,7 +99,7 @@ address variable_name = value
 
 The address comes in two identical flavors:
 
-* `address`: which is used to hold the Ethereum address of the size 20 bytes (already learned).
+* `address`: which is used to hold the Ethereum address of the size 20 bytes.
 * `address payable`: it is the same as the `address` but with additional member functions `transfer` and `send`. Basically, we can send ether to `address payable` but not to `address`.
 
 `address payable` can be implicitly converted to `address` but to convert from `address` to `address payable` you have to do it explicitly by using `payable(address).`
@@ -115,9 +113,9 @@ Supported Operators: `<=`, `<`, `==`, `!=`, `>=` and `>`
 
 ## Enums
 
-Enums restrict a variable to have one of a few predefined values. The values in this enumerated list are called enums. Enums can be used to create user-defined data types in Solidity. 
+Enums restrict a variable to have one of a few predefined values. Enums can be used to create user-defined data types in Solidity. 
 
-Using enum it's possible to reduce the number of errors in the code.
+The usage of an enum may help reduce errors due to invalid data assignments in the code.
 
 For example, consider an application that sets the traffic signal lights, using enum it would be possible to restrict the inputs to Red, Orange, and Green. This will make sure that no one is able to set any other color to the traffic signal.
 
@@ -135,7 +133,7 @@ name_of_data-type variable_name
 
 ## Booleans
 
-Like any programming language, Solidity also provides a Boolean variable type, which can be used to represent any scenario that has a binary state. The possible values are `true` or `false`. The keyword used is `bool`. The default value of `bool` in Solidity is `false`.
+Solidity also provides a Boolean variable type, which can represent any scenario with a binary state. The possible values are `true` or `false`. The keyword used is `bool`. The default value of `bool` is `false`.
 
 To create a boolean variable, the following syntax is used:
 
@@ -159,15 +157,15 @@ Implicit conversion from a `string` value to `byte` is possible. So it is possib
 
 ## Fixed Point Numbers
 
-The fixed-point number system is similar to the floating-point number system; is used to store numbers that have decimal values. Solidity has not yet begun to start supporting fixed-point numbers due to the requirement for computation whenever they are included in an operation. As of now they can be declared but can not be assigned to or from.
+The fixed-point number system or floating-point number system is used to store numbers that have decimal values. Solidity has not yet begun to start supporting fixed-point numbers due to the requirement for computation whenever they are included in an operation. As of now they can be declared but can not be assigned to or from.
 
 `ufixedMxN` and `fixedMxN` are reserved, where `M` denotes the number of bits taken by the type and `N` denotes how many decimal points are there. `M` should be divisible by 8 and ranges from 8 to 256. `N` ranges from 0 to 80 including 0 and 80.
 
 # Solidity Variables
 
-When coding in any programming language, you must use variables to store data. In other words, variables are reserved memory locations to store data. That is when you declare a variable, some space in memory is reserved for storing the data.
+Variables are reserved memory locations to store data. When a variable is declared, some space is reserved in memory for storing the data.
 
-Solidity is a statically typed language, which means we need to specify the type of each variable we declare. Variable types allow the compiler to make sure of the correct usage of each variable. Solidity has many primary data types (uint/int, bool, string, address, etc.), which can be further combined to form complex data types (struct, array, mapping).
+Solidity is a statically typed language, and hence, we need to specify the type of each variable declared. Variable types allow the compiler to make sure of the correct usage of each variable. Solidity has many primary data types (uint/int, bool, string, address, etc.), which can be further combined to form complex data types (struct, array, mapping).
 
 Each declared variable always has a default value based on its type. There is no concept of "undefined" or "null".
 
@@ -260,7 +258,7 @@ Now let us discuss who can access a deployed smart contract's functions, variabl
 * Derived Contract - The child contract of that particular contract has access.
 * External Contract - Finally external contracts can access the contract properties.
 
-Now all of these actors do not have unrestricted access to the contract properties, this will be controlled by access specifiers (which we will learn in the upcoming sections) also known as access modifiers.
+All of these actors do not have unrestricted access to the contract properties; this will be controlled by access specifiers or access modifiers.
 
 ## Visibility/Access Modifiers
 
@@ -277,9 +275,9 @@ The default visibility of a state variable is `internal`. The table below provid
 | `private` | ❌ | ✅ | ❌ | ❌ |
 | `internal` | ❌ | ✅ | ❌ | ✅ |
 
-**Getter Functions**: When you set a state variable as public the compiler will automatically create a getter function (function to get the data of the variable) using the name of the variable. Getter functions have external visibility. More on function visibility in the next section.
+**Getter Functions**: When you set a state variable as public the compiler will automatically create a getter function (function to get the data of the variable) using the name of the variable. Getter functions have external visibility.
 
-The below example shows how to declare a variable as public, private, or internal. You won't be able to see any difference for the variables declared as private or internal but in the case of public, you will know it once you deploy it. Why don't you compile and deploy the contract to JavaScript VM using the Remix IDE.
+The below example shows how to declare a variable as public, private, or internal. You won't be able to see any difference for the variables declared as private or internal but in the case of public, you will know it once you deploy it. Why don't you compile and deploy the contract to any Remix VM using the Remix IDE.
 
 The syntax of declaring a variable with visibility/access modifier is as follows:
 
@@ -308,7 +306,7 @@ function name () visibility_modifier {
 }
 ```
 
-The declaration starts by using the keyword `function` followed by the name of the function. There are no specific naming conventions in the Solidity official documents, just follow the JavaScript naming convention; like don't use special symbols other than underscore or dash, don't add number at the beginning, can start using underscore etc.; followed by the visibility modifier for the function.
+The declaration starts by using the keyword `function` followed by the name of the function. You may follow the common naming conventions like: avoid using special symbols other than underscore or dash, don't start the function name with a number, can start using underscore etc. Function name and parameters are followed by the visibility modifier.
 
 Example:
 
@@ -372,7 +370,7 @@ contract Storage {
 
 ## Return Values
 
-Just like function parameters, a function may have zero or more return values. In case if a function does not have any return values the entire return section is omitted. The syntax for the function when input parameter comes into play is:
+Just like function parameters, a function may have zero or more return values. In case a function does not have any return values, the entire return section is omitted. The syntax for the function with a return value is:
 
 ```solidity
 function name() visibility_modifier mutability returns(parameter_type parameter_label) {
@@ -389,7 +387,7 @@ function retrieve() public view returns (uint256){
 }
 ```
 
-Return values can be specified by specifying each return value data type and then using the `return` keyword to return the values. Another way is to label return values in the function header then assign the result that label. Both options are shown below:
+Return values can be specified by specifying each return value data type and then using the `return` keyword to return the values. Another way is to label return values in the function header and then assign the result to that label. Both options are shown below:
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -472,7 +470,7 @@ Visibility types for functions defined in contracts have to be specified explici
 | `internal` |  ❌  |  ✅  |  ❌  |  ✅  |
 | `external` |  ✅  |  ❌  |  ✅  |  ✅  |
 
-The below example shows how to declare a function as `public`, `private`, `internal`, or `external`. At the moment, one can't immediately notice all the differences but the obvious ones can be found while deploying the below contract. Compile and deploy the contract to JavaScript VM using the Remix IDE.
+The below example shows how to declare a function as `public`, `private`, `internal`, or `external`. At the moment, one can't immediately notice all the differences but the obvious ones can be found while deploying the below contract. Compile and deploy the contract to Remix VM using the Remix IDE.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -504,9 +502,9 @@ contract FunctionTest {
 
 The mutability of a function means the extent of interaction of a function with the blockchain state. The function mutability is categorized into four:
 
-* `default`: Default mutability means the function is able to change the state of the blockchain and the function is able to read from the state of the blockchain. There is no keyword used to declare a function as default. The mutability of the function is default by default.
+* `default`: Default mutability means the function can change the state of the blockchain and the function can read from the state of the blockchain. If no mutability is specified, a function is considered to be of default mutability. 
 
-* `view`: The function can only view and can't modify the state. The keyword for declaration is view. The following actions can be considered as modifying the state.
+* `view`: The function can only view and can't modify the state. The following actions can be considered as modifying the state.
   * Writing to a state variable
   * Emitting events
   * Creating contracts
@@ -516,18 +514,18 @@ The mutability of a function means the extent of interaction of a function with 
   * Using low-level calls.
   * Using [inline assembly](https://docs.soliditylang.org/en/v0.8.25/assembly.html) that contains certain opcodes.
 
-* `pure`: Almost the same as view, but pure function can't read or modify the state. The keyword for declaration is pure. Apart from the above list of state modifications, the pure functions can't perform the below actions:
+* `pure`: Almost the same as view, but pure function can't read or modify the state. Apart from the above list of state modifications, the pure functions can't perform the below actions:
 
   * Reading from state variables
   * Accessing `address(this).balance` or `<address>.balance`.
   * Accessing any of the members of the block, tx, msg (with the exception of `msg.sig` and `msg.data`).
   * Calling any function not marked `pure`.
 
-`pure` and `view` functions do not make any changes to the blockchain, thus they do not have any cost for execution. Simply saying, we don't need ether or an Ethereum account for executing these functions.
+`pure` and `view` functions do not make any changes to the blockchain, thus they do not have any cost for execution. So we do not need to worry about ether balance for calling pure/view functions.
 
-* `payable`: Function is able to receive ether on behalf of the contract. The keyword for declaration is payable.
+* `payable`: Function is able to receive ether on behalf of the contract.
 
-The below example shows how to declare a function as pure, view, default, and payable. Let's compile and deploy the contract to JavaScript VM using the Remix IDE.
+The below example shows how to declare a function as pure, view, default, and payable. Let's compile and deploy the contract to Remix VM using the Remix IDE.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -567,9 +565,9 @@ modifier name(input parameters) {
 }
 ```
 
-The declaration starts with the `modifier` keyword followed by the name then the input parameters. The `_;` (underscore semicolon) is used to indicate where the execution of the function body should start; it can either be at the beginning or after the modifier code is executed.
+The declaration starts with the `modifier` keyword followed by the name and then the input parameters. The `_;` (underscore semicolon) is used to indicate where the execution of the function body should start; it can either be at the beginning or after the modifier code is executed.
 
-Okay, let us write a modifier that will check an integer input value and if the input value is greater than five it will let the function execute, otherwise entirely revert the transaction that triggered the function.
+Let us write a modifier that will check an integer input value, and if the input value is greater than five, it will let the function execute; otherwise, entirely revert the transaction that triggered the function.
 
 First, let us write a function called isItGreaterthanFive, which will take an integer as input and simply return a true value if nothing else happened.
 
@@ -587,7 +585,7 @@ modifier yesItIs(int _value) {
 }
 ```
 
-Now, we write an `if` condition that checks if the value is greater than five or not, and revert the transaction if it fails. We can use an inbuilt function named `revert()` which takes in a string value as input. Basically we can provide the reason for `revert` in that string value. So let's modify our modifier.
+Next, we write an `if` condition that checks if the value is greater than five or not, and revert the transaction if it fails. We can use an inbuilt function named `revert()` which takes in a string value as input. Basically we can provide the reason for `revert` in that string value. So let's update our modifier.
 
 ```solidity
 modifier yesItIs(int _value) {
@@ -596,7 +594,7 @@ modifier yesItIs(int _value) {
 }
 ```
 
-Now let us integrate this into our function.
+Let us integrate this into our function.
 
 ```solidity
 function isItGreaterthanFive(int value) pure public yesItIs(value) returns(bool) {
@@ -604,7 +602,7 @@ function isItGreaterthanFive(int value) pure public yesItIs(value) returns(bool)
 }
 ```
 
-Now, execute this contract in Remix and let's see if it will execute or not if we give a value less than 5. Full contract code is given below.
+Try to execute this contract in Remix IDE and let's see if it will execute or not if we give a value less than 5. Full contract code is given below.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -625,7 +623,7 @@ contract Test {
 
 # Control Structures
 
-Just like any other language, Solidity also provides the features of control structures, which helps us to control the flow of smart contract execution. However, some control structures like `switch` are not available in Solidity. The below is the list of available control structures in Solidity.
+Just like any other language, Solidity also provides the features of control structures, which helps us to control the flow of smart contract execution. However, some control structures like `switch` are not available in Solidity. Below is the list of available control structures in Solidity.
 
 * `if` Statement
 * `while` Loop
@@ -637,7 +635,7 @@ Let's look into these in detail.
 
 ## `if`
 
-When we want to execute a particular block of code based on some condition we can use `if`. `if` is a control structure that can be used to check for a condition and depending on the result of the condition, being `true`, we can execute a block of codes. The syntax is:
+When we want to execute a particular block of code based on certain condition we can use `if`. `if` is a control structure that can be used to check for a condition and depending on the result of the condition, being `true`, we can execute a block of codes. The syntax is:
 
 ```solidity
 if (condition) {
@@ -708,7 +706,7 @@ contract myContract {
 }
 ```
 
-In both examples given above, we are not using the `return` keyword to return the largest number. This is because if we label the function output parameter, it will be treated just like a local variable and can assign value to it. In this case, we don't need to specify the `return` keyword. The output will be shown with the labeled parameter (here, it's `max`).
+In both examples given above, we do not require the `return` keyword to return the result. This is because we have labelled the function output parameter and hence it will be treated just like a local variable. Though `return` keyword is not specified, the labelled parameter (here, it's `max`) will be considered as output.
 
 The conditional ternary operator assigns a value based on a particular condition, this can be used in place of `if` statement, the syntax is
 
@@ -739,7 +737,7 @@ contract myContract {
 
 ## `for`
 
-The `for` loop in Solidity is similar to other languages. The syntax is
+The `for` loop in Solidity is used to iteratively execute a code block as long as a condition holds. The syntax is
 
 ```solidity
 for (initialize counter; condition check; increment counter) {
@@ -747,9 +745,9 @@ for (initialize counter; condition check; increment counter) {
 }
 ```
 
-Now, the initialize counter is executed before the execution of the code blocks, then we have a condition check that defines the condition for the code block to be executed, and lastly, increment counter that executes every time after the code block is executed.
+The initialize counter is executed before the execution of the code block, then we have a condition check that defines the condition for the code block to be executed, and finally, increment counter that executes every time after the code block is executed.
 
-Now let's look at an example of a `for` loop that finds the factorial of the given number.
+Let us check an example of a `for` loop that finds the factorial of the given number.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -769,7 +767,7 @@ contract myContract {
 
 ## `while`
 
-The `while` loop will repeatedly execute a set of codes as long as the condition is true. The `while` loop is also known as the entry control loop as the condition is evaluated before processing a body of the loop. The syntax is
+The `while` loop will repeatedly execute a set of code as long as the condition is true. The syntax is
 
 ```solidity
 while (condition) {
@@ -796,10 +794,11 @@ contract myContract {
     }   
 }
 ```
+The `while` loop and `for` loop are also known as the entry control loop as the condition is evaluated before processing a body of the loop.
 
 ## `do...while`
 
-The `do...while` loop also executes a set of codes until the condition turns out to be false, but the difference from the `while` loop is that the condition check happens at the end of a loop, and due to this fact `do...while` loop is known as an exit control loop. The syntax is
+The `do...while` loop also executes a set of codes until the condition turns out to be false, but the difference from the `while` loop is that the condition check happens after executing the loop body, and due to this fact `do...while` loop is known as an exit control loop. The syntax is
 
 ```solidity
 do {
@@ -870,7 +869,7 @@ contract myContract {
 
 # Arrays
 
-Like other languages Solidity also supports arrays. Arrays are used to group together variables of the same type, in which each individual variable type has an index location using which that variable value can be retrieved. The array size can be fixed or dynamic.
+Arrays are used to group together variables of the same type, in which each individual variable type has an index location using which that variable value can be retrieved. The array size can be fixed or dynamic.
 
 To create a fixed-sized array, the following syntax is used.
 
