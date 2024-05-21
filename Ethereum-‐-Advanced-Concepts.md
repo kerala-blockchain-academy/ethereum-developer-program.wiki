@@ -528,7 +528,7 @@ Smart contracts residing on the Ethereum blockchain offer a fascinating way to c
 ## The Mechanics
 Building a custom communication layer for Ethereum smart contracts involves these core elements:
 
-* **Ethereum JSON-RPC API**: Your primary interface to the Ethereum network is through its JSON-RPC API. This API exposes a set of methods that allow you to query blockchain data and send transactions. Understanding its specifications is essential. ([invalid URL removed])
+* **Ethereum JSON-RPC API**: Your primary interface to the Ethereum network is through its JSON-RPC API. This API exposes a set of methods that allow you to query blockchain data and send transactions. Understanding its specifications is essential.
 * **ABI Encoding**: Smart contracts define their interface using an Application Binary Interface (ABI). The ABI describes the contract's functions and parameters. You'll need to encode function calls and decode responses according to this ABI for meaningful communication.
 * **Transaction Construction**: To execute smart contract functions, you must assemble transactions. Transactions contain data like the target smart contract address, the function to be called, encoded parameters, gas limits, and potentially a value (if the function involves Ether transfers).
 * **Transaction Signing**: Ethereum transactions must be cryptographically signed using your private key. This ensures authenticity and prevents tampering. You'll need a suitable mechanism to handle the signing process.
