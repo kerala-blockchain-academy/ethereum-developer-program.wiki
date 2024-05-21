@@ -149,7 +149,7 @@ This pattern requires the deployment of a new smart contract with updated code b
 
 [image]
 
-# Data Separation Pattern
+## Data Separation Pattern
 
 Here, there are two contracts: 
 * storage contract, which preserves the states 
@@ -158,7 +158,7 @@ End users interact with the logic contract, while the storage contract provides 
 
 [image]
 
-# Proxy Pattern
+## Proxy Pattern
 
 In the proxy pattern, users interact with a proxy contract instead of the main business logic contract. The proxy contract stores data and forwards user requests to the targeted smart contract version. Whenever there is an upgrade, the admin deploys a new smart contract and specifies its address in the proxy contract as the target version.
 
