@@ -4,19 +4,13 @@ A smart contract audit involves a thorough analysis of the contract's source cod
 
 # Need for Smart Contract Audit
 
-Smart contracts automate the fulfilment of agreements, with the terms of the contract directly encoded into lines of code. In the rapidly expanding world of decentralized finance (DeFi) and blockchain applications, smart contracts play a critical role.  However, given that these contracts often hold or manage significant value,  they must be rigorously checked to ensure their security and prevent costly vulnerabilities. This is where smart contract audits come into play.
+Smart contracts automate the fulfilment of agreements, with the terms of the contract directly encoded into lines of code. In the rapidly expanding world of decentralized finance (DeFi) and blockchain applications, smart contracts play a critical role.  However, given that these contracts often hold or manage significant value,  they must be rigorously checked to ensure their security and mitigate vulnerabilities. This is where smart contract audits come into play.
 
-# The Purpose of an Audit
-
-A smart contract audit is a meticulous examination of a smart contract's code by dedicated security experts or automated tools. The primary purpose of an audit is to identify any weaknesses that could be exploited by malicious actors. These vulnerabilities might include errors in the code's logic, susceptibility to reentrancy attacks, or unintended loopholes. Thorough audits also examine the contract's adherence to best practices and optimization potential to reduce inefficiencies.
+The primary purpose of an audit is to identify any vulnerabilities that could be exploited by malicious actors. These vulnerabilities might include errors in the code's logic, susceptibility to reentrancy attacks, or unintended loopholes. Thorough audits also examine the contract's adherence to best practices and optimization potential to reduce inefficiencies.
 
 # The Audit Process
 
 A typical smart contract audit involves an array of techniques and approaches. Initially, auditors will delve into the contract's documentation and stated purpose to gain a clear understanding of its functionality. Next, they'll likely employ a combination of manual code review by experienced specialists and automated testing tools. Automated tools help detect common errors and pitfalls, while human expertise is crucial for spotting subtle logic flaws or more complex security issues.
-
-# Benefits of Smart Contract Audits
-
-Smart contract audits provide a multitude of benefits for blockchain projects. Foremost is the enhanced security they provide –  identifying issues before deployment can prevent disastrous hacks and loss of user funds. Audits also instil trust within the community, demonstrating a commitment to the safety of the project. Moreover, audits can flag areas where a contract's code can be optimized, leading to reduced transaction costs (gas fees) and a more seamless user experience. Smart contracts that have undergone successful audits tend to attract greater adoption and investment.
 
 # The Process
 
@@ -146,4 +140,7 @@ Summarizes the audit's key takeaways, including:
 * **Future Recommendations**:  Offers suggestions for maintaining security, including regular audits.
 * **Next Steps**:  Guides on addressing issues, including remediation timelines and further testing.
 
+# Benefits of Smart Contract Audits
+
+Smart contract audits provide a multitude of benefits for blockchain projects. Foremost is the enhanced security they provide –  identifying issues before deployment can prevent disastrous hacks and loss of user funds. Audits also instil trust within the community, demonstrating a commitment to the safety of the project. Moreover, audits can flag areas where a contract's code can be optimized, leading to reduced transaction costs (gas fees) and a more seamless user experience. Smart contracts that have undergone successful audits tend to attract greater adoption and investment.
 </div>
