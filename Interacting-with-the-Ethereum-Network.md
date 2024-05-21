@@ -1,16 +1,14 @@
-Before, we saw that we could connect to various Ethereum networks using the MetaMask light wallet. This can also be done using the Go Ethereum client.
+Previously, we saw that we could connect to various Ethereum networks using the MetaMask light wallet. This can also be done using the Ethereum clients.
 
-But the only thing you need to keep in mind is that when you are actually synching with Mainnet or test networks, if you want to run a full node, remember to have a good net connection and space.
+Please keep in mind that if you are actually syncing with mainnet or test networks, and if you want to run a full node, ensure good internet connectivity and storage space.
 
-As we know after the merge update, we now need to run two clients a consensus client and an execution client.
-
-For the experiment, we are going to choose Go Ethereum as the Execution Client and Lighthouse as the Concensus client.
+After the merge update, Ethereum client layer consist of two clients: a consensus client and an execution client.
 
 To learn more about the usage of other clients visit: https://clientdiversity.org/
 
 # Besu & Teku
 
-Any combination of execution client and consensus client can be used. Here we will use Hyperledger besu as execution client and Teku as consensus client.
+Any combination of execution client and consensus client can be used. Here we will use Hyperledger Besu as execution client and Teku as consensus client.
 
 ## Install Java
 
@@ -98,3 +96,4 @@ Open a terminal in the folder location of '**config.yaml**' and give the below c
 ```sh
 teku --config-file config.yaml
 ```
+This make take a considerable time to sync and once completed, the imported blocks can be seen in the terminal 
