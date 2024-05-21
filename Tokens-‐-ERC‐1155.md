@@ -1,6 +1,5 @@
 <div align="justify">
-
-ERC1155 is a multi-token standard. It has adopted some properties from ERC-20 & ERC-721. In the case of ERC-20 and ERC-721, one contract can represent only one type of token. Multiple contract deployments are necessary to create tokens of different types. However, we can create multiple types of tokens in ERC-1155 with a single smart contract. Similar to NFT, it will have a unique ID but allows multiple copies of tokens with a particular ID. ERC-1155 allows batch operations where a batch of tokens can be transferred at once.
+ERC-1155 is a multi-token standard. It has adopted some properties from ERC-20 & ERC-721. In the case of ERC-20 and ERC-721, one contract can represent only one type of token. Multiple contract deployments are necessary to create tokens of different types. However, we can create multiple types of tokens in ERC-1155 with a single smart contract. Similar to NFT, it will have a unique ID but allows multiple copies of tokens with a particular ID. ERC-1155 allows batch operations where a batch of tokens can be transferred at once.
 
 A predominant use of ERC-1155 is in online games. This standard can monitor numerous items within a game, each possessing its distinct attributes.
 
@@ -42,11 +41,11 @@ This function returns the balance of multiple account/token pairs
 
 #### `setApprovalForAll`
 
-This function is used to enable or disable approval for third party to manage tokens.
+This function is used to enable or disable approval for third party to manage tokens. 
 
 #### `isApprovedForAll`
 
-This function is used to know the approval status of  an operator
+This function is used to know the approval status of  an operator. An operator is an address that has been authorized to manage tokens on behalf of an owner.
 
 #### Events on ERC-1155
 
@@ -66,7 +65,7 @@ event URI(string value, uint256 indexed id);
 
 * `TransferBatch`: This event is emitted when a set of tokens gets transferred from owner to recipient by  an operator
 
-* `ApprovalForAll`: This event is emitted when the owner allow/disallow an operator to manage all of his tokens
+* `ApprovalForAll`: This event is emitted when the owner allow/disallow an operator to manage the owner's tokens
 
 * `URI`: This event is emitted when change happens on Metadata URI
 
@@ -84,13 +83,13 @@ The supportsInterface function receives a single argument representing interface
 
 ## ERC-1155 Contract
 
-let us take a look at the implementation of ERC1155 by OpenZeppelin. We are going to inherit multiple contracts in this contract.
+Let us take a look at the implementation of ERC1155 by OpenZeppelin. We are going to inherit multiple contracts in this contract.
 
-Here we imported 6 contracts
+Here we will be importing 6 contracts
 
 1. [IERC1155 interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC1155/IERC1155.sol)
 
-2. [ERC165.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/introspection/ERC165.sol)
+2. [ERC165 interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/introspection/ERC165.sol)
 
 3. [IERC1155MetadataURI interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC1155/extensions/IERC1155MetadataURI.sol)
 
@@ -100,7 +99,7 @@ Here we imported 6 contracts
 
 6. [Arrays.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Arrays.sol)
 
-7. [IERC1155Errors](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/interfaces/draft-IERC6093.sol)
+7. [IERC1155Errors interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/interfaces/draft-IERC6093.sol)
 
 We can copy these contracts from the respective links and create files in the remix IDE.
 
@@ -133,7 +132,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
 }
 ```
 The _balances mapping is used to track the number of tokens of a specific id, hold by an address. The _operatorApprovals;
-The _operatorApprovals keeps track of operator approvals. An operator is an address that has been authorized to manage tokens on behalf of an owner.
+The _operatorApprovals keeps track of operator approvals. 
 
 Next, we have a constructor for setting URI of a token.
 
@@ -143,7 +142,7 @@ constructor(string memory uri_) {
 }
 ```
 
-let us go through the functions used in the ERC-1155 contract implementation.
+Let us go through the functions used in the ERC-1155 contract implementation.
 
 #### `supportsInterface`
 
