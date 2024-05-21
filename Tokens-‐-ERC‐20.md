@@ -1,8 +1,6 @@
 <div align="justify">
 
-The ERC-20 (Ethereum Request for Comments 20, was proposed by Fabian Vogelsteller in November 2015. This token standard implements an API for tokens within smart contracts.
-
-It provides various functionalities like transferring tokens from one account to another,  getting the current token balance of an account and also the total supply of the tokens available on the network. Besides these it also has some other functionalities which allows a third party to perform token transfers.
+The ERC-20 (Ethereum Request for Comments 20), was proposed by Fabian Vogelsteller in November 2015. This token standard implements an API for tokens within smart contracts.
 
 ERC-20 token standard defines a set of rules that enables easy interaction in the network. The token standard is applicable to all ERC-20 tokens and it includes common rules like what is the total supply of token, how the tokens are transferred, etc. The ERC-20 standard contains 6 key functions that must be implemented to meet the standard.
 
@@ -43,17 +41,17 @@ Six Key Functions (Mandatory)
 
 * `totalSupply()` – Used to get the token supply of a specific ERC-20 token.
 * `balanceOf()` – This function allows a smart contract to store and return the balance of the provided address. The function accepts an address as a parameter, so it should be known that the balance of any address is public.
-* `transfer()` – Upon token creation, this function can send all the tokens to one wallet or distribute them to [ICO](https://en.wikipedia.org/wiki/Initial_coin_offering) (Initial Coin Offering) investors.
+* `transfer()` – Upon token creation, this function can send all the tokens to one wallet or distribute them to [ICO](https://kbaiiitmk.medium.com/initial-coin-offering-ico-a-beginners-take-ebdc6b9f4a88) (Initial Coin Offering) investors.
 * `transferFrom()` – Enables token holders to exchange tokens with one another after the initial distribution occurs.
 * `approve()` – Used to “approve” other accounts to withdraw a certain amount of tokens from the account calling the function.
 * `allowance()` – After approve() is used, allowance() is used to see the amount of tokens the approved account is allowed to withdraw from the original account.
 
 Events
 
-* **Transfer**
-* **Approval**
+* **Approval** The Approval event is triggered whenever the approve() function is invoked.
+* **Transfer** The Transfer event is triggered when the actual token transfer has occurred.
 
-Optional
+Optional Functions
 
 * Token Name
 * Symbol
@@ -221,7 +219,7 @@ function increaseAllowance( address spender, uint256 addedValue) public returns 
 ### `decreaseAllowance`
 
 This function allows, decreasing the allowance granted to the spender by the caller.
-
+```solidity
 function decreaseAllowance(address spender, uint256 subtractedValue) public returns (bool) {
     require(spender != address(0));
     _allowances[msg.sender][spender] = (_allowances[msg.sender][spender] - subtractedValue);
@@ -230,7 +228,7 @@ function decreaseAllowance(address spender, uint256 subtractedValue) public retu
 
     return true;
 }
-
+```
 ### `_mint`
 
 This function allows the creation of new tokens and assigns them to the account, increasing the total supply.
@@ -246,7 +244,7 @@ function _mint(address account, uint256 amount) internal {
 
 ### `_burn`
 
-If you want to destroy a specific amount of tokens from an account, you can use this function. It will reduce the total supply.
+If you want to remove a specific amount of tokens from circulation, you can use this function. It will reduce the total supply by specified amount.
 
 ```solidity
 function _burn(address account, uint256 amount) internal {
