@@ -4,7 +4,7 @@ The ERC-20 (Ethereum Request for Comments 20), was proposed by Fabian Vogelstell
 
 ERC-20 token standard defines a set of rules that enables easy interaction in the network. The token standard is applicable to all ERC-20 tokens and it includes common rules like what is the total supply of token, how the tokens are transferred, etc. The ERC-20 standard contains 6 key functions that must be implemented to meet the standard.
 
-If a Smart Contract implements the following methods and events it can be called an ERC-20 Token Contract and, once deployed, it will be responsible to keep track of the created tokens on Ethereum.
+If a smart contract implements the following methods and events it can be called an ERC-20 token contract and, once deployed, it will be responsible to keep track of the created tokens on Ethereum.
 
 ### Methods in ERC-20
 
@@ -80,7 +80,7 @@ interface IERC20 {
 }
 ```
 
-Now let us take a look at the implementation of ERC 20. First, we are going to inherit IERC20 and SafeMath contracts.
+Now let us take a look at the implementation of ERC 20. First, we are going to inherit IERC20.
 
 ```solidity
 import "./IERC20.sol";
@@ -99,17 +99,7 @@ contract ERC20 is IERC20 {
 }
 ```
 
-Using this mapping, we can query token count using the owner's address.
-
-```solidity
-mapping (address => uint256) private _balances;
-```
-
-The owner can provide a privilege to an account for operating tokens.
-
-```solidity
-mapping(address => mapping(address => uint256)) private _allowances;
-```
+Using the _balances mapping, we can query token count using the owner's address. The _allowances mapping is used by the owner to provide a privilege to an account operating owner's tokens.
 
 Next, we have a constructor for setting token name, token symbol, and mint tokens at the time of deployment.
 
@@ -146,7 +136,7 @@ function balanceOf(address owner) override public view returns (uint256) {
 
 ### `allowance`
 
-The allowance function returns no. of tokens that the spender allowed to spend on behalf of the owner with transferFrom.
+The allowance function returns number of tokens that the spender is allowed to spend on behalf of the owner using transferFrom.
 
 ```solidity
 function allowance(address owner, address spender) override public view returns (uint256) {
@@ -169,7 +159,7 @@ function transfer(address to, uint256 value) override public returns (bool) {
 
 ### `approve`
 
-It sets a specific amount of tokens as the allowance of spender over the caller's tokens. Returns true/false value indicating the operation succeeded.
+It sets a specific amount of tokens as the allowance of spender over the caller's tokens. Returns true/false value indicating the operation's success.
 
 ```solidity
 function approve(address spender, uint256 value) override public returns (bool) {
@@ -184,7 +174,7 @@ function approve(address spender, uint256 value) override public returns (bool) 
 
 ### `transferFrom`
 
-This function transfers the number of tokens from sender to receiver using the allowance mechanism. Amount of tokens from the caller's allowance.
+This function transfers the number of tokens from sender to receiver using the allowance mechanism. Amount of tokens are deducted from the caller's allowance.
 
 ```solidity
 function transferFrom(address from, address to, uint256 value) override public returns (bool) {
@@ -203,7 +193,7 @@ function transferFrom(address from, address to, uint256 value) override public r
 
 ### `increaseAllowance`
 
-This function allows, increasing the allowance granted to the spender by the caller.
+This function is used to increase the allowance granted to the spender by the caller.
 
 ```solidity
 function increaseAllowance( address spender, uint256 addedValue) public returns (bool) {
@@ -218,7 +208,7 @@ function increaseAllowance( address spender, uint256 addedValue) public returns 
 
 ### `decreaseAllowance`
 
-This function allows, decreasing the allowance granted to the spender by the caller.
+This function is used to decrease the allowance granted to the spender by the caller.
 ```solidity
 function decreaseAllowance(address spender, uint256 subtractedValue) public returns (bool) {
     require(spender != address(0));
@@ -244,7 +234,7 @@ function _mint(address account, uint256 amount) internal {
 
 ### `_burn`
 
-If you want to remove a specific amount of tokens from circulation, you can use this function. It will reduce the total supply by specified amount.
+You can use this function to remove a specific amount of tokens from circulation. It will reduce the total supply by specified amount.
 
 ```solidity
 function _burn(address account, uint256 amount) internal {
@@ -258,7 +248,7 @@ function _burn(address account, uint256 amount) internal {
 
 ### `_burnFrom`
 
-Destroy a number of tokens from the account and the amount is deducted from the caller's allowance.
+The _burnFrom function removes a number of tokens from the given account, which is also deducted from the caller's allowance.
 
 ```solidity
 function _burnFrom(address account, uint256 amount) internal {
