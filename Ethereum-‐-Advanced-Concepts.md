@@ -35,7 +35,7 @@ We can communicate with Oracle in two ways
 * Reference Data Method
 * Request-Receive Method 
 
-First, we are going to familarize REFERENCE DATA Method. In this method, a smart contract present inside the blockchain will act as a reference point. This on-chain reference contract in blockchain, will get data updates from an off-chain oracle program. This program will collect information from an external API and populate the information into the on-chain reference contract.
+First, we are going to familarize Reference Data Method. In this method, a smart contract present inside the blockchain will act as a reference point. This on-chain reference contract in blockchain, will get data updates from an off-chain oracle program. This program will collect information from an external API and populate the information into the on-chain reference contract.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -44,7 +44,7 @@ pragma solidity ^0.8.20;
 contract OracleV1 {
     string public ethPrice;
 
-    function setethPriceData(string memory _ethPrice) public {  // function to set the price value
+    function setEthPriceData(string memory _ethPrice) public {  // function to set the price value
         ethPrice = _ethPrice
     }
 }
@@ -52,7 +52,7 @@ contract OracleV1 {
 
 `OracleV1` is the on-chain contract. Here, this contract will act as a reference point for other contracts in the blockchain to get real-time ether status.
 
-Here `setethPriceData` is the function used to update the ether value in USD, which is stored as a state variable `ethPrice`. Here `ethPrice` is declared as `public`, so by default, it acts as a getter function.
+Here `setEthPriceData` is the function used to update the ether value in USD, which is stored as a state variable `ethPrice`. Here `ethPrice` is declared as `public`, so by default, it acts as a getter function.
 
 ```js
 import "dotenv/config";
@@ -181,7 +181,7 @@ contract CallOracle {
 
 # Layer 2
 
-Ethereum is currently home to thousands of DApps and smart contracts. This number could have been much more extensive. The main factor which prevents DApps from choosing Ethereum is its low scalability. Researchers in the domain have come up with various ideas to solve the scalability issue. Some straight suggestions are: changing the consensus mechanism, optimizing data storage in a block, sharding and alternatives to blockchain storage structures such[ DAG](https://kbaiiitmk.medium.com/directed-acyclic-graph-dag-based-distributed-ledgers-e2f42c39366) and so on. These solutions propose changes to the underlying blockchain infrastructure and protocols. They are termed **Layer 1** or **L1 solutions**. However, changing the fundamentals of a currently live blockchain platform is both challenging and risky. It can root for compatibility issues that may impulse forking.
+Ethereum is currently home to thousands of DApps and smart contracts. This number could have been much more extensive. The main factor which prevents DApps from choosing Ethereum is its low scalability. Researchers in the domain have come up with various ideas to solve the scalability issue. Some straight suggestions are: changing the consensus mechanism, optimizing data storage in a block, sharding and alternatives to blockchain storage structures such as [DAG](https://kbaiiitmk.medium.com/directed-acyclic-graph-dag-based-distributed-ledgers-e2f42c39366) and so on. These solutions propose changes to the underlying blockchain infrastructure and protocols. They are termed **Layer 1** or **L1 solutions**. However, changing the fundamentals of a currently live blockchain platform is both challenging and risky. It may give rise to compatibility issues that may cause network forks.
 
 But in Ethereum, we do have the option to bring changes that do not affect the live blockchain layer. Ethereum has built a programmable base layer for deploying smart contracts and facilitating ether transfers. It also supports creating applications on top of this base layer, which can help improve the scalability. Such solutions are termed **Layer 2** or **L2**.
 
@@ -189,7 +189,7 @@ L2 is a collective term used to denote those protocols which try to push the maj
 
 ## Working Off-chain
  
-Every time a transaction happens, it should be broadcasted to all the nodes, verified by all of them and finally added in a block by a validator. The transaction will take a minimum of 12 seconds to get included in a block. If we had a smaller network with a different consensus mechanism, the transaction processing time could have been reduced.
+Every time a transaction happens in L1, it should be broadcasted to all the nodes, verified by all of them and finally added in a block by a validator. The transaction will take a minimum of 12 seconds to get included in a block. If we had a smaller network with a different consensus mechanism, the transaction processing time could have been reduced.
 
 Let us see an example.
 
@@ -200,7 +200,7 @@ Imagine we have a sidechain: A minor blockchain running alongside the leading Et
 
 * Alice will transfer a part of her assets to the sidechain using a bridge. The bridge is a two-way peg component that allows the transfer of assets back and forth between blockchains. Just like how you transfer money from your bank account to wallet applications like Paytm, Mobikwik etc. But this may take longer.
 * Alice then initiates the transfer to Bob, Carol, David and Elsa on the sidechain. The nodes in the sidechain network process these transactions. Since it’s a shorter and faster chain, the transactions happen faster.
-* Occasionally, the sidechain pushes a proof, which will be a comprehensive representation of a list of L2 transactions, onto the Ethereum chain. It can be a hash of headers of sidechain blocks, a[ Merkle proof](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9) and so on. Proofs are usually based on cryptographic algorithms. A simple example will be[ Merkle tree](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9). A list of data items is represented using repeated hashing in a Merkle tree. The Merkle root serves as the finger print of the data set. Other techniques include Zero-knowledge proofs, polynomial commitments etc. This will be done using a smart contract deployed on the mainchain. Anytime the state of the sidechain can be confirmed by referring to the proof on Ethereum.
+* Occasionally, the sidechain pushes a proof, which will be a comprehensive representation of a list of L2 transactions, onto the Ethereum chain. It can be a hash of headers of sidechain blocks, a[ Merkle proof](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9) and so on. Proofs are usually based on cryptographic algorithms. A simple example will be[ Merkle tree](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9). Other techniques include Zero-knowledge proofs, polynomial commitments etc. This will be done using a smart contract deployed on the mainchain. Anytime the state of the sidechain can be confirmed by referring to the proof on Ethereum.
 * The users can transact on the sidechain without informing the main chain. If the users want to transfer the funds to the main chain, they use the bridge. Since chains are independent, assets are typically locked on one chain and minted(created) on another. They are burned(destroyed) and unlocked when they are transferred back.
 
 [image]
@@ -212,7 +212,7 @@ An off-chain process will facilitate all the interactions between sidechain and 
 The basic idea of L2 is to build a secondary framework which can handle transactions off-chain. The L2 does the transaction processing, whereas the state changes will be summarized and updated to L1. A fundamental requirement is L2 should preserve the security and risk models of L1. This also implies that, if in case, the L2 needs to be abandoned, users should be able to recover their state from L1.
 So, strictly speaking, the sidechain model we described cannot be counted as L2 scaling. Remember that sidechains are independent blockchains that work on their consensus mechanism and exist differently from the leading network. Nodes within the sidechain network are responsible for processing transactions, adding transactions to blocks, and maintaining consensus across the network. Note that security is the responsibility of the sidechain; it is not directly inherited from Ethereum.
 
-Some popular sidechains are Polygon and Gnosischain.
+Some popular sidechains are Polygon and Gnosis chain.
 
 ## L2 and Ethereum
 
@@ -276,11 +276,11 @@ The proofs ensure that even if the validators/operators of the rollup act wrongl
 
 # Zero Knowledge Proof
 
-[Zero-knowledge proofs](https://kbaiiitmk.medium.com/zero-knowledge-proofs-a-beginners-take-a11adfa3e085) fully convince that a statement is true without yielding additional knowledge.
+[Zero-Knowledge proofs](https://kbaiiitmk.medium.com/zero-knowledge-proofs-a-beginners-take-a11adfa3e085) fully convince that a statement is true without yielding additional knowledge.
 
-> “A zero-knowledge protocol is a method by which one party (the prover) can prove to another party (the verifier) that a statement is true, without revealing any information apart from the fact that this specific statement is true” . [[Ref](http://users.cms.caltech.edu/~vidick/teaching/101_crypto/GMR85_ZeroKnowledge.pdf)]
+> “A Zero-Knowledge protocol is a method by which one party (the prover) can prove to another party (the verifier) that a statement is true, without revealing any information apart from the fact that this specific statement is true” . [[Ref](http://users.cms.caltech.edu/~vidick/teaching/101_crypto/GMR85_ZeroKnowledge.pdf)]
 
-Zero-knowledge proofs must satisfy three properties:
+Zero-Knowledge proofs must satisfy three properties:
 
 * Completeness: An honest prover can convince an honest verifier if the statement is true.
 * Soundness: If the statement is false, there should not be a way by which a dishonest prover may convince an honest verifier.
