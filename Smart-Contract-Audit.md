@@ -4,7 +4,7 @@ A smart contract audit involves a thorough analysis of the contract's source cod
 
 # Need for Smart Contract Audit
 
-Smart contracts are programs residing on a blockchain that automatically execute according to predefined rules, eliminating the need for trust between parties. They automate the fulfilment of agreements, with the terms of the contract directly encoded into lines of code. In the rapidly expanding world of decentralized finance (DeFi) and blockchain applications, smart contracts play a critical role.  However, given that these contracts often hold or manage significant value,  they must be rigorously checked to ensure their security and prevent costly vulnerabilities. This is where smart contract audits come into play.
+Smart contracts automate the fulfilment of agreements, with the terms of the contract directly encoded into lines of code. In the rapidly expanding world of decentralized finance (DeFi) and blockchain applications, smart contracts play a critical role.  However, given that these contracts often hold or manage significant value,  they must be rigorously checked to ensure their security and prevent costly vulnerabilities. This is where smart contract audits come into play.
 
 # The Purpose of an Audit
 
@@ -52,7 +52,7 @@ Finally, the auditor prepares a comprehensive report detailing all issues and th
 
 Slither is an open-source static analysis framework written in Python3, designed to inspect smart contracts written in Solidity and Vyper. Developed by Trail of Bits, a cybersecurity company specializing in blockchain security, Slither offers a comprehensive suite of vulnerability detectors that scrutinize smart contracts for flaws. Additionally, Slither provides visual information about contract details and an API for writing custom analyses, making it easier for developers to find vulnerabilities, enhance code comprehension, and prototype new analyses.
 
-Slither's multifaceted approach has earned it a reputation as a trusted tool in the blockchain industry, with over 5k stars on GitHub. This comprehensive review process bolsters the integrity and security of smart contracts, contributing to a safer blockchain ecosystem.
+Slither's multifaceted approach has earned it a reputation as a trusted tool in the blockchain industry. This comprehensive review process improves the integrity and security of smart contracts, contributing to a safer blockchain ecosystem.
 
 Here's the breakdown of its core functions:
 
@@ -65,7 +65,7 @@ Here's the breakdown of its core functions:
 
 ## Mythril
 
-Mythril is an open-source security analysis tool specifically designed for EVM bytecode. It primarily focuses on auditing smart contracts built for Ethereum, Quorum, Vechain, Rootstock, Tron, and other EVM-compatible blockchains. With 3.7k stars on GitHub, Mythril is part of the MythX ecosystem and employs various techniques such as symbolic execution, SMT solving, taint analysis, and control flow checking to detect a range of vulnerabilities.
+Mythril is an open-source security analysis tool specifically designed for EVM bytecode. It primarily focuses on auditing smart contracts built for Ethereum, Quorum, Vechain, Rootstock, Tron, and other EVM-compatible blockchains. Mythril is part of the MythX ecosystem and employs various techniques such as symbolic execution, SMT solving, taint analysis, and control flow checking to detect a range of vulnerabilities.
 
 Among the issues Mythril can uncover are integer underflows, owner-overwrite-to-Ether-withdrawal, and other common security flaws. However, it's important to note that while Mythril effectively identifies many vulnerabilities, it doesn't cover issues in the business logic of an application. Furthermore, due to its symbolic execution approach, Mythril may not explore all possible states of a program, making it potentially unsound in certain scenarios. Nonetheless, Mythril remains a valuable tool for scrutinizing smart contracts written in Solidity, ensuring greater security in the blockchain ecosystem.
 
