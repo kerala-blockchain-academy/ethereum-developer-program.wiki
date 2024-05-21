@@ -569,7 +569,7 @@ The declaration starts with the `modifier` keyword followed by the name and then
 
 Let us write a modifier that will check an integer input value, and if the input value is greater than five, it will let the function execute; otherwise, entirely revert the transaction that triggered the function.
 
-First, let us write a function called isItGreaterthanFive, which will take an integer as input and simply return a true value if nothing else happened.
+First, let us write a function called isItGreaterthanFive, which will take an integer as input and simply return a true value if nothing else happens.
 
 ```solidity
 function isItGreaterthanFive(int value) pure public returns(bool) {
@@ -659,7 +659,7 @@ Let's look at an example, that demonstrates the use of the `if...else` control s
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract myContract {
+contract MyContract {
     
     function largest(uint a, uint b) public pure returns(uint max){
         if(a > b)
@@ -689,7 +689,7 @@ Now let's look at the below example, which aims to find the largest number among
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract myContract {
+contract MyContract {
     
     function largest(uint a, uint b, uint c) public pure returns (uint max) {
        if (a > b && a > c) {
@@ -726,7 +726,7 @@ Let's see an example that aims to find the biggest of two numbers, but this time
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract myContract {
+contract MyContract {
     
     function greatest(uint a, uint b) public pure returns(uint max){
        max = (a>b) ? a : b;
@@ -753,7 +753,7 @@ Let us check an example of a `for` loop that finds the factorial of the given nu
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract myContract {
+contract MyContract {
     
     function factorial(uint num) public pure returns(uint fact){
         uint f = 1;
@@ -781,8 +781,8 @@ Now let's look at the below example, which uses a `while` loop to find the sum o
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract myContract {   
-    function sumofdigit(uint num) public pure returns(uint s){
+contract MyContract {   
+    function sumOfDigits (uint num) public pure returns(uint s){
        uint remainder;
        uint sum;
        while(num > 0){
@@ -812,7 +812,7 @@ Let's look at the same example of finding the sum of digits in a number, but thi
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract myContract {
+contract MyContract {
     function sumOfDigits (uint num) public pure returns (uint s){
        uint remainder;
        uint sum;
@@ -837,7 +837,7 @@ Similar to how we use loops to control the flow of smart contract execution, we 
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract myContract {
+contract MyContract {
     function findSum() public pure returns(uint sum){
         for(uint i = 1; i <= 5; i++) {
             if (i == 1) {
@@ -855,7 +855,7 @@ contract myContract {
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract myContract {
+contract MyContract {
     function findSum() public pure returns(uint sum){
         for(uint i = 1; i <= 5; i++) {
             if (i == 5) {
@@ -966,7 +966,7 @@ Struct allows us to group the different or the same type of variables together t
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract testStrct {
+contract TestStrct {
    struct BookDetails { 
         uint id;
         string title;
@@ -1003,7 +1003,7 @@ We can nest the structs together, let's look at the below example.
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract testStrct {
+contract TestStrct {
    struct kyc { 
         uint iD;
         string firstName;
@@ -1109,7 +1109,7 @@ In DApp, most of the data are stored with a combination of `mapping` and `struct
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract testMapping {
+contract TestMapping {
    struct Book { 
         uint id;
         string title;
@@ -1142,7 +1142,7 @@ If you create a mapping inside another mapping, declare another mapping for the 
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract testMapping {
+contract TestMapping {
    mapping(uint => mapping(uint => string)) public studentsName;
    
    function setName(uint batchNo, uint rollNo, string memory studentName) public {
@@ -1177,7 +1177,7 @@ The example below depicts this.
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract testStrct {
+contract TestStrct {
    struct Book { 
         uint id;
         string title;
