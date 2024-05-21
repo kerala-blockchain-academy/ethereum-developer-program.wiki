@@ -250,7 +250,7 @@ If the constructor has arguments, they need to be passed and inherited at the ti
 
 ```solidity
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.1;
+pragma solidity ^0.8.20;
 
 contract A {
     uint number;
@@ -458,7 +458,7 @@ There is no definition for the event; it's only declared. We start by using the 
 Example:
 
 ```solidity
-event bookAdded(uint bookId);
+event BookAdded(uint bookId);
 ```
 
 Now, to trigger an event, we use the keyword `emit` followed by the event's name and then pass in the parameter values.
@@ -466,7 +466,7 @@ Now, to trigger an event, we use the keyword `emit` followed by the event's name
 Example:
 
 ```solidity
-emit bookAdded(1001);
+emit BookAdded(1001);
 ```
 
 The events are usually used by the developer to indicate whether a state change occurred or not. They are called inside functions.
@@ -485,7 +485,7 @@ contract BookContract {
    mapping(uint => Book) books;
    uint bookCont = 0;
 
-    event bookAdded(uint bookId);
+    event BookAdded(uint bookId);
     
    function addBook() public {
         books[bookCont] = Book(1001, 'Learn Blockchain Part 1', 'KBA');
@@ -504,11 +504,11 @@ contract BookContract {
 
 Solidity uses state-reverting exceptions to handle errors, which reverts all the changes made to the state by the current call and its sub-calls and returns an error to the caller.
 
-## `assert` & `require`
+## `assert` and `require`
 
 `assert` and `require` can be used to check for conditions and throw an exception in case the conditions are not met. The `assert` function should be used to test for internal errors. `require` function should be used to check conditions that can only be checked at runtime. Like verifying user inputs, the `require` function can also rely on a message on failure to the caller.
 
-## revert
+## `revert`
 
 The `revert` function can be used to flag an error and revert the current call. It is possible to provide a `string` message containing details about the error that will be passed back to the caller. The exceptions can also be triggered manually by relaying an error message to the caller.
 
