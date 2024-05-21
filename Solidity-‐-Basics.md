@@ -454,7 +454,7 @@ _**Note**: If you use a dynamic variable type as an input or output parameter yo
 
 ## Visibility/Access Specifiers
 
-Just like state variables, functions also have visibility/access modifiers. Functions have four access modifiers:
+Functions also have visibility/access modifiers. Functions have four access modifiers:
 
 * `public`: A function declared as the public will be accessible to everyone.
 * `private`: A function declared as private will only be available to the contract itself.
@@ -623,7 +623,7 @@ contract Test {
 
 # Control Structures
 
-Just like any other language, Solidity also provides the features of control structures, which helps us to control the flow of smart contract execution. However, some control structures like `switch` are not available in Solidity. Below is the list of available control structures in Solidity.
+Solidity provides the features of control structures, which helps us to control the flow of smart contract execution. However, some control structures like `switch` are not available in Solidity. Below is the list of available control structures in Solidity.
 
 * `if` Statement
 * `while` Loop
@@ -829,7 +829,7 @@ contract myContract {
 
 ## Loop control
 
-Now, just like we use loops to control the flow of smart contract execution, we can control the loops' execution flow up to some limit using `continue` and `break`.
+Similar to how we use loops to control the flow of smart contract execution, we can control the loops' execution flow up to some limit using `continue` and `break`.
 
 * `continue` - which is used to skip the current iteration in the loop.
 
@@ -869,7 +869,7 @@ contract myContract {
 
 # Arrays
 
-Arrays are used to group together variables of the same type, in which each individual variable type has an index location using which that variable value can be retrieved. The array size can be fixed or dynamic.
+Arrays are used to group together variables of the same type, in which each individual variable has an index location using which it can be retrieved. The array size can be fixed or dynamic.
 
 To create a fixed-sized array, the following syntax is used.
 
@@ -899,7 +899,7 @@ unit[] numbers;
 * `length`: can be used to get the size of both fixed and dynamic array.
 * `push`: is used to insert elements to a dynamic array.
 * `pop`: is used to remove the last element of a dynamic array. This also implicitly calls delete on that element.
-The below example depicts the usage of arrays and it's member functions. Go ahead and run it in Remix IDE.
+The below example depicts the usage of arrays and the member functions. Go ahead and run it in Remix IDE.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -993,7 +993,7 @@ contract testStrct {
 
 Here, we have created a struct named `Book` with `id` of integer type, `title`, and `author` of string type. We have two ways to set values to a struct. In the function `setBook()` we create an instance of a struct with the values we want to insert; keep in mind that the values should be in the order they are defined in the struct, and values to all members are mandatory.
 
-In the second function `setBookAnother()` we are independently assigning values to each member variable in the struct, here we don't need to follow an order and don't need to assign values to all members at once, and to return the values of a struct we can pass them as members; passing an entire struct is not currently supported.
+In the second function `setBookAnother()` we are independently assigning values to each member variable in the struct, here we don't need to follow an order and don't need to assign values to all members at once. The values of a struct can be returned as individual members; passing an entire struct is not currently supported.
 
 ## Nested Struct
 
@@ -1074,26 +1074,26 @@ contract testStrct {
 
 # Data Location
 
-The reference type has an extra annotation to specify the data location, that is where it is stored. The data locations are:
+The reference type has an extra annotation to specify the data location,specifying where the assigned value is stored. The data locations are:
 
 * Memory
 * Storage
 * Calldata
 
-Call data is the same as memory, it is non-modifiable, non-persistent, and is used to store function arguments. Before Solidity version 0.5.0, there was no need to explicitly specify the data location for the reference type variables.
+Calldata is similar to memory, it is non-modifiable, non-persistent, and is used to store function arguments. Before Solidity version 0.5.0, there was no need to explicitly specify the data location for the reference type variables.
 
 ## Data Location and Assignment Behavior
 
 * Assignments between storage and memory (or calldata) always create independent copies.
-* Assignments from memory to memory only create references. That is, change in one place is reflected in another because all the variables point to the same data location.
+* Assignments from memory to memory only create references. Updates in one place is reflected in another because all the variables point to the same data location.
 * Assignments from storage to a local storage variable also assign references.
 * All other assignments to storage always create copies.
 
 # Mapping
 
-The mapping type is a key-value data structure, which is similar to the [hash table](https://en.wikipedia.org/wiki/Hash_table). A hash table initializes every possible key with a value whose byte representation is all zero, which is usually a type's default value. But in the mapping, even though it's a key-value data structure, the key is not stored in the mapping, instead, the hash value of the key is stored along with the value.
+The mapping type is a key-value data structure, which is similar to the [hash table](https://en.wikipedia.org/wiki/Hash_table). A hash table initializes every possible key with a value whose byte representation is all zero, which is usually a type's default value. But in the mapping, the key is not stored, instead, the hash value of the key is stored along with the value.
 
-As mapping does not store keys nor have any length, it demands the assigned keys to get erased. Mappings can only be located in storage. If mappings are used in any struct or array the same rules are applied to those instances also.
+As mapping does not store keys and has no length property, it requires the assigned keys to get updated. Mappings can only be located in storage. If mappings are used in any struct or array the same rules are applied to those instances also.
 
 The syntax for mapping is:
 
@@ -1134,7 +1134,7 @@ contract testMapping {
 }
 ```
 
-If you mark a state variable of the type `mapping` as `public`, then a getter function is created for that mapping in which the key will be the getter function's argument. If the value is of type struct, then it gets returned. In case it's an array or another mapping, then the function will have one more parameter for each key.
+If you mark a state variable of the type `mapping` as `public`, a getter function is created for the mapping where the key will be the getter function's argument. If the value is of type struct, then it gets returned. In case it's an array or another mapping, then the function will have one more parameter for each key.
 
 If you create a mapping inside another mapping, declare another mapping for the value part, as shown in the program below.
 
