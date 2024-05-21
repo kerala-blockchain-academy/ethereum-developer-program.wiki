@@ -24,4 +24,9 @@ Upon completion of this course, students will have the foundation to pursue dive
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/dev-environment.png" alt="Ethereum History" width="80%" height="80%">
 </div>
 
+# Community
+Level up together! Join our Discord, where like-minded learners connect and grow.
+
+Discord Sever: [https://discord.gg/hcAzEWNDv3](https://discord.gg/hcAzEWNDv3)
+
 </div>
