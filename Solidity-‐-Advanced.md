@@ -4,9 +4,9 @@
 
 Solidity supports multiple inheritance. The contract that inherits another contract is known as **derived** or **child contract**. The contract that gets inherited is known as the **base** or **parent contract**.
 
-When a contract inherits from other contracts is deployed, only one contract is created; all the other base contracts are compiled into this one contract. This also means that function calls between contracts are internal.
+When a contract that inherits another contract is deployed, only one contract is created; all the other base contracts are compiled into this single contract.Thus function calls between parent-child contracts are internal.
 
-We can only declare a state variable name in the derived contract if it does not shadow the declaration in the base contract; otherwise, it will cause an error.
+We can only use a state variable name in the derived contract if it does not shadow any declaration in the base contract; otherwise, it will cause an error.
 
 The derived contract will have access to all public and internal state variables and all public, internal and external functions in the base contract to be used as its own.
 
@@ -28,9 +28,9 @@ Inside that, we can define a function to get the values of the struct and access
 
 Now try to run it in Remix IDE.
 
-Now, the important thing is that in the case of inheritance, we don't need to deploy any base contract; rather, we need to deploy only the derived contract, which will contain the features of the base contract except the ones marked with appropriate access modifiers.
+In the case of inheritance, we don't need to deploy the base contract separately; rather, we need to deploy only the derived contract, which will contain the features of the base contract except the ones restricted with appropriate access modifiers.
 
-So just deploy the derived one and check the interaction section in Remix IDE. We can see the public function of the `BaseOne` contract and the functions available in `DerivedOne`.
+Try to deploy the DerivedOne and check the interaction section in Remix IDE. We can see the public function of the `BaseOne` contract and the functions available in `DerivedOne`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -91,7 +91,7 @@ contract DerivedOne is BaseOne {
 }
 ```
 
-Using the `import` keyword we can bring in codes written in another Solidity file into our file by specifying the file name with its path.
+Using the `import` keyword we can refer codes written in other Solidity files in our file by specifying the file name along with its path.
 
 The languages that allow multiple inheritance have to deal with some problems and one of them is called the [Diamond Problem](https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem). 
 
@@ -153,7 +153,7 @@ contract A { }
 
 # Function Override
 
-The base contract function can be overridden by the derived contract to change the behaviors of the function. For a function to be overridable, it has to be marked with the keyword `virtual`, and the overriding function has to use the `override` keyword in the function header to complete the process.
+The base contract function can be overridden by the derived contract to change the behaviours of the function. For a function to be overridable, it has to be marked with the keyword `virtual`, and the overriding function has to use the `override` keyword in the function header to complete the process.
 
 Apart from changing the process defined inside the function, the overriding function can change the function's visibility from `external` to `internal`. The function's mutability can be changed from `non-payable` to `view` and `view` to `pure`. The exception here is that `payable` functions can't be changed to any other mutability.
 
@@ -218,11 +218,11 @@ contract A is Test {
 
 # Constructor
 
-The constructor is an optional function executed at the time of contract creation. The constructor can be used to run the initialization code for your contract. The keyword `constructor` is used to declare it.
+The constructor is a function executed at the time of contract creation. The constructor can be used to run the initialization code for your contract. The keyword `constructor` is used to declare it.
 
 If they are not initialized with the values inline, state variables are initialized with their default values before the constructor is executed.
 
-After the constructor is run, the final code is deployed to the contract. The deployment will cost additional gas linear to the length of the code. The deployed code will include all public functions and code reachable through public functions. Constructor code and any function that is only called from the constructor will not be included in the final code.
+After the constructor is executed, the final code is deployed to the contract. The deployment will cost additional gas linear to the length of the code. The deployed code will include all public functions and code reachable through public functions. Constructor code and any function that is only called from the constructor will not be included in the final code.
 
 If there is no constructor then the default one is used
 
@@ -340,7 +340,7 @@ contract Test {
 
 # Interface
 
-The `interface` is similar to an abstract contract in behavior except that no function in them is defined, along with the following restrictions:
+The `interface` is similar to an abstract contract in behaviour except that no function in them is defined, along with the following restrictions:
 
 * Can't inherit other contracts but can inherit other interfaces
 * All function declarations must have the external visibility
@@ -375,7 +375,7 @@ A library is similar to a contract but is only deployed once to a specific addre
 
 ## Advantages of libraries
 
-* Usability: A library can be used by many contracts, if those contracts have to use common codes, which can be coded and deployed as a library.
+* Usability: A library can be used by many contracts. If multiple contracts have to use common codes, the common logic can be coded and deployed as a library.
 * Economical: Deploying common code as a library saves gas costs by reducing the size of the contract.
 * Member Functions: Libraries can be added as member functions to Solidity types.
 
@@ -390,7 +390,7 @@ Libraries in Solidity are considered stateless, so the following restrictions ar
 
 Ideally, libraries are used to perform simple operations based on input and return the result, not to replace a contract. The interesting fact is that the same piece of code is reused throughout multiple contracts, which makes it more secure. Due to this fact that it will be scrutinized by all those developers.
 
-Now let us define a library to search and find the power of a number.
+Let us define a library to search and find the power of a number.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -453,7 +453,7 @@ Syntax,  for declaring an event is:
 event <name>(<type> <variable_name>);
 ```
 
-There is no definition for the event; it's only declared. We start by using the keyword `event` followed by the event's `name`, and inside the parenthesis, we specify the parameters name and type to be passed when an event is triggered; by triggered means the event is executed.
+There is no definition for the event; it's only declared. We start by using the keyword `event` followed by the event's `name`, and inside the parenthesis, we specify the parameters name and type to be passed when an event is triggered(executed).
 
 Example:
 
@@ -469,7 +469,7 @@ Example:
 emit bookAdded(1001);
 ```
 
-The events are usually used by the developer to indicate whether a state change occurred or not, so they will be called inside functions.
+The events are usually used by the developer to indicate whether a state change occurred or not. They are called inside functions.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -588,15 +588,15 @@ contract Test {
 
 # Contract Type
 
-The ones we have seen so far are simple types where we have a variable, and the variable can hold a particular type of value. For example, a `bool` can hold `true` or `false`. On the other hand, a `contract` type will have all the members of the contract that it's created from, so this type can be called a **user-defined type**.
+The ones we have seen so far are simple types where we have a variable, and the variable can hold a particular type of value. For example, a `bool` can hold `true` or `false`. On the other hand, a `contract` type will have all the members of the contract that it represents, so this type can be called a **user-defined type**.
 
-Each contract defines its own type. Explicit conversion of `contract` to `address` type and vice versa is possible. However, explicit conversion from `address payable` and vice versa is only possible if the `contract` type has a `payable` function or a `fallback` function.
+Each contract defines its own type. Explicit conversion of `contract` to `address` type and vice versa is possible. However, explicit conversion from `address payable` to `contract` and vice versa is only possible if the `contract` type has a `payable` function or a `fallback` function.
 
 Contracts do not support any operators.
 
-We can declare a variable of the type of a deployed contract and then call the function of that contract using the variable, just like class-object relation in other languages. We only need to provide the deployed contract address as a parameter to do this.
+We can declare a variable of the type of a deployed contract and then call the function of that contract using the variable, just like class-object relation in object-oriented languages. We only need to provide the deployed contract address as a parameter to do this.
 
-Now let's see how we can declare one contract data type, the basic syntax is:
+Let's see how we can declare one contract data type, the basic syntax is:
 
 ```solidity
 <contract_name> <variable_name> = <contract_name> (<deployed_contract_address>)
@@ -608,7 +608,7 @@ First, write a contract named `ContractA`, with a state variable `message` of th
 string public message = "Default Value";
 ```
 
-Now, let's write a `function` to change the value of the message variable.
+Next, let's write a `function` to change the value of the message variable.
 
 ```solidity
 function setMessage(string memory _message) public {
@@ -622,7 +622,7 @@ Deploy `ContractA` and copy the contract address. Then, we need to create anothe
 ContractA obj = ContractA(0x5Dfbf2e1b1473b8076298a845AA42D179c787B54);
 ```
 
-The `contract` type variable will have access to all the members of the created contract. Now, let's try to get `ContractA`'s `message` variable's data using this `contract` type variable named `obj`.
+The `contract` type variable will have access to all the members of the created contract. We may try to get `ContractA`'s `message` variable's data using this `contract` type variable named `obj`.
 
 ```solidity
 obj.message();
@@ -660,7 +660,7 @@ contract ContractB {
 }
 ```
 
-Now in the above method, we created a contract type variable of an existing/deployed contract. But it is also possible to create a new instance of `ContractA` using `ContractB` and link `obj` to the newly deployed `ContractA` using the `new` keyword. Then, our `contract` type declaration will change, as shown below.
+In the above method, we created a contract type variable of an existing/deployed contract. But it is also possible to create a new instance of `ContractA` using `ContractB` and link `obj` to the newly deployed `ContractA` using the `new` keyword. Then, our `contract` type declaration will change, as shown below.
 
 ```solidity
 ContractA obj = new ContractA();
