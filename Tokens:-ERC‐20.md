@@ -37,7 +37,7 @@ event Transfer(address indexed _from, address indexed _to, uint256 _value)
 event Approval(address indexed _owner, address indexed _spender, uint256 _value)
 ```
 
-Six Key Functions (Mandatory)
+** Key Functions** (Mandatory)
 
 * `totalSupply()` – Used to get the token supply of a specific ERC-20 token.
 * `balanceOf()` – This function allows a smart contract to store and return the balance of the provided address. The function accepts an address as a parameter, so it should be known that the balance of any address is public.
@@ -46,12 +46,13 @@ Six Key Functions (Mandatory)
 * `approve()` – Used to “approve” other accounts to withdraw a certain amount of tokens from the account calling the function.
 * `allowance()` – After approve() is used, allowance() is used to see the amount of tokens the approved account is allowed to withdraw from the original account.
 
-Events
+**Events**
 
 * **Approval** - The Approval event is triggered whenever the approve() function is invoked.
 * **Transfer** - The Transfer event is triggered when the actual token transfer has occurred.
 
-Optional Functions
+**Optional Functions**
+
 Though these functions are not compulsory, developers often use this to improve the token usability.
 
 * Token Name - returns the name of the token
