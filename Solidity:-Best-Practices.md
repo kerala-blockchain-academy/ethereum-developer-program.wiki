@@ -316,7 +316,7 @@ You can reuse the modifier as many times as you want, apply multiple modifiers t
 
 Allow authorized parties only to access certain functions. We can use modifiers to achieve this result.
 
-## 15. Trapped Ether in contract
+## 15. Trapped ether in contract
 
 If you are accepting payments to your contract you need to have a way to transfer that balance out of the contract. You can set your smart contract to receive payments (`payable`) but in that case, you should have functions that allow the owner to transfer the balance of the contract to themselves or others.
 
@@ -354,7 +354,7 @@ It can be useful to have a way to monitor the contract's activity after it is de
 
 Fallback functions are triggered when the function signature does not match any of the available functions in a Solidity contract. Keep fallback functions simple, either use revert() or just log an event.
 
-## 22. Remember that Ether can be forcibly sent to an account
+## 22. Remember that ether can be forcibly sent to an account
 
 Beware of coding an invariant that strictly checks the balance of a contract.
 

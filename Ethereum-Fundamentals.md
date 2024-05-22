@@ -93,7 +93,7 @@ Let us see how an ether transfer transaction is initiated and committed in Ether
 
 # Ethereum Account
 
-Alice used her Ethereum account to manage her Ether and perform the transactions. Basically, one requires an Ethereum account to interact with the network. An Ethereum account can hold ether or send it to another account on the Ethereum blockchain network. Ethereum has two main types of accounts: externally owned accounts (EOAs) and contract accounts. EOAs represent individual users and contract accounts represent a smart contract code. An account address may be generated offline. It gets recorded in the blockchain only if a transaction (ether transfer or a code deployment) becomes associated with it. 
+Alice used her Ethereum account to manage her ether and perform the transactions. Basically, one requires an Ethereum account to interact with the network. An Ethereum account can hold ether or send it to another account on the Ethereum blockchain network. Ethereum has two main types of accounts: externally owned accounts (EOAs) and contract accounts. EOAs represent individual users and contract accounts represent a smart contract code. An account address may be generated offline. It gets recorded in the blockchain only if a transaction (ether transfer or a code deployment) becomes associated with it. 
 
 ## Externally Owned Accounts (EOA)
 
@@ -131,7 +131,7 @@ The addresses of contract accounts are derived from the sender’s address (who 
 Ethereum accounts have four fields: 
 
 * **nonce** - is a counter used to keep track of the number of transactions sent from a particular account address. This ensures that transactions are only processed once. In the case of a contract account, this value keeps track of the number of contracts created by the account.
-* **balance** - the amount of Ether owned by the address, which is always specified in Wei. Wei represents the smallest denomination of Ether (ETH) where 1018 wei is one Ether.
+* **balance** - the amount of ether owned by the address, which is always specified in Wei. Wei represents the smallest denomination of Ether (ETH) where 1018 wei is one Ether.
 * **codeHash** - refers to the hash of the code associated with an account in the Ethereum Virtual Machine. Contract accounts have value in the codeHash field. Once assigned, this value cannot be changed. The codeHash value for externally owned accounts is the hash of an empty string.
 * **storageRoot** -  The 256-bit hash of the root node of a [Merkle Patricia Trie](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490), a structure used to represent the account storage.
 

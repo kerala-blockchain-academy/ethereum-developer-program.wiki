@@ -41,13 +41,13 @@ These are not the only token standards in Ethereum. To know more, go [here](http
 
 **If We Have Ether – Why Do We Need Tokens?**
 
-Now that we have learned about Ethereum, you might be wondering about the need for the token standards. If we have Ether why do we need tokens? Can't DApps use Ether rather than tokens?
+Now that we have learned about Ethereum, you might be wondering about the need for the token standards. If we have ether why do we need tokens? Can't DApps use ether rather than tokens?
 
 Do you remember video games like Arcades and Casinos where we need to convert our money to either coins or chips before starting the game. If these are implemented as DApps, the coins/chips can be implemented as tokens. The usage of tokens to execute certain functions in the smart contract of the DApps makes the process much more simple and seamless.
 
 # Tokens: How and Why?
 
-Crypto tokens are similar to cryptocurrencies except that they don’t have their own blockchain. Crypto tokens can be created on top of the Ethereum blockchain. To understand the functioning of DApps and Tokens, let’s take the example of an amusement park. Now, how do you get into an amusement park? Purchasing tickets is probably the only way to enter the premises. However, here, instead of fiat currency, one pays Ether to get the tickets to access the refreshments and exciting rides in the park. In this scenario, the amusement park is our DApp, and the ticket is our token.
+Crypto tokens are similar to cryptocurrencies except that they don’t have their own blockchain. Crypto tokens can be created on top of the Ethereum blockchain. To understand the functioning of DApps and Tokens, let’s take the example of an amusement park. Now, how do you get into an amusement park? Purchasing tickets is probably the only way to enter the premises. However, here, instead of fiat currency, one pays ether to get the tickets to access the refreshments and exciting rides in the park. In this scenario, the amusement park is our DApp, and the ticket is our token.
 
 The smart contracts efficiently perform the storing and retrieving of information in a blockchain. Likewise, they are also responsible for the creation of tokens in the existing blockchain, precisely saying the token contracts.
 Now let's see what are the use cases for the token standards: ERC-20, ERC-721 and ER-1155.
