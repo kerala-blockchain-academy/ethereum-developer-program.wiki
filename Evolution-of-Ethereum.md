@@ -27,6 +27,10 @@ The community is working on all the upgrades in parallel. Some upgrades are lowe
 
 However, Ethereum is not formally using this terminology, though the vision remains the same as the one proposed by Vitalik.
 
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1801-Ethereum-Roadmap.svg" alt="Ethereum Roadmap" width="100%" height="100%">
+</div>
+
 Each of these phases includes several individual upgrade proposals.
 
 ## Submitting an upgrade proposal
@@ -44,6 +48,10 @@ EIPs are proposals for enhancements to the Ethereum.
 ## EIP
 
 Ethereum Improvement Proposals (EIPs) outline standards for the Ethereum platform, encompassing core protocol specifications, client APIs, and contract standards. Ethereum Improvement Proposals are a representation of collaborative improvement within the Ethereum blockchain. They are technical write-ups or proposals that describe suggested changes or enhancements to Ethereum. They pave the way for individuals or entities within the Ethereum community to express clever ideas, thereby following a democratic approach. These documents present new features, processes, or environments that require community scrutiny before implementation.
+
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1802_EIP.svg" alt="EIP" width="100%" height="100%">
+</div>
 
 Initially, a proposal enters as a draft, it is subjected to intense scrutiny, and revisions within the community. EIP moves through several stages like idea, draft, review, last call, final, stagnant, withdrawn, and living. Positive response from the community promotes the EIP to the 'Last Call' status, indicating community consensus. After a final review period, the successful EIP gets sealed for implementation and is marked as 'Final.' An EIP which remains inactive for a long period (currently set as 6 months) is said to be of stagnant status. The EIP authors may also withdraw a proposal. There are EIPs which are continuously active and never reach a final state- these are termed as living.
 
@@ -132,6 +140,10 @@ It's important to note that Ethereum upgrades can sometimes lead to community de
 # Some Major Upgrades
 
 Let us check the summary of some major upgrades in Ethereum history in the order of their occurrence. Each upgrade is assigned a title. The upgrades after the launch of the beacon chain include updates for the execution layer as well as the consensus layer. Execution layer updates are named after cities that hosted the Ethereum developer conference (DevCon), and the consensus layer updates are named after stars and are assigned in alphabetical order, the first update was named after a star beginning with A, the second after a star beginning with B, and so on.
+
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1803_Major-Upgrades.svg" alt="EIP" width="100%" height="100%">
+</div>
 
 ## 2015 - Frontier
 
@@ -235,6 +247,17 @@ Now the beacon chain was set to accept blocks from the Ethereum mainnet. This is
 
 The Paris upgrade triggers the execution layer’s transition from proof-of-work to proof-of-stake. The changes came into effect once the total difficulty hit a preset TERMINAL_TOTAL_DIFFICULTY (TTD) of 58750000000000000000000 on September 15, 2022. The client software was also updated so that once they receive a block exceeding the difficulty limit on the proof of work chain, they will enter a transition mode and start listening to the proof of stake layer for consensus. As soon as the consensus layer has finalized a block whose difficulty exceeds the TERMINAL_TOTAL_DIFFICULTY, the execution layer will start ignoring the PoW blocks completely. Thus signalling a complete switch to proof of stake.
 
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1804_Merge-Difference.svg" alt="Merge Difference" width="100%" height="100%">
+</div>
+
+The Beacon chain validators produce the blocks after the TTD, officially confirming the successful transition from Proof of Work to Proof of Stake. Since the merge happened, many fields related to proof of work consensus have retired. Some of the changes were:
+
+- **Difficulty**, **nonce**, **mixHash**, **ommersHash** and **ommers** fields are no longer valid.
+- Block and ommer rewards are deprecated. Rewards will be given to validators based on their stake.
+- The heaviest chain rule for fork resolution is replaced with the LMD-GHOST rule, followed by Proof of Stake.
+
+
 ## 2023 - Shanghai-Capella ("Shapella")
 This was the first update since Ethereum switched to proof-of-stake. This has changes to the execution layer (Shanghai) as well as the consensus layer (Capella).
 
@@ -250,6 +273,10 @@ The Capella upgrade was the third major upgrade to the consensus layer and enabl
 The consensus layer updates are called Deneb, and the execution layer updates are called Cancun. 
 The inclusion of a new type of transaction allowing blob spaces has introduced some changes in the basic block structure, as shown below.
 
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1805_Dencun.svg" alt="Dencun" width="100%" height="100%">
+</div>
+
 Dencun upgrade introduced the below changes:
 
 * [EIP-1153](https://eips.ethereum.org/EIPS/eip-1153) — Transient storage opcodes: transient storage is a new mechanism introducing private storage associated with a smart contract. The transient storage can be used similarly to the storage except for the fact that transient storage is automatically cleared at the end of a transaction. It is helpful to temporarily hold data during a transaction, which decreases gas expenses. This will benefit L2 solutions like rollups and contract deployment operations where temporary data management is required.
@@ -264,6 +291,10 @@ Dencun upgrade introduced the below changes:
     * **excess_blob_gas** is a running total of blob gas consumed in excess of the target prior to the block. This is needed to compute the blob gas base fee.
 
     For blob-carrying transactions, the TransactionType is **BLOB_TX_TYPE**. It has new fields **max_fee_per_blob_gas** for calculating blob gas fees and **blob_versioned_hashes**, representing a list of hash outputs from **kzg_to_versioned_hash**.
+
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1806_4844.svg" alt="4844" width="100%" height="100%">
+</div>
 
 * [EIP-5656](https://eips.ethereum.org/EIPS/eip-5656)- MCOPY — A new Memory copying instruction. Currently copying data from one location to another in memory is done by MSTORE and MLOAD opcodes. MCOPY combines both functionalities, and it can efficiently handle copying between non-overlapping areas of memory and overlapping areas, as well as move memory backwards. It helps reduce the number of instructions for memory copy operations, thereby saving gas.
 
