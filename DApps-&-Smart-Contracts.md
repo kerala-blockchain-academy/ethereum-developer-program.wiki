@@ -6,6 +6,7 @@ One of the major goals of Ethereum is to provide a set of tools that will move t
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/201_DApp.svg" alt="DApp" width="100%" height="100%">
+<p>Centralized application vs Decentralized Application<p>
 </div>
 
 DApp is an application built on decentralized technology, rather than being built and controlled by a single, centralized entity or company. The control gets distributed and shared among the network participants. The code is kept open and transparent so anyone can audit and suggest changes to the instructions.
