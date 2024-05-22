@@ -60,7 +60,7 @@ Apart from the above components, a solidity contract will have the following com
 
 # Basic Data Types
 
-## Integers
+## Integer
 
 Integer data types are used to store numbers in Solidity contracts. There are two types of integer data types available in Solidity language.
 
@@ -111,7 +111,7 @@ Supported Operators: `<=`, `<`, `==`, `!=`, `>=` and `>`
 * `balance`: to get the balance of a corresponding address
 * `transfer`: to transfer ether to an address from the contract address (the contract will be the one from which it was invoked). In case the transfer is rejected or failed, the function will automatically `revert` the transaction. The transfer has a low-level counterpart known as `send`, which does the same but will not revert the transaction, instead will return a false value upon failure.
 
-## Enums
+## Enum
 
 Enums restrict a variable to have one of a few predefined values. Enums can be used to create user-defined data types in Solidity. 
 
@@ -128,10 +128,10 @@ enum name_of_data_type { predefined_values }
 Then we need to create a variable for the new data type; the syntax is similar when using other variable data types.
 
 ```solidity
-name_of_data-type variable_name
+enum name_of_data_type variable_name
 ```
 
-## Booleans
+## Boolean
 
 Solidity also provides a Boolean variable type, which can represent any scenario with a binary state. The possible values are `true` or `false`. The keyword used is `bool`. The default value of `bool` is `false`.
 
@@ -560,8 +560,8 @@ The syntax of the modifier is
 
 ```solidity
 modifier name(input parameters) {
-        code block
-        _;
+    code block
+    _;
 }
 ```
 
@@ -573,7 +573,7 @@ First, let us write a function called isItGreaterthanFive, which will take an in
 
 ```solidity
 function isItGreaterthanFive(int value) pure public returns(bool) {
-              return true;
+    return true;
 }
 ```
 
@@ -1008,10 +1008,10 @@ contract TestStrct {
         uint iD;
         string firstName;
         string lastName;
-        addressDetails location;
+        AddressDetails location;
    }
    
-   struct addressDetails {
+   struct AddressDetails {
        string buildingName;
        string street;
        string state;
@@ -1028,7 +1028,7 @@ contract TestStrct {
        string memory _street,
        string memory _state,
        uint _pinCode) public {
-           customer = kyc(_iD, _firstName, _lastName, addressDetails(_buildingName, _street, _state, _pinCode));
+           customer = kyc(_iD, _firstName, _lastName, AddressDetails(_buildingName, _street, _state, _pinCode));
        }
        
     function _newCustomer (
