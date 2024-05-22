@@ -10,9 +10,9 @@ Gavin James Wood has invented solidity in August 2014. Later it got developed as
 
 ## Features
 
-* Supports inheritance including multiple inheritances with [C3 linearization](https://en.wikipedia.org/wiki/C3_linearization).
-* Supports libraries
-* Supports complex user-defined data types like mapping and struct.
+- Supports inheritance including multiple inheritances with [C3 linearization](https://en.wikipedia.org/wiki/C3_linearization).
+- Supports libraries
+- Supports complex user-defined data types like mapping and struct.
 
 ## Why Solidity, why not an existing language?
 
@@ -48,15 +48,15 @@ contract Storage {
 
 Now the components present in the above example are
 
-* Declaration of State Variables: State variables are variables whose values are permanently stored in contract storage. In the example, the number is the state variable.
-* Declaration & Definition of Functions: Functions are the executable units of code within a contract. In our contract, store() and retrieve() are functions.
+- Declaration of State Variables: State variables are variables whose values are permanently stored in contract storage. In the example, the number is the state variable.
+- Declaration & Definition of Functions: Functions are the executable units of code within a contract. In our contract, store() and retrieve() are functions.
 
 Apart from the above components, a solidity contract will have the following components inside its definition.
 
-* Declaration & Definition of Function Modifiers: Function modifiers can be used to amend the semantics of functions in a declarative way.
-* Declaration of Struct Types: Structs are user-defined data types that can group several variables together.
-* Declaration of Enum Types: Enums can be used to create user-defined data types with a finite set of constant values.
-* Declaration of Events: Events are used to interact with the EVM logging functionalities
+- Declaration & Definition of Function Modifiers: Function modifiers can be used to amend the semantics of functions in a declarative way.
+- Declaration of Struct Types: Structs are user-defined data types that can group several variables together.
+- Declaration of Enum Types: Enums can be used to create user-defined data types with a finite set of constant values.
+- Declaration of Events: Events are used to interact with the EVM logging functionalities
 
 # Basic Data Types
 
@@ -64,8 +64,8 @@ Apart from the above components, a solidity contract will have the following com
 
 Integer data types are used to store numbers in Solidity contracts. There are two types of integer data types available in Solidity language.
 
-* `uint` - is used to store unsigned integer values, representing only the positive integers along with zero. Keywords `uint8` to `uint256` in steps of 8 are used to define unsigned integer from 8 bits to 256 bits. `uint256` is the same as uint.
-* `int` - is used to store signed integer values, representing both positive and negative integer numbers along with zero. Keywords `int8` to `int256` in steps of 8 are used to define signed integer from 8 bits to 256 bits. `int256` is the same as int.
+- `uint` - is used to store unsigned integer values, representing only the positive integers along with zero. Keywords `uint8` to `uint256` in steps of 8 are used to define unsigned integer from 8 bits to 256 bits. `uint256` is the same as uint.
+- `int` - is used to store signed integer values, representing both positive and negative integer numbers along with zero. Keywords `int8` to `int256` in steps of 8 are used to define signed integer from 8 bits to 256 bits. `int256` is the same as int.
 
 Integers in Solidity are restricted into certain range: `uint32` means that it can contain values from 0 to 2^32 - 1 (^ exponential, and -1 because 0 takes up one space). If any operations of two `uint32` numbers exceed these ranges, the result will be truncated which may give inaccurate results. The same is true for the `int` data type.
 
@@ -99,8 +99,8 @@ address variable_name = value
 
 The address comes in two identical flavors:
 
-* `address`: which is used to hold the Ethereum address of the size 20 bytes.
-* `address payable`: it is the same as the `address` but with additional member functions `transfer` and `send`. Basically, we can send ether to `address payable` but not to `address`.
+- `address`: which is used to hold the Ethereum address of the size 20 bytes.
+- `address payable`: it is the same as the `address` but with additional member functions `transfer` and `send`. Basically, we can send ether to `address payable` but not to `address`.
 
 `address payable` can be implicitly converted to `address` but to convert from `address` to `address payable` you have to do it explicitly by using `payable(address).`
 
@@ -108,12 +108,12 @@ Supported Operators: `<=`, `<`, `==`, `!=`, `>=` and `>`
 
 #### Members of `address payable`:
 
-* `balance`: to get the balance of a corresponding address
-* `transfer`: to transfer ether to an address from the contract address (the contract will be the one from which it was invoked). In case the transfer is rejected or failed, the function will automatically `revert` the transaction. The transfer has a low-level counterpart known as `send`, which does the same but will not revert the transaction, instead will return a false value upon failure.
+- `balance`: to get the balance of a corresponding address
+- `transfer`: to transfer ether to an address from the contract address (the contract will be the one from which it was invoked). In case the transfer is rejected or failed, the function will automatically `revert` the transaction. The transfer has a low-level counterpart known as `send`, which does the same but will not revert the transaction, instead will return a false value upon failure.
 
 ## Enum
 
-Enums restrict a variable to have one of a few predefined values. Enums can be used to create user-defined data types in Solidity. 
+Enums restrict a variable to have one of a few predefined values. Enums can be used to create user-defined data types in Solidity.
 
 The usage of an enum may help reduce errors due to invalid data assignments in the code.
 
@@ -183,7 +183,7 @@ uint256 number = 123;
 
 There are three types of variables in Solidity:
 
-* **State Variables** − Variables whose values are permanently stored in contract storage.
+- **State Variables** − Variables whose values are permanently stored in contract storage.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -200,7 +200,7 @@ contract Storage {
 }
 ```
 
-* **Local Variables** − Variables whose values are present till the function is executing, and are stored in memory. Variables whose values are available only within a function where it is defined. Function parameters are always local to that function.
+- **Local Variables** − Variables whose values are present till the function is executing, and are stored in memory. Variables whose values are available only within a function where it is defined. Function parameters are always local to that function.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -212,9 +212,9 @@ contract Storage {
     uint256 result; // State variable
 
     // function parameter(s) are  also local variable
-    function add(uint256 number1) public {  
+    function add(uint256 number1) public {
         uint number2 = 1234;  // local variable
-        
+
         result = number1 + number2;
     }
 
@@ -224,13 +224,13 @@ contract Storage {
 }
 ```
 
-* **Global Variables** − Special variables that exist in the global namespace are used to get information about the blockchain.
+- **Global Variables** − Special variables that exist in the global namespace are used to get information about the blockchain.
 
 These are special variables that exist in the global workspace and provide information about the blockchain and transaction properties. Some examples are:
 
-* `msg.sender`: returns an address, that of the sender of the message
-* `now`: current block timestamp UNIX timestamp format.
-The complete list is available [here](https://docs.soliditylang.org/en/v0.8.25/units-and-global-variables.html).
+- `msg.sender`: returns an address, that of the sender of the message
+- `now`: current block timestamp UNIX timestamp format.
+  The complete list is available [here](https://docs.soliditylang.org/en/v0.8.25/units-and-global-variables.html).
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -238,7 +238,7 @@ The complete list is available [here](https://docs.soliditylang.org/en/v0.8.25/u
 pragma solidity ^0.8.20;
 
 contract Storage {
-    
+
     function msgSender() public view returns(address){
         return msg.sender;
     }
@@ -253,10 +253,10 @@ contract Storage {
 
 Now let us discuss who can access a deployed smart contract's functions, variables, events, etc. Mainly there are four entities that are able to access a smart contract that is deployed on the Ethereum network. These are:
 
-* User - The one who controls an Externally Owned Account in Ethereum.
-* Self - The contract itself has access to all of its properties.
-* Derived Contract - The child contract of that particular contract has access.
-* External Contract - Finally external contracts can access the contract properties.
+- User - The one who controls an Externally Owned Account in Ethereum.
+- Self - The contract itself has access to all of its properties.
+- Derived Contract - The child contract of that particular contract has access.
+- External Contract - Finally external contracts can access the contract properties.
 
 All of these actors do not have unrestricted access to the contract properties; this will be controlled by access specifiers or access modifiers.
 
@@ -264,16 +264,16 @@ All of these actors do not have unrestricted access to the contract properties; 
 
 Scope of local variables is limited to the function in which they are defined, but for state variables it's different. Each state variable's scope visibility or access modifiers can be set; which decides who has access to these variables. The access modifiers available to state variables are:
 
-* `public`: The variable declared public will be accessible to everyone.
-* `private`: The variable declared private will only be available to the contract.
-* `internal`: A variable declared as internal will be accessible by the contract itself and by the child contract (instantiate a contract from within another contract).
-The default visibility of a state variable is `internal`. The table below provides a quick reference on how other entities can gain access based on the above access modifiers:
+- `public`: The variable declared public will be accessible to everyone.
+- `private`: The variable declared private will only be available to the contract.
+- `internal`: A variable declared as internal will be accessible by the contract itself and by the child contract (instantiate a contract from within another contract).
+  The default visibility of a state variable is `internal`. The table below provides a quick reference on how other entities can gain access based on the above access modifiers:
 
-|   | User | Self | External Contract | Derived Contract |
-| ------ | :----: | :-----: | :----: | :----: |
-| `public` | ✅ | ✅ | ✅ | ✅ |
-| `private` | ❌ | ✅ | ❌ | ❌ |
-| `internal` | ❌ | ✅ | ❌ | ✅ |
+|            | User | Self | External Contract | Derived Contract |
+| ---------- | :--: | :--: | :---------------: | :--------------: |
+| `public`   |  ✅  |  ✅  |        ✅         |        ✅        |
+| `private`  |  ❌  |  ✅  |        ❌         |        ❌        |
+| `internal` |  ❌  |  ✅  |        ❌         |        ✅        |
 
 **Getter Functions**: When you set a state variable as public the compiler will automatically create a getter function (function to get the data of the variable) using the name of the variable. Getter functions have external visibility.
 
@@ -344,17 +344,17 @@ pragma solidity ^0.8.20;
 contract Storage {
 
     uint256 number;
-    
+
     // function to store value to number variable
     function store(uint256 num) public {
         number = num;
     }
-    
+
     // calling store function from another function
     function callStore() public {
         store(1001);
     }
-    
+
     // calling store function from another function
     // by specifying input parameter name
     function callStoreAnother() public {
@@ -406,7 +406,7 @@ contract Storage {
     function retrieve() public view returns (uint256){
         return number;
     }
-    
+
     // function to retrieve the data in number variable
     // using output parameter label instead of return keyword
     function retrieveAnother() public view returns (uint256 _num){
@@ -425,25 +425,25 @@ contract Storage {
     uint256 square;
     uint256 total;
     uint256 product;
-    
+
     // a function to find square of a number
     // which has one output parameter
     function findSquare(uint256 number1) private pure returns (uint256 _total) {
         return number1 * number1;
     }
-    
+
     // a function to find the total and Product of two numbers
     // has two output parameters
     function findTotalandProduct(uint256 number1, uint256 number2) private pure returns (uint256 _total, uint256 _product) {
         return (number1 + number2, number1 * number2);
     }
-    
+
     // the function that calls and stores the data
     function storeValues(uint256 number1, uint256 number2) public {
-        
+
         // storing the result of function findSquare() into variable
         square = findSquare(number1);
-        
+
         // storing the result of function findTotalandProduct() into a tuple
         (total, product) = findTotalandProduct(number1, number2);
     }
@@ -456,19 +456,19 @@ _**Note**: If you use a dynamic variable type as an input or output parameter yo
 
 Functions also have visibility/access modifiers. Functions have four access modifiers:
 
-* `public`: A function declared as the public will be accessible to everyone.
-* `private`: A function declared as private will only be available to the contract itself.
-* `internal`: A function declared as internal will be accessible by the contract itself and by the child contract.
-* `external`: External functions are included in the contract's interface, enabling them to be accessed from other contracts and through external transactions, but they cannot be invoked within the contract itself.
+- `public`: A function declared as the public will be accessible to everyone.
+- `private`: A function declared as private will only be available to the contract itself.
+- `internal`: A function declared as internal will be accessible by the contract itself and by the child contract.
+- `external`: External functions are included in the contract's interface, enabling them to be accessed from other contracts and through external transactions, but they cannot be invoked within the contract itself.
 
 Visibility types for functions defined in contracts have to be specified explicitly, they do not have a default. The below table provides a quick reference on the interaction of different entities to the contract based on the above access modifiers:
 
 |            | User | Self | External Contract | Derived Contract |
 | ---------- | ---- | :--: | :---------------: | :--------------: |
-| `public`   |  ✅  |  ✅  |  ✅  |  ✅  |
-| `private`  |  ❌  |  ✅  |  ❌  |  ❌  |
-| `internal` |  ❌  |  ✅  |  ❌  |  ✅  |
-| `external` |  ✅  |  ❌  |  ✅  |  ✅  |
+| `public`   | ✅   |  ✅  |        ✅         |        ✅        |
+| `private`  | ❌   |  ✅  |        ❌         |        ❌        |
+| `internal` | ❌   |  ✅  |        ❌         |        ✅        |
+| `external` | ✅   |  ❌  |        ✅         |        ✅        |
 
 The below example shows how to declare a function as `public`, `private`, `internal`, or `external`. At the moment, one can't immediately notice all the differences but the obvious ones can be found while deploying the below contract. Compile and deploy the contract to Remix VM using the Remix IDE.
 
@@ -478,20 +478,20 @@ pragma solidity ^0.8.20;
 
 contract FunctionTest {
     uint var1;
-    
+
     function getVar1() view external returns(uint) {
         return var1;
     }
-    
+
     function callSetVar1(uint _var) public {
         setVar1(_var);
         setVar2(_var);
     }
-    
+
     function setVar1(uint _var1) private {
         var1 = _var1;
     }
-    
+
     function setVar2(uint _var1) internal {
         var1 = _var1;
     }
@@ -502,28 +502,29 @@ contract FunctionTest {
 
 The mutability of a function means the extent of interaction of a function with the blockchain state. The function mutability is categorized into four:
 
-* `default`: Default mutability means the function can change the state of the blockchain and the function can read from the state of the blockchain. If no mutability is specified, a function is considered to be of default mutability. 
+- `default`: Default mutability means the function can change the state of the blockchain and the function can read from the state of the blockchain. If no mutability is specified, a function is considered to be of default mutability.
 
-* `view`: The function can only view and can't modify the state. The following actions can be considered as modifying the state.
-  * Writing to a state variable
-  * Emitting events
-  * Creating contracts
-  * Using selfdestruct (with the exception of `msg.sig` and `msg.data`)
-  * Sending Ether via calls
-  * Calling any function not marked view or pure.
-  * Using low-level calls.
-  * Using [inline assembly](https://docs.soliditylang.org/en/v0.8.25/assembly.html) that contains certain opcodes.
+- `view`: The function can only view and can't modify the state. The following actions can be considered as modifying the state.
 
-* `pure`: Almost the same as view, but pure function can't read or modify the state. Apart from the above list of state modifications, the pure functions can't perform the below actions:
+  - Writing to a state variable
+  - Emitting events
+  - Creating contracts
+  - Using selfdestruct (with the exception of `msg.sig` and `msg.data`)
+  - Sending Ether via calls
+  - Calling any function not marked view or pure.
+  - Using low-level calls.
+  - Using [inline assembly](https://docs.soliditylang.org/en/v0.8.25/assembly.html) that contains certain opcodes.
 
-  * Reading from state variables
-  * Accessing `address(this).balance` or `<address>.balance`.
-  * Accessing any of the members of the block, tx, msg (with the exception of `msg.sig` and `msg.data`).
-  * Calling any function not marked `pure`.
+- `pure`: Almost the same as view, but pure function can't read or modify the state. Apart from the above list of state modifications, the pure functions can't perform the below actions:
+
+  - Reading from state variables
+  - Accessing `address(this).balance` or `<address>.balance`.
+  - Accessing any of the members of the block, tx, msg (with the exception of `msg.sig` and `msg.data`).
+  - Calling any function not marked `pure`.
 
 `pure` and `view` functions do not make any changes to the blockchain, thus they do not have any cost for execution. So we do not need to worry about ether balance for calling pure/view functions.
 
-* `payable`: Function is able to receive ether on behalf of the contract.
+- `payable`: Function is able to receive ether on behalf of the contract.
 
 The below example shows how to declare a function as pure, view, default, and payable. Let's compile and deploy the contract to Remix VM using the Remix IDE.
 
@@ -533,19 +534,19 @@ pragma solidity ^0.8.20;
 
 contract FunctionMutability {
     uint number;
-    
+
     function get() view public returns(uint) {
         return number;
     }
-    
+
     function set(uint _number) public {
         number = _number;
     }
-    
+
     function calculate(uint a, uint b) pure public returns(uint) {
         return a + b;
     }
-    
+
     function sendEther() public payable returns(uint) {
         return address(this).balance;
     }
@@ -609,12 +610,12 @@ Try to execute this contract in Remix IDE and let's see if it will execute or no
 pragma solidity ^0.8.20;
 
 contract Test {
-    
+
     modifier yesItIs(int _value) {
         if (_value < 5) revert("Input not greater than five");
         _;
     }
-    
+
     function isItGreaterthanFive(int value) pure public yesItIs(value) returns(bool) {
         return true;
     }
@@ -625,11 +626,11 @@ contract Test {
 
 Solidity provides the features of control structures, which helps us to control the flow of smart contract execution. However, some control structures like `switch` are not available in Solidity. Below is the list of available control structures in Solidity.
 
-* `if` Statement
-* `while` Loop
-* `do... while` Loop
-* `for` Loop
-* Loop Controllers
+- `if` Statement
+- `while` Loop
+- `do... while` Loop
+- `for` Loop
+- Loop Controllers
 
 Let's look into these in detail.
 
@@ -660,14 +661,14 @@ Let's look at an example, that demonstrates the use of the `if...else` control s
 pragma solidity ^0.8.20;
 
 contract MyContract {
-    
+
     function largest(uint a, uint b) public pure returns(uint max){
         if(a > b)
             max = a;
         else
             max = b;
     }
-    
+
 }
 ```
 
@@ -690,7 +691,7 @@ Now let's look at the below example, which aims to find the largest number among
 pragma solidity ^0.8.20;
 
 contract MyContract {
-    
+
     function largest(uint a, uint b, uint c) public pure returns (uint max) {
        if (a > b && a > c) {
            max = a;
@@ -702,7 +703,7 @@ contract MyContract {
            max = c;
        }
     }
-    
+
 }
 ```
 
@@ -714,7 +715,7 @@ The conditional ternary operator assigns a value based on a particular condition
 If Condition is true? Then value is X : Otherwise value is Y
 ```
 
-Example: 
+Example:
 
 ```solidity
 max = (a>b) ? a : b;
@@ -727,11 +728,11 @@ Let's see an example that aims to find the biggest of two numbers, but this time
 pragma solidity ^0.8.20;
 
 contract MyContract {
-    
+
     function greatest(uint a, uint b) public pure returns(uint max){
        max = (a>b) ? a : b;
-    } 
-    
+    }
+
 }
 ```
 
@@ -754,11 +755,11 @@ Let us check an example of a `for` loop that finds the factorial of the given nu
 pragma solidity ^0.8.20;
 
 contract MyContract {
-    
+
     function factorial(uint num) public pure returns(uint fact){
         uint f = 1;
         for(uint i = 1; i <= num; i++) {
-            f = f * i; 
+            f = f * i;
         }
         fact = f;
     }
@@ -781,7 +782,7 @@ Now let's look at the below example, which uses a `while` loop to find the sum o
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract MyContract {   
+contract MyContract {
     function sumOfDigits (uint num) public pure returns(uint s){
        uint remainder;
        uint sum;
@@ -791,9 +792,10 @@ contract MyContract {
            num = num / 10;
        }
        s = sum;
-    }   
+    }
 }
 ```
+
 The `while` loop and `for` loop are also known as the entry control loop as the condition is evaluated before processing a body of the loop.
 
 ## `do...while`
@@ -831,7 +833,7 @@ contract MyContract {
 
 Similar to how we use loops to control the flow of smart contract execution, we can control the loops' execution flow up to some limit using `continue` and `break`.
 
-* `continue` - which is used to skip the current iteration in the loop.
+- `continue` - which is used to skip the current iteration in the loop.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -842,14 +844,14 @@ contract MyContract {
         for(uint i = 1; i <= 5; i++) {
             if (i == 1) {
                 continue;
-            }   
+            }
             sum = sum + i;
         }
     }
 }
 ```
 
-* `break` - will exit the loop.
+- `break` - will exit the loop.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -882,6 +884,7 @@ Example:
 ```solidity
 unit[8] numbers;
 ```
+
 To create a dynamic array, just leave the size field blank.
 
 ```solidity
@@ -896,10 +899,10 @@ unit[] numbers;
 
 ## Member Functions
 
-* `length`: can be used to get the size of both fixed and dynamic array.
-* `push`: is used to insert elements to a dynamic array.
-* `pop`: is used to remove the last element of a dynamic array. This also implicitly calls delete on that element.
-The below example depicts the usage of arrays and the member functions. Go ahead and run it in Remix IDE.
+- `length`: can be used to get the size of both fixed and dynamic array.
+- `push`: is used to insert elements to a dynamic array.
+- `pop`: is used to remove the last element of a dynamic array. This also implicitly calls delete on that element.
+  The below example depicts the usage of arrays and the member functions. Go ahead and run it in Remix IDE.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -907,11 +910,11 @@ pragma solidity ^0.8.20;
 
 contract FixedSize {
     uint[8] public numbers = [1, 2];
-    
+
     function insert(uint value, uint index) public {
         numbers[index] = value;
     }
-    
+
     function returnLength() view public returns(uint) {
         return numbers.length;
     }
@@ -919,15 +922,15 @@ contract FixedSize {
 
 contract DynamicSize {
     uint[] public numbers = [1, 2, 3, 5];
-    
+
     function insert(uint x) public {
         numbers.push(x);
     }
-    
+
     function remove() public {
         numbers.pop();
     }
-    
+
     function returnLength() view public returns(uint) {
         return numbers.length;
     }
@@ -948,10 +951,10 @@ pragma solidity ^0.8.20;
 
 contract Dynamic {
     bytes[] b = new bytes[](7);
-    
+
     function test(uint len) public {
         b = new bytes[](len);
-        
+
         string memory st = new string(len);
         bytes memory by = new bytes(len);
     }
@@ -967,24 +970,24 @@ Struct allows us to group the different or the same type of variables together t
 pragma solidity ^0.8.20;
 
 contract TestStrct {
-   struct BookDetails { 
+   struct BookDetails {
         uint id;
         string title;
         string author;
    }
-   
+
    BookDetails book;
 
    function setBook() public {
         book = BookDetails(1001, 'Learn Blockchain Part 1', 'KBA');
    }
-   
+
    function setBookAnother() public {
         book.id = 1002;
         book.title = 'Learn Blockchain Part 2';
         book.author = 'KBA';
    }
-   
+
    function getBookDetails() public view returns (uint, string memory, string memory) {
         return (book.id, book.title, book.author);
    }
@@ -1004,37 +1007,37 @@ We can nest the structs together, let's look at the below example.
 pragma solidity ^0.8.20;
 
 contract TestStrct {
-   struct kyc { 
+   struct kyc {
         uint iD;
         string firstName;
         string lastName;
         AddressDetails location;
    }
-   
+
    struct AddressDetails {
        string buildingName;
        string street;
        string state;
        uint pinCode;
    }
-   
+
    kyc customer;
-   
+
    function newCustomer (
-       uint _iD, 
-       string memory _firstName, 
-       string memory _lastName, 
+       uint _iD,
+       string memory _firstName,
+       string memory _lastName,
        string memory _buildingName,
        string memory _street,
        string memory _state,
        uint _pinCode) public {
            customer = kyc(_iD, _firstName, _lastName, AddressDetails(_buildingName, _street, _state, _pinCode));
        }
-       
+
     function _newCustomer (
-       uint _iD, 
-       string memory _firstName, 
-       string memory _lastName, 
+       uint _iD,
+       string memory _firstName,
+       string memory _lastName,
        string memory _buildingName,
        string memory _street,
        string memory _state,
@@ -1047,25 +1050,25 @@ contract TestStrct {
            customer.location.state = _state;
            customer.location.pinCode = _pinCode;
        }
-       
+
     function getCustomerDetails() public view returns(kyc memory) {
         return customer;
     }
-    
+
     function _getCustomerDetails() public view returns(
-        uint, 
-        string memory, 
-        string memory, 
-        string memory, 
-        string memory, 
+        uint,
+        string memory,
+        string memory,
+        string memory,
+        string memory,
         string memory,
         uint ) {
         return (
-            customer.iD, 
-            customer.firstName, 
-            customer.lastName, 
-            customer.location.buildingName, 
-            customer.location.street, 
+            customer.iD,
+            customer.firstName,
+            customer.lastName,
+            customer.location.buildingName,
+            customer.location.street,
             customer.location.state,
             customer.location.pinCode );
     }
@@ -1076,18 +1079,18 @@ contract TestStrct {
 
 The reference type has an extra annotation to specify the data location,specifying where the assigned value is stored. The data locations are:
 
-* Memory
-* Storage
-* Calldata
+- Memory
+- Storage
+- Calldata
 
 Calldata is similar to memory, it is non-modifiable, non-persistent, and is used to store function arguments. Before Solidity version 0.5.0, there was no need to explicitly specify the data location for the reference type variables.
 
 ## Data Location and Assignment Behavior
 
-* Assignments between storage and memory (or calldata) always create independent copies.
-* Assignments from memory to memory only create references. Updates in one place is reflected in another because all the variables point to the same data location.
-* Assignments from storage to a local storage variable also assign references.
-* All other assignments to storage always create copies.
+- Assignments between storage and memory (or calldata) always create independent copies.
+- Assignments from memory to memory only create references. Updates in one place is reflected in another because all the variables point to the same data location.
+- Assignments from storage to a local storage variable also assign references.
+- All other assignments to storage always create copies.
 
 # Mapping
 
@@ -1110,24 +1113,24 @@ In DApp, most of the data are stored with a combination of `mapping` and `struct
 pragma solidity ^0.8.20;
 
 contract TestMapping {
-   struct Book { 
+   struct Book {
         uint id;
         string title;
         string author;
    }
-   
+
    mapping(uint => Book) books;
 
    function setBook() public {
         books[1001] = Book(1001, 'Learn Ethereum Part 1', 'KBA');
    }
-   
+
    function setBookAnother() public {
         books[1002].id = 1002;
         books[1002].title = 'Learn Ethereum Part 2';
         books[1002].author = 'KBA';
    }
-   
+
    function getBookDetails() public view returns (uint, string memory, string memory) {
         return (books[1001].id, books[1001].title, books[1001].author);
    }
@@ -1144,7 +1147,7 @@ pragma solidity ^0.8.20;
 
 contract TestMapping {
    mapping(uint => mapping(uint => string)) public studentsName;
-   
+
    function setName(uint batchNo, uint rollNo, string memory studentName) public {
        studentsName[batchNo][rollNo] = studentName;
    }
@@ -1153,19 +1156,19 @@ contract TestMapping {
 
 The below table depicts the suitability of Solidity types as `key` and `value`.
 
-|  Data type  | Key  | Value  |
-| ----------- | ---- | ------ |
-|  `uint`     |  ✅  |   ✅   |
-|  `int`      |  ✅  |   ✅   |
-|  `bool`     |  ✅  |   ✅   |
-|  `string`   |  ✅  |   ✅   |
-|  `bytes`    |  ✅  |   ✅   |
-|  `enum`     |  ✅  |   ✅   |
-|  `address`  |  ✅  |   ✅   |
-|  `contract` |  ✅  |   ✅   |
-|  `array`    |  ❌  |   ✅   |
-|  `struct`   |  ❌  |   ✅   |
-|  `mapping`  |  ❌  |   ✅   |
+| Data type  | Key | Value |
+| ---------- | --- | ----- |
+| `uint`     | ✅  | ✅    |
+| `int`      | ✅  | ✅    |
+| `bool`     | ✅  | ✅    |
+| `string`   | ✅  | ✅    |
+| `bytes`    | ✅  | ✅    |
+| `enum`     | ✅  | ✅    |
+| `address`  | ✅  | ✅    |
+| `contract` | ✅  | ✅    |
+| `array`    | ❌  | ✅    |
+| `struct`   | ❌  | ✅    |
+| `mapping`  | ❌  | ✅    |
 
 ## Iterable Mappings
 
@@ -1178,12 +1181,12 @@ The example below depicts this.
 pragma solidity ^0.8.20;
 
 contract TestStrct {
-   struct Book { 
+   struct Book {
         uint id;
         string title;
         string author;
    }
-   
+
    mapping(uint => Book) books;
    uint bookCont = 0;
 
@@ -1191,7 +1194,7 @@ contract TestStrct {
         books[bookCont] = Book(1001, 'Learn Blockchain Part 1', 'KBA');
         bookCont += 1;
    }
-   
+
    function setBookAnother() public {
         books[bookCont].id = 1002;
         books[bookCont].title = 'Learn Blockchain Part 2';
