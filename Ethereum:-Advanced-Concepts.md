@@ -8,6 +8,7 @@ Oracle is comprised of an entire system that collects off-chain data, verifies i
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-17/1701_Oracle.svg" alt="Oracle" width="100%" height="100%">
+<p>Elements of a blockchain oracle<p>
 </div>
 
 The data source can be a sensor (measuring temperature, humidity, etc.), a Web Application Programming Interface (which provides access to data recorded in other off-chain applications like stock markets and crypto exchanges), manual data entry, etc. They are considered trusted data sources. The oracle nodes (service) collect data from the data source, certify accuracy, and convey reliable data to the smart contract. It can be a node, a group of nodes or any trusted environment. A smart contract in the blockchain will have a code that governs the processing based on input data.
@@ -214,6 +215,7 @@ Imagine we have a sidechain: A minor blockchain running alongside the leading Et
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-17/1702_Sidechain.svg" alt="Sidechain" width="100%" height="100%">
+<p>Transaction processing in Ethereum vs a sidechain<p>
 </div>
 
 An off-chain process will facilitate all the interactions between sidechain and Ethereum. This process will act as an intermediary by interacting with smart contracts on both chains.
@@ -259,6 +261,7 @@ Assume we have a rollup. Rollup will maintain a state that records the addresses
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-17/1703_Rollups.svg" alt="Rollups" width="100%" height="100%">
+<p>Transaction processing in Ethereum vs a Rollup<p>
 </div>
 
 ## Compression Techniques in Rollups
