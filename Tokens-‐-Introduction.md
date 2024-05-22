@@ -1,8 +1,8 @@
 <div align="justify">
 
-Tokens serve as an integral part of the blockchains. They encourage a diverse group of individuals to organize themselves around the purpose of a specific blockchain or decentralized application. There are various aspects that lead to the purpose of Tokens. First is the currency aspect. Tokens serve as fungible stores of value that can be transferred P2P without a bank or middlemen. Second, it serves the purpose of fuel for the Blockchain network. A token is needed to pay for the usage of the network. For example, Ether serves as the fuel or the computing power for running Ethereum Blockchain. Third, being an integral part of the incentive scheme. Tokens are directly proportional to network economics. The stakeholders of the blockchain network (miners/validators or token holders) are incentivized to contribute to the network by being rewarded with a stake in the network. The proof of work version of Ethereum is an example. The miners were rewarded with ether for adding new blocks to the Ethereum blockchain.
+[Tokens](https://medium.com/blockchain-stories/tokens-and-the-assets-52898a346979) serve as an integral part of the blockchains. They encourage a diverse group of individuals to organize themselves around the purpose of a specific blockchain or decentralized application. There are various aspects that lead to the purpose of tokens. First is the currency aspect. Tokens serve as fungible stores of value that can be transferred P2P without a bank or middlemen. Second, it serves the purpose of fuel for the blockchain network. A token is needed to pay for the usage of the network. For example, ether serves as the fuel or the computing power for running Ethereum Blockchain. Third, being an integral part of the incentive scheme. Tokens are directly proportional to network economics. The stakeholders of the blockchain network (miners/validators or token holders) are incentivized to contribute to the network by being rewarded with a stake in the network. The proof of work version of Ethereum is an example. The miners were rewarded with ether for adding new blocks to the Ethereum blockchain.
 
-You might have encountered real-life situations such as getting a coupon that is worth a meal or getting a purchase coupon worth a certain amount of fiat currency. The tokens work the same way. Just like a restaurant coupon represents a meal, a token can represent anything. Tokens can be used to represent a specific amount of digital assets that you could own, transfer, or redeem later. You can also represent physical assets such as gold, fiat currencies, or any similar items you prefer using tokens. For instance, you can tokenize a House and distribute the shares in the form of tokens.
+You might have encountered real-life situations such as getting a coupon that is worth a meal or getting a purchase coupon worth a certain amount of fiat currency. The tokens work the same way. Just like a restaurant coupon represents a meal, a token can represent anything. Tokens can be used to represent a specific amount of digital assets that you could own, transfer, or redeem later. You can also represent physical assets such as gold, fiat currencies, or any similar items you prefer using tokens. For instance, you can tokenize a house and distribute the shares in the form of tokens.
 
 # Tokenization
 
@@ -16,13 +16,14 @@ Tokenization is the process of creating and issuing tokens that digitally repres
 
 **Currency Tokens**: We can use currency tokens in the same way we are using fiat currencies. Just like how we use fiat currency for purchasing, we can use currency tokens with merchants who accept them. Ether is an example of a currency token.
 
-Apart from these classifications, we have some categories to represent different types of digital assets- Fungible and Non-Fungible Tokens (NFT).
+Apart from these classifications, we have some categories to represent different types of digital assets- Fungible and Non-Fungible Tokens ([NFT](https://kbaiiitmk.medium.com/nfts-how-do-they-work-fbf4cfc2ec9c)).
 
 # Fungible v/s Non-fungible Tokens
 
 Fungibility is the feature of goods or assets to be merged, split, and interchanged with each other. An example is fiat currency. A higher denomination currency note may be replaced with an equivalent value of lower denomination notes. Both have the same value.
 
 Non-fungible tokens are non-divisible. Therefore non-fungible tokens are used to represent collectibles and unique assets like identity, certificates, etc. For example, let's consider the case of a birth certificate, which is a unique asset with an owner. Although the birth certificates may look to be identical at a glance, each birth certificate will have distinctive attributes that make them irreplaceable or impossible to swap. Therefore, you cannot exchange your birth certificate with another person's birth certificate.
+
 Ethereum offers several easy options to create and maintain various types of tokens.
 
 
@@ -46,7 +47,7 @@ Do you remember video games like Arcades and Casinos where we need to convert ou
 
 # Tokens: How and Why?
 
-Crypto tokens are similar to cryptocurrencies except that they don’t have their own blockchain. Crypto tokens can be created on top of the Ethereum blockchain. To understand the functioning of DApps and Tokens, let’s take the example of an amusement park. Now, how do you get into an amusement park? Purchasing tickets is probably the only way to enter the premises. However, here, instead of fiat currency, one pays Ether to get the tickets to access the refreshments and exciting rides in the park. In this scenario, the amusement park is our DApp, and the Ticket is our token.
+Crypto tokens are similar to cryptocurrencies except that they don’t have their own blockchain. Crypto tokens can be created on top of the Ethereum blockchain. To understand the functioning of DApps and Tokens, let’s take the example of an amusement park. Now, how do you get into an amusement park? Purchasing tickets is probably the only way to enter the premises. However, here, instead of fiat currency, one pays Ether to get the tickets to access the refreshments and exciting rides in the park. In this scenario, the amusement park is our DApp, and the ticket is our token.
 
 The smart contracts efficiently perform the storing and retrieving of information in a blockchain. Likewise, they are also responsible for the creation of tokens in the existing blockchain, precisely saying the token contracts.
 Now let's see what are the use cases for the token standards: ERC-20, ERC-721 and ER-1155.
