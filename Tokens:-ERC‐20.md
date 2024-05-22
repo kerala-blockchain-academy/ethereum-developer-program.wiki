@@ -48,14 +48,15 @@ Six Key Functions (Mandatory)
 
 Events
 
-* **Approval** -The Approval event is triggered whenever the approve() function is invoked.
-* **Transfer** -The Transfer event is triggered when the actual token transfer has occurred.
+* **Approval** - The Approval event is triggered whenever the approve() function is invoked.
+* **Transfer** - The Transfer event is triggered when the actual token transfer has occurred.
 
 Optional Functions
+Though these functions are not compulsory, developers often use this to improve the token usability.
 
-* Token Name
-* Symbol
-* Decimal (up to 18)
+* Token Name - returns the name of the token
+* Symbol - returns the symbol representation (usually a short string like TKN)
+* Decimal (up to 18) - returns the number of decimal digits that the token can be divided into
 
 ## ERC-20 Contract
 
