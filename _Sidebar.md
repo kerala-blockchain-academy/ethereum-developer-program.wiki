@@ -61,6 +61,8 @@
   - [Connecting MetaMask with Client](https://github.com/ananthanir/ethereum-developer-program/wiki/DApp-Development:-Client%E2%80%90side-Communication#connecting-metamask-with-client)
   - [Creating Form Component](https://github.com/ananthanir/ethereum-developer-program/wiki/DApp-Development:-Client%E2%80%90side-Communication#creating-form-component)
   - [Adding Smart Contract Interaction](https://github.com/ananthanir/ethereum-developer-program/wiki/DApp-Development:-Client%E2%80%90side-Communication#adding-smart-contract-interaction)
+- [Advanced DApp Concepts: Infura](https://github.com/ananthanir/ethereum-developer-program/wiki/Advanced-DApp-Concepts:-Infura)
+- [Advanced DApp Concepts: WalletConnect](https://github.com/ananthanir/ethereum-developer-program/wiki/Advanced-DApp-Concepts:-WalletConnect)
 - [Event‐driven Testing](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing:-Introduction)
   - [Why is Unit Testing important?](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing:-Introduction#why-is-unit-testing-important)
   - [Querying Events](https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing:-Solidity-Events#querying-events)
