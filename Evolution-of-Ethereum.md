@@ -29,6 +29,7 @@ However, Ethereum is not formally using this terminology, though the vision rema
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1801-Ethereum-Roadmap.svg" alt="Ethereum Roadmap" width="100%" height="100%">
+<p>Roadmap of future upgrades<p>
 </div>
 
 Each of these phases includes several individual upgrade proposals.
@@ -51,6 +52,7 @@ Ethereum Improvement Proposals (EIPs) outline standards for the Ethereum platfor
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1802_EIP.svg" alt="EIP" width="100%" height="100%">
+<p>Stages of an EIP<p>
 </div>
 
 Initially, a proposal enters as a draft, it is subjected to intense scrutiny, and revisions within the community. EIP moves through several stages like idea, draft, review, last call, final, stagnant, withdrawn, and living. Positive response from the community promotes the EIP to the 'Last Call' status, indicating community consensus. After a final review period, the successful EIP gets sealed for implementation and is marked as 'Final.' An EIP which remains inactive for a long period (currently set as 6 months) is said to be of stagnant status. The EIP authors may also withdraw a proposal. There are EIPs which are continuously active and never reach a final state- these are termed as living.
@@ -171,7 +173,7 @@ The attackers used a recursive call vulnerability, which allowed a user to withd
 
 It was a controversial decision. A part of the community disagreed with the decision, citing it is a violation of the decentralization principle and the blockchain must be immutable. Finally this hard fork paved the way for the creation of two independent blockchains called Ethereum, which returned the funds to investors, and Ethereum Classic preserved the original blockchain.
 
-## 2016 - Tangerine whistle
+## 2016 - Tangerine Whistle
 
 After the DAO hack, the network witnessed several Denial of Service (DoS) attacks- where the chain was flooded with empty transactions, causing problems for real ones and their inclusion in blocks. Tangerine Whistle was a small unplanned fork that included just one EIP,[ EIP-150](https://eips.ethereum.org/EIPS/eip-150). The proposal increased the cost of executing some opcodes, making an attack extremely expensive for attackers.
 
@@ -249,6 +251,7 @@ The Paris upgrade triggers the execution layer’s transition from proof-of-work
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1804_Merge-Difference.svg" alt="Merge Difference" width="100%" height="100%">
+<p>Merging proof-of-work Ethereum with Beacon chain<p>
 </div>
 
 The Beacon chain validators produce the blocks after the TTD, officially confirming the successful transition from Proof of Work to Proof of Stake. Since the merge happened, many fields related to proof of work consensus have retired. Some of the changes were:
