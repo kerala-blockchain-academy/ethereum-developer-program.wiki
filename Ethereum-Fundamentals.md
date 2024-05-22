@@ -31,6 +31,7 @@ The Ethereum Virtual Machine (EVM) is the runtime environment for smart contract
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/103_EVM-Architecture.svg" alt="EVM Architecture" width="50%" height="50%">
+<p>EVM Architecture<p>
 </div>
 
 The components within an EVM may belong to a volatile machine state, a persistent world state or a virtual ROM.  
