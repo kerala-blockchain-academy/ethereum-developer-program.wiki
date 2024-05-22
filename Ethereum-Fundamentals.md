@@ -90,6 +90,7 @@ Let us see how an ether transfer transaction is initiated and committed in Ether
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/104_Transaction-Flow.svg" alt="Transaction Flow" width="50%" height="50%">
+<p>Transaction Flow<p>
 </div>
 
 # Ethereum Account
@@ -123,6 +124,7 @@ Ethereum contracts live in virtual ROM inside the Ethereum Virtual Machine and e
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/105_Account-Types.svg" alt="Account Types" width="100%" height="100%">
+<p>Address generation of EOA and contract account<p>
 </div>
 
 In the case of externally owned accounts, the address is derived from the [public key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm), which is, in turn, derived from the [private key](https://en.wikipedia.org/wiki/Digital_Signature_Algorithm). The public key resembles a bank account number. Similarly, the private key corresponds to the secret PIN. The private key allows access to the account the same way a secret PIN does for the bank account. A private key is just a randomly picked 256-bit number. The public key is calculated from the private key using an irreversible function. EOA addresses are derived from the last 20 bytes of the Keccak-256 [hash](https://medium.com/@kbaiiitmk/hash-function-the-heart-of-blockchain-fa35e90e0bc1) of the public key. EOAs are also termed user accounts, as these are controlled by users who own the private key.
@@ -148,6 +150,7 @@ A basic Ethereum transaction has the following attributes.
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/106_Transaction-Structure.svg" alt="Transaction Structure" width="60%" height="60%">
+<p><Structure of a transaction<p>
 </div>
 
 * **nonce**:  Nonce in a transaction is a sequence number of transactions from an Ethereum account.
@@ -210,6 +213,7 @@ Validators are rewarded for honest behaviour and also penalized for dishonest be
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/108_Validator-Lifecycle.svg" alt="Validator Lifecycle" width="50%" height="50%">
+<p>Lifecycle of a validator<p>
 </div>
 
 ## Proof of Stake (PoS)
@@ -218,6 +222,7 @@ The validators are the participants in the proof of stake consensus. Under this 
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/107_Proof-Of-Stake.svg" alt="Proof Of Stake" width="100%" height="100%">
+<p>Working of proof of stake consensus in Ethereum<p>
 </div>
 
 During each slot, its block proposer will select a block to append to the existing chain, and the committee will vote to add this to the main chain. These votes are termed attestations and are weighted by the validator’s deposit. The validators broadcast their votes, and a block that gets a two-thirds majority of validator votes is accepted.
