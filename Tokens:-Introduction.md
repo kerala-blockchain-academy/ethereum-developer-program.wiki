@@ -50,7 +50,7 @@ Do you remember video games like Arcades and Casinos where we need to convert ou
 Crypto tokens are similar to cryptocurrencies except that they don’t have their own blockchain. Crypto tokens can be created on top of the Ethereum blockchain. To understand the functioning of DApps and Tokens, let’s take the example of an amusement park. Now, how do you get into an amusement park? Purchasing tickets is probably the only way to enter the premises. However, here, instead of fiat currency, one pays Ether to get the tickets to access the refreshments and exciting rides in the park. In this scenario, the amusement park is our DApp, and the ticket is our token.
 
 The smart contracts efficiently perform the storing and retrieving of information in a blockchain. Likewise, they are also responsible for the creation of tokens in the existing blockchain, precisely saying the token contracts.
-Now let's see what are the use cases for the token standards: ERC-20, ERC-721 and ER-1155.
+Now let's see what are the use cases for the token standards: ERC-20, ERC-721 and ERC-1155.
 
 The token standards provide functionalities like transferring tokens from one account to another, finding the current token balance of an account, identifying the owner of a specific token, and also the total supply of the token available on the network. Along with these basic functions, they also provide certain additional functionalities like approving token transfers by third-party accounts.
 
