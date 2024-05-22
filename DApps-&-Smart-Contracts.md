@@ -92,7 +92,7 @@ While a computer run program represents a set of instructions for a specific tas
 ### Benefits of Smart Contracts
 
 <div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/205_Smart-Contract-Benefits.svg" alt="Smart Contract Benefits" width="100%" height="100%">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/205_Smart-Contract-Benefits.svg" alt="Smart Contract Benefits" width="75%" height="75%">
 </div>
 
 # First Smart Contract
