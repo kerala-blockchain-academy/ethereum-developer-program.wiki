@@ -18,7 +18,7 @@ These three parts may not exist separately from each other. Oracles are classifi
 
 - **Data Source**: Depending on the external data source, oracles can be classified into _hardware_, _software_, and _human_. _Hardware_ oracles use specific devices like sensors and scanners to gather data. _Software_ oracles use programmed interfaces to collect data like schedules, price data and exchange rates. _Human_ oracles refer to the manual entry of data.
 
-- **Trust Model**: The number of nodes in the oracle network defines the trust model of an oracle. A centralised oracle may be depending on a single source, whereas a decentralised oracle gathers data from multiple sources and reaches a decision based on a consensus mechanism. Provable and Town Crier are centralised oracles. Chainlink is a decentralised oracle which acquired Town Crier.
+- **Trust Model**: The number of nodes in the oracle network defines the trust model of an oracle. A centralised oracle may be depending on a single source, whereas a decentralized oracle gathers data from multiple sources and reaches a decision based on a consensus mechanism. Provable and Town Crier are centralised oracles. Chainlink is a decentralized oracle which acquired Town Crier.
 
 - **Design Pattern**: Oracles can be designed in 3 main patters.
     - a _request-reply_ setup, where the smart contract initiates a request serviced by an off-chain element.
@@ -31,9 +31,9 @@ These three parts may not exist separately from each other. Oracles are classifi
 
 ### The Oracle Problem
 
-The consensus mechanism is responsible for the trustless data on the blockchain, which confirms their reliability. At the same time, Oracles skip the consensus mechanism and get the privilege of inserting arbitrary data on the blockchain. Since oracles operate separately from the blockchain, they do not guarantee the decentralisation, immutability and transparency of the blockchain environment.
+The consensus mechanism is responsible for the trustless data on the blockchain, which confirms their reliability. At the same time, Oracles skip the consensus mechanism and get the privilege of inserting arbitrary data on the blockchain. Since oracles operate separately from the blockchain, they do not guarantee the decentralization, immutability and transparency of the blockchain environment.
 
-Thus the inclusion of oracles may make blockchain adoption risky for specific real-world scenarios. The centralisation of oracles raises the Oracle Problem which brings the puzzle between efficiency and decentralisation when oracles fetch real-world events data from external data sources . As a solution Decentralised Oracle Network concept emerged. Chainlink is an example for this.
+Thus the inclusion of oracles may make blockchain adoption risky for specific real-world scenarios. The centralisation of oracles raises the Oracle Problem which brings the puzzle between efficiency and decentralization when oracles fetch real-world events data from external data sources . As a solution Decentralized Oracle Network concept emerged. Chainlink is an example for this.
 
 We can communicate with Oracle in two ways
 
@@ -227,7 +227,7 @@ Some popular sidechains are Polygon and Gnosis chain.
 
 ## L2 and Ethereum
 
-L2 options offer the advantage of smaller and faster networks alongside utilizing the security and decentralisation of Ethereum.
+L2 options offer the advantage of smaller and faster networks alongside utilizing the security and decentralization of Ethereum.
 L2 applications try to reduce the workload of the main network. It will perform the major computations to itself (off-chain) and occasionally communicate with the main chain. It uses the decentralized security features offered by L1 as a guarantee. So main chain will continue to serve decentralization, security and data availability, whereas the L2 protocol will handle scalability.
 State channels, Rollups, and Plasma chains are well-known L2 solutions.
 
@@ -310,7 +310,7 @@ In the case of non-interactive zero-knowledge proofs, the prover sends a single 
 
 ## Zero-Knowledge and Ethereum
 
-Privacy is a significant concern in the blockchain domain. As we try to include transparency and decentralisation by distributing the data, it is unsuitable for domains with strict privacy concerns. ZK-proofs can help overcome this problem.
+Privacy is a significant concern in the blockchain domain. As we try to include transparency and decentralization by distributing the data, it is unsuitable for domains with strict privacy concerns. ZK-proofs can help overcome this problem.
 
 Transactions in a public blockchain are recorded in an open ledger. Though users are pseudonymous, they may not be able to remain anonymous. Transparency is also required since all the nodes should verify the transactions. But using ZK-proofs, nodes may be able to verify transactions without getting access to the details of the sender/receiver, amount or token involved.
 
@@ -411,7 +411,7 @@ The world of finance is undergoing a profound transformation, driven by the emer
 
 ## What is DeFi?
 
-Decentralized Finance (DeFi) is an umbrella term for a wide range of financial applications built on top of public blockchains. Its fundamental goal is to disrupt traditional financial systems by removing intermediaries like banks and financial institutions. DeFi aims to create an open, transparent, and accessible financial ecosystem where anyone with an internet connection can participate.
+Decentralized Finance ([DeFi](https://kbaiiitmk.medium.com/decentralized-finance-in-three-minutes-abf22bb5c9)) is an umbrella term for a wide range of financial applications built on top of public blockchains. Its fundamental goal is to disrupt traditional financial systems by removing intermediaries like banks and financial institutions. DeFi aims to create an open, transparent, and accessible financial ecosystem where anyone with an internet connection can participate.
 
 ## Ethereum's Central Role
 
@@ -426,10 +426,10 @@ Ethereum has become the dominant foundation for DeFi for several compelling reas
 
 The DeFi movement is rapidly expanding, encompassing a broad spectrum of financial use cases. Some of the most prominent pillars include:
 
-- **Decentralized Exchanges (DEXs)**: Platforms like Uniswap, SushiSwap, and Curve Finance allow users to trade cryptocurrencies directly with each other without the need for a centralized exchange. This eliminates counterparty risks and empowers users to maintain full control of their assets.
-- **Lending and Borrowing Protocols**: Applications like Aave, Compound, and MakerDAO facilitate cryptocurrency lending and borrowing. Users can deposit their crypto assets to earn interest or access collateralized loans, unlocking liquidity within the crypto economy.
-- **Stablecoins**: These cryptocurrencies, often pegged to fiat currencies like the US dollar (e.g., Tether, USDC), play a vital role in DeFi by providing a measure of stability and a safe haven against the volatility inherent in crypto markets.
-- **Yield Farming and Liquidity Mining**: Users can earn rewards by providing liquidity to DeFi protocols or staking their tokens. These mechanisms incentivize participation and ensure the smooth operation of DeFi services.
+- **[Decentralized Exchanges](https://medium.com/blockchain-stories/decentralized-exchanges-a-path-of-peer-to-peer-trading-406337855451) (DEXs)**: Platforms like Uniswap, SushiSwap, and Curve Finance allow users to trade cryptocurrencies directly with each other without the need for a centralized exchange. This eliminates counterparty risks and empowers users to maintain full control of their assets.
+- **[Lending and Borrowing Protocols](https://medium.com/blockchain-stories/defi-lending-and-borrowing-272d1f2b87de)**: Applications like Aave, Compound, and MakerDAO facilitate cryptocurrency lending and borrowing. Users can deposit their crypto assets to earn interest or access collateralized loans, unlocking liquidity within the crypto economy.
+- **[Stablecoins](https://medium.com/@kbaiiitmk/unravelling-stablecoins-7153d3432df)**: These cryptocurrencies, often pegged to fiat currencies like the US dollar (e.g., Tether, USDC), play a vital role in DeFi by providing a measure of stability and a safe haven against the volatility inherent in crypto markets.
+- **Yield Farming and [Liquidity Mining](https://medium.com/blockchain-stories/liquidity-pools-the-locked-digital-pile-df5e0fd85105)**: Users can earn rewards by providing liquidity to DeFi protocols or staking their tokens. These mechanisms incentivize participation and ensure the smooth operation of DeFi services.
 
 ## Benefits of DeFi
 
