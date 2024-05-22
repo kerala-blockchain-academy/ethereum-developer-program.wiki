@@ -228,4 +228,6 @@ The validators are the participants in the proof of stake consensus. Under this 
 During each slot, its block proposer will select a block to append to the existing chain, and the committee will vote to add this to the main chain. These votes are termed attestations and are weighted by the validator’s deposit. The validators broadcast their votes, and a block that gets a two-thirds majority of validator votes is accepted.
 The majority is decided based on the weight of deposits rather than the number of validators. 2/3 rd majority refers to a set of validators whose total deposit size equals 2/3 of the total deposit size of that set of validators. The first block in an epoch is termed as a checkpoint. Only checkpoints can be [justified](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/) and [finalized](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/gasper/).
 
+The validator rewards in each epoch is calculated from a value called base reward. The base reward represents the average reward received by a validator per epoch. It is a dynamic value which depends on validator's effective balance and the number of active validators.
+
 </div>
