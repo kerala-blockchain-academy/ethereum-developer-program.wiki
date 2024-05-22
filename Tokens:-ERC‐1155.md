@@ -9,15 +9,15 @@ ERC-1155 was proposed as an Ethereum Improvement Proposal by Witek Radomski and 
 
 ```solidity
 function safeTransferFrom(address _from, address _to, uint256 _id, uint256 _value, bytes calldata _data) external;
-  
+
 function safeBatchTransferFrom(address _from, address _to, uint256[] calldata _ids, uint256[] calldata _values, bytes calldata _data) external;
-  
+
 function balanceOf(address _owner, uint256 _id) external view returns (uint256);
 
 function balanceOfBatch(address[] calldata _owners, uint256[] calldata _ids) external view returns (uint256[] memory);
-  
+
 function setApprovalForAll(address _operator, bool _approved) external;
-  
+
 function isApprovedForAll(address _owner, address _operator) external view returns (bool);
 ```
 
@@ -25,7 +25,7 @@ ERC- 1155 contract must implement all the functions present in the interface.
 
 #### `safeTransferFrom`
 
-This Function is used to safely transfer tokens with a particular ID from owner to recipient. 
+This Function is used to safely transfer tokens with a particular ID from owner to recipient.
 
 #### `safeBatchTransferFrom`
 
@@ -41,33 +41,33 @@ This function returns the balance of multiple account/token pairs
 
 #### `setApprovalForAll`
 
-This function is used to enable or disable approval for third party to manage tokens. 
+This function is used to enable or disable approval for third party to manage tokens.
 
 #### `isApprovedForAll`
 
-This function is used to know the approval status of  an operator. An operator is an address that has been authorized to manage tokens on behalf of an owner.
+This function is used to know the approval status of an operator. An operator is an address that has been authorized to manage tokens on behalf of an owner.
 
 #### Events on ERC-1155
 
 ```solidity
-event TransferSingle(address indexed operator, address indexed from, address indexed to, 
+event TransferSingle(address indexed operator, address indexed from, address indexed to,
                           uint256 id, uint256 value);
 
 event TransferBatch(address indexed operator,address indexed from,address indexed to,
                          uint256[] ids,uint256[] values);
-   
+
 event ApprovalForAll(address indexed account, address indexed operator, bool approved);
-   
+
 event URI(string value, uint256 indexed id);
 ```
 
-* `TransferSingle`: This event is emitted when value is transferred from the owner to recipient by an operator
+- `TransferSingle`: This event is emitted when value is transferred from the owner to recipient by an operator
 
-* `TransferBatch`: This event is emitted when a set of tokens gets transferred from owner to recipient by  an operator
+- `TransferBatch`: This event is emitted when a set of tokens gets transferred from owner to recipient by an operator
 
-* `ApprovalForAll`: This event is emitted when the owner allow/disallow an operator to manage the owner's tokens
+- `ApprovalForAll`: This event is emitted when the owner allow/disallow an operator to manage the owner's tokens
 
-* `URI`: This event is emitted when change happens on Metadata URI
+- `URI`: This event is emitted when change happens on Metadata URI
 
 # Contract
 
@@ -101,7 +101,7 @@ Here we will be importing 6 contracts
 
 7. [IERC1155Errors interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/interfaces/draft-IERC6093.sol)
 
-We can copy these contracts from the respective links, create files in the remix IDE and import them in our code.
+We can copy these contracts from the respective links, create files in the Remix IDE and import them in our code.
 
 ```solidity
 import {IERC1155} from "./IERC1155.sol";
@@ -112,6 +112,7 @@ import {IERC165, ERC165} from "../../utils/introspection/ERC165.sol";
 import {Arrays} from "../../utils/Arrays.sol";
 import {IERC1155Errors} from "../../interfaces/draft-IERC6093.sol";
 ```
+
 Here Arrays.sol library is used to perform some array-specific operations like sort, swap etc. Context.sol contract provides information about the current execution context, including the sender of the transaction and data through msg.sender and msg.data.
 
 Next, we can inherit our imported contracts in the ERC-1155 contract and we can define mappings and state variables used in this contract.
@@ -131,13 +132,14 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
     string private _uri;
 }
 ```
-The _balances mapping is used to track the number of tokens of a specific id, held by an address. The _operatorApprovals keeps track of operator approvals. 
+
+The \_balances mapping is used to track the number of tokens of a specific id, held by an address. The \_operatorApprovals keeps track of operator approvals.
 
 Next, we have a constructor for setting URI of a token.
 
 ```solidity
 constructor(string memory uri_) {
-    _setURI(uri_);    
+    _setURI(uri_);
 }
 ```
 
@@ -181,7 +183,7 @@ function balanceOf(address account, uint256 id) public view virtual returns (uin
 This function is used to get the balance of a set of tokens held by a set of addresses.
 
 ```solidity
-function balanceOfBatch(address[] memory accounts, uint256[] memory ids ) public view virtual { 
+function balanceOfBatch(address[] memory accounts, uint256[] memory ids ) public view virtual {
     returns (uint256[] memory) {
         if (accounts.length != ids.length) {
             revert ERC1155InvalidArrayLength(ids.length, accounts.length);
@@ -249,8 +251,7 @@ function safeBatchTransferFrom( address from, address to, uint256[] memory ids, 
 
 #### `_update`
 
-This function is used to transfer tokens from owner to recipient. The number of tokens is specified by 'values' input paramater. This will also mint new tokens, if the sender ('from' parameter) is the zero address and may burn new tokens, if the recipient ('to' parameter)is a zero address. The zero address (null address/zero account) refers to the Ethereum address 0x0000000000000000000000000000000000000000. The zero address usually denotes the absence of a valid Ethereum address.  
-
+This function is used to transfer tokens from owner to recipient. The number of tokens is specified by 'values' input paramater. This will also mint new tokens, if the sender ('from' parameter) is the zero address and may burn new tokens, if the recipient ('to' parameter)is a zero address. The zero address (null address/zero account) refers to the Ethereum address 0x0000000000000000000000000000000000000000. The zero address usually denotes the absence of a valid Ethereum address.
 
 ```solidity
 function _update(address from, address to, uint256[] memory ids, uint256[] memory values) internal virtual {
@@ -269,7 +270,7 @@ function _update(address from, address to, uint256[] memory ids, uint256[] memor
             }
             unchecked {
                 // Overflow not possible: value <= fromBalance
-                _balances[id][from] = fromBalance - value;                
+                _balances[id][from] = fromBalance - value;
             }
         }
 
@@ -292,7 +293,7 @@ function _update(address from, address to, uint256[] memory ids, uint256[] memor
 
 #### `_updateWithAcceptanceCheck`
 
-This function is similar to _update function. but includes an additional check on whether the contract receivers are aware of the ERC-1155 standard.
+This function is similar to \_update function. but includes an additional check on whether the contract receivers are aware of the ERC-1155 standard.
 
 ```solidity
 function _updateWithAcceptanceCheck(address from, address to, uint256[] memoryids, uint256[] memory values,bytes memory data ) internal virtual {
@@ -331,7 +332,7 @@ function _safeTransferFrom(address from, address to, uint256 id, uint256 value, 
 
 #### `_safeBatchTransferFrom`
 
-This function is just like the _safeTransferFrom function, here we can transfer a batch of tokens.
+This function is just like the \_safeTransferFrom function, here we can transfer a batch of tokens.
 
 ```solidity
 function _safeBatchTransferFrom( address from,  address to, uint256[] memory ids,
@@ -388,7 +389,7 @@ function _mintBatch(address to, uint256[] memory ids, uint256[] memory values, b
 
 #### `_burn`
 
-The _burn function is used if you want to remove a set of tokens of specific tokenId from circulation.
+The \_burn function is used if you want to remove a set of tokens of specific tokenId from circulation.
 
 ```solidity
 function _burn(address from, uint256 id, uint256 value) internal {
@@ -438,6 +439,7 @@ function _asSingletonArrays(uint256 element1, uint256 element2) private pure ret
     }
 }
 ```
+
 The complete contract is given below.
 
 ```solidity
@@ -463,12 +465,12 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
 
     mapping(address account => mapping(address operator => bool)) private _operatorApprovals;
 
-   
+
     constructor(string memory uri_) {
         _setURI(uri_);
     }
 
-    
+
     function supportsInterface(bytes4 interfaceId) public view virtual override(ERC165, IERC165) returns (bool) {
         return
             interfaceId == type(IERC1155).interfaceId ||
@@ -476,17 +478,17 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
             super.supportsInterface(interfaceId);
     }
 
-   
+
     function uri(uint256 /* id */) public view virtual returns (string memory) {
         return _uri;
     }
 
-   
+
     function balanceOf(address account, uint256 id) public view virtual returns (uint256) {
         return _balances[id][account];
     }
 
-   
+
     function balanceOfBatch(
         address[] memory accounts,
         uint256[] memory ids
@@ -504,17 +506,17 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         return batchBalances;
     }
 
-    
+
     function setApprovalForAll(address operator, bool approved) public virtual {
         _setApprovalForAll(_msgSender(), operator, approved);
     }
 
-    
+
     function isApprovedForAll(address account, address operator) public view virtual returns (bool) {
         return _operatorApprovals[account][operator];
     }
 
-   
+
     function safeTransferFrom(address from, address to, uint256 id, uint256 value, bytes memory data) public virtual {
         address sender = _msgSender();
         if (from != sender && !isApprovedForAll(from, sender)) {
@@ -523,7 +525,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         _safeTransferFrom(from, to, id, value, data);
     }
 
-    
+
     function safeBatchTransferFrom(
         address from,
         address to,
@@ -538,7 +540,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         _safeBatchTransferFrom(from, to, ids, values, data);
     }
 
-   
+
     function _update(address from, address to, uint256[] memory ids, uint256[] memory values) internal virtual {
         if (ids.length != values.length) {
             revert ERC1155InvalidArrayLength(ids.length, values.length);
@@ -575,7 +577,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         }
     }
 
-    
+
     function _updateWithAcceptanceCheck(
         address from,
         address to,
@@ -596,7 +598,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         }
     }
 
-   
+
     function _safeTransferFrom(address from, address to, uint256 id, uint256 value, bytes memory data) internal {
         if (to == address(0)) {
             revert ERC1155InvalidReceiver(address(0));
@@ -608,7 +610,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         _updateWithAcceptanceCheck(from, to, ids, values, data);
     }
 
-    
+
     function _safeBatchTransferFrom(
         address from,
         address to,
@@ -625,12 +627,12 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         _updateWithAcceptanceCheck(from, to, ids, values, data);
     }
 
-   
+
     function _setURI(string memory newuri) internal virtual {
         _uri = newuri;
     }
 
-  
+
     function _mint(address to, uint256 id, uint256 value, bytes memory data) internal {
         if (to == address(0)) {
             revert ERC1155InvalidReceiver(address(0));
@@ -639,7 +641,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         _updateWithAcceptanceCheck(address(0), to, ids, values, data);
     }
 
-   
+
     function _mintBatch(address to, uint256[] memory ids, uint256[] memory values, bytes memory data) internal {
         if (to == address(0)) {
             revert ERC1155InvalidReceiver(address(0));
@@ -655,7 +657,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         _updateWithAcceptanceCheck(from, address(0), ids, values, "");
     }
 
-    
+
     function _burnBatch(address from, uint256[] memory ids, uint256[] memory values) internal {
         if (from == address(0)) {
             revert ERC1155InvalidSender(address(0));
@@ -663,7 +665,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         _updateWithAcceptanceCheck(from, address(0), ids, values, "");
     }
 
-   
+
     function _setApprovalForAll(address owner, address operator, bool approved) internal virtual {
         if (operator == address(0)) {
             revert ERC1155InvalidOperator(address(0));
@@ -672,7 +674,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
         emit ApprovalForAll(owner, operator, approved);
     }
 
-    
+
     function _asSingletonArrays(
         uint256 element1,
         uint256 element2

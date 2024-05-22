@@ -10,9 +10,9 @@ Go to [Remix - Ethereum IDE](https://remix.ethereum.org/) and create a new file 
 
 From the discussion with the university, we have pointed out the key requirements, which are as follows:
 
-* Store each certificate details, including candidate name, course name, grade, and date of issue, and these details should be mapped against the certificate ID.
-* Only an authorized person (University) can store details regarding the certificate on the blockchain.
-* Retrieve the certificate's details using the certificate ID.
+- Store each certificate details, including candidate name, course name, grade, and date of issue, and these details should be mapped against the certificate ID.
+- Only an authorized person (University) can store details regarding the certificate on the blockchain.
+- Retrieve the certificate's details using the certificate ID.
 
 Now, let's define our contract. We will start by specifying the license, under which this program will be, let's use `MIT`.
 
@@ -67,11 +67,11 @@ function issue (
 
 The `issue` function adds the certificate data to the mapping, using the certificate ID as an index for each entry.
 
-Remember, we need an additional feature; only the University admin should be able to execute the issue function, so we need to restrict calls from accounts that are not the University's. From the discussion with the University, we know that the University has an account, and they will be deploying the contract from that particular account. So we can set this as the `admin` account, a.k.a. an authorized account. Let's define the `constructor` and store the deploying address to a state variable to do that. 
+Remember, we need an additional feature; only the University admin should be able to execute the issue function, so we need to restrict calls from accounts that are not the University's. From the discussion with the University, we know that the University has an account, and they will be deploying the contract from that particular account. So we can set this as the `admin` account, a.k.a. an authorized account. Let's define the `constructor` and store the deploying address to a state variable to do that.
 
 ```solidity
 constructor() {
-    admin = msg.sender;    
+    admin = msg.sender;
 }
 ```
 
@@ -91,27 +91,27 @@ We will add this `modifier` to the `issue` function. The entire source code for 
 pragma solidity 0.8.20;
 
 contract cert {
-    
+
   address admin;
-  
+
   constructor() {
-    admin = msg.sender;    
+    admin = msg.sender;
   }
-  
+
   modifier onlyAdmin {
       require(msg.sender == admin, "Access Denied");
       _;
   }
-  
+
   struct Certificate {
       string name;
       string course;
       string grade;
       string date;
   }
-  
+
   mapping (uint256 => Certificate) public Certificates;
-  
+
   function issue (
       uint256 _id,
       string memory _name,
@@ -159,10 +159,8 @@ This will start our development node with twenty pre-funded accounts each having
 
 Now open the Remix IDE.
 
-* Compile the contract.
-* Connect to the Hardhat node client using the '**Hardhat Provider**' in Remix IDE and deploy the contract.
-* Issue and retrieve certificates using the deployed instance.
-
-_**Note**: Details on how to use Remix can be found in the Remix IDE unit._
+- Compile the contract.
+- Connect to the Hardhat node client using the '**Hardhat Provider**' in Remix IDE and deploy the contract.
+- Issue and retrieve certificates using the deployed instance.
 
 </div>

@@ -133,7 +133,7 @@ Here we will be importing 8 solidity files.
 - [Strings.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Strings.sol)
 - [IERC165.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/introspection/IERC165.sol)
 
-We can copy these codes from the respective links, create local files in the remix IDE and import them in the code.
+We can copy these codes from the respective links, create local files in the Remix IDE and import them in the code.
 
 ```solidity
 import "./IERC721.sol";
