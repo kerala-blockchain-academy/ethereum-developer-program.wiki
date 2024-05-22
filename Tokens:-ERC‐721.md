@@ -118,7 +118,7 @@ interface ERC721Enumerable {
 }
 ```
 
-ERC721 Contract
+### ERC721 Contract
 
 Now let us take a look at the implementation of ERC-721 by OpenZeppelin. We are going to inherit multiple contracts in this contract. You can find out inherited contracts from [here](https://github.com/OpenZeppelin/openzeppelin-contracts/tree/master/contracts).
 
