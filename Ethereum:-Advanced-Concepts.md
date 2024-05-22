@@ -6,7 +6,9 @@ Blockchain creates an isolated system environment which is separated from the re
 
 Oracle is comprised of an entire system that collects off-chain data, verifies it, and transmits it to smart contracts on the blockchain. An oracle may consist of three elements.
 
-[image]
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-17/1701_Oracle.svg" alt="Oracle" width="100%" height="100%">
+</div>
 
 The data source can be a sensor (measuring temperature, humidity, etc.), a Web Application Programming Interface (which provides access to data recorded in other off-chain applications like stock markets and crypto exchanges), manual data entry, etc. They are considered trusted data sources. The oracle nodes (service) collect data from the data source, certify accuracy, and convey reliable data to the smart contract. It can be a node, a group of nodes or any trusted environment. A smart contract in the blockchain will have a code that governs the processing based on input data.
 
@@ -203,7 +205,9 @@ Imagine we have a sidechain: A minor blockchain running alongside the leading Et
 * Occasionally, the sidechain pushes a proof, which will be a comprehensive representation of a list of L2 transactions, onto the Ethereum chain. It can be a hash of headers of sidechain blocks, a[ Merkle proof](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9) and so on. Proofs are usually based on cryptographic algorithms. A simple example will be[ Merkle tree](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9). Other techniques include Zero-Knowledge proofs, polynomial commitments etc. This will be done using a smart contract deployed on the mainchain. Anytime the state of the sidechain can be confirmed by referring to the proof on Ethereum.
 * The users can transact on the sidechain without informing the main chain. If the users want to transfer the funds to the main chain, they use the bridge. Since chains are independent, assets are typically locked on one chain and minted(created) on another. They are burned(destroyed) and unlocked when they are transferred back.
 
-[image]
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-17/1702_Sidechain.svg" alt="Sidechain" width="100%" height="100%">
+</div>
 
 An off-chain process will facilitate all the interactions between sidechain and Ethereum. This process will act as an intermediary by interacting with smart contracts on both chains.
 
@@ -246,7 +250,9 @@ Assume we have a rollup. Rollup will maintain a state that records the addresses
 * The compressed set of transaction batch, previous state root and current state root will be sent to the smart contract.
 * The rollup contract on the L1 checks if the previous state root in the batch matches its current state root. It will update the state root to the new value if it is a match.
 
-[image]
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-17/1703_Rollups.svg" alt="Rollups" width="100%" height="100%">
+</div>
 
 ## Compression Techniques in Rollups
 
