@@ -4,45 +4,46 @@
 
 Blockchain creates an isolated system environment which is separated from the real world. Smart contracts can only passively receive the data into the chain but cannot actively obtain the data out of the chain. A large number of blockchain use cases are based on retrieving and storing real-time data: like location, temperature, price, quantity, quality etc. For this, we need specific services that can feed real-time data onto smart contracts. They are termed Oracles.
 
-Oracle is comprised of an entire system that collects off-chain data, verifies it, and transmits it to smart contracts on the blockchain. An oracle may consist of three elements.
+Oracle is comprised of an entire system that collects off-chain data, verifies it, and transmits it to smart contracts on the blockchain. An Oracle may consist of three elements.
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-17/1701_Oracle.svg" alt="Oracle" width="100%" height="100%">
-<p>Elements of a blockchain oracle<p>
+<p>Elements of a blockchain Oracle<p>
 </div>
 
-The data source can be a sensor (measuring temperature, humidity, etc.), a Web Application Programming Interface (which provides access to data recorded in other off-chain applications like stock markets and crypto exchanges), manual data entry, etc. They are considered trusted data sources. The oracle nodes (service) collect data from the data source, certify accuracy, and convey reliable data to the smart contract. It can be a node, a group of nodes or any trusted environment. A smart contract in the blockchain will have a code that governs the processing based on input data.
+The data source can be a sensor (measuring temperature, humidity, etc.), a Web Application Programming Interface (which provides access to data recorded in other off-chain applications like stock markets and crypto exchanges), manual data entry, etc. They are considered trusted data sources. The Oracle nodes (service) collect data from the data source, certify accuracy, and convey reliable data to the smart contract. It can be a node, a group of nodes or any trusted environment. A smart contract in the blockchain will have a code that governs the processing based on input data.
 
 These three parts may not exist separately from each other. Oracles are classified based on these entities and their tasks.
 
 ## Types of Oracles
 
-- **Data Source**: Depending on the external data source, oracles can be classified into _hardware_, _software_, and _human_. _Hardware_ oracles use specific devices like sensors and scanners to gather data. _Software_ oracles use programmed interfaces to collect data like schedules, price data and exchange rates. _Human_ oracles refer to the manual entry of data.
+- **Data Source**: Depending on the external data source, Oracles can be classified into _hardware_, _software_, and _human_. _Hardware_ Oracles use specific devices like sensors and scanners to gather data. _Software_ Oracles use programmed interfaces to collect data like schedules, price data and exchange rates. _Human_ Oracles refer to the manual entry of data.
 
-- **Trust Model**: The number of nodes in the oracle network defines the trust model of an oracle. A centralised oracle may be depending on a single source, whereas a decentralized oracle gathers data from multiple sources and reaches a decision based on a consensus mechanism. Provable and Town Crier are centralised oracles. Chainlink is a decentralized oracle which acquired Town Crier.
+- **Trust Model**: The number of nodes in the Oracle network defines the trust model of an Oracle. A centralised Oracle may be depending on a single source, whereas a decentralized Oracle gathers data from multiple sources and reaches a decision based on a consensus mechanism. Provable and Town Crier are centralised Oracles. Chainlink is a decentralized Oracle which acquired Town Crier.
 
 - **Design Pattern**: Oracles can be designed in 3 main patters.
     - a _request-reply_ setup, where the smart contract initiates a request serviced by an off-chain element.
-    - In a _publish-subscribe_ design pattern, an oracle keeps track of fluctuating data like market prices, temperature etc. Updated data will be broadcasted to its subscribers.
+    - In a _publish-subscribe_ design pattern, an Oracle keeps track of fluctuating data like market prices, temperature etc. Updated data will be broadcasted to its subscribers.
     - The _immediate-read_ pattern is helpful in quick response scenarios like academic certificates or dial codes.
 
-- **Interactions with external data sources**: Interactions can be classified as _inbound_ or _outbound_. _Inbound_ oracles feed data from external sources to the blockchain (like reading input data from a sensor and storing it in the blockchain). In contrast, _outbound_ oracles allow smart contracts to deliver data to the external world (like sending a notification once a blockchain payment is received).
+- **Interactions with external data sources**: Interactions can be classified as _inbound_ or _outbound_. _Inbound_ Oracles feed data from external sources to the blockchain (like reading input data from a sensor and storing it in the blockchain). In contrast, _outbound_ Oracles allow smart contracts to deliver data to the external world (like sending a notification once a blockchain payment is received).
 
 ## Oracle Implementation
 
 ### The Oracle Problem
 
-The consensus mechanism is responsible for the trustless data on the blockchain, which confirms their reliability. At the same time, Oracles skip the consensus mechanism and get the privilege of inserting arbitrary data on the blockchain. Since oracles operate separately from the blockchain, they do not guarantee the decentralization, immutability and transparency of the blockchain environment.
+The consensus mechanism is responsible for the trustless data on the blockchain, which confirms their reliability. At the same time, Oracles skip the consensus mechanism and get the privilege of inserting arbitrary data on the blockchain. Since Oracles operate separately from the blockchain, they do not guarantee the decentralization, immutability and transparency of the blockchain environment.
 
-Thus the inclusion of oracles may make blockchain adoption risky for specific real-world scenarios. The centralisation of oracles raises the Oracle Problem which brings the puzzle between efficiency and decentralization when oracles fetch real-world events data from external data sources . As a solution Decentralized Oracle Network concept emerged. Chainlink is an example for this.
+Thus the inclusion of Oracles may make blockchain adoption risky for specific real-world scenarios. The centralisation of Oracles raises the Oracle Problem which brings the puzzle between efficiency and decentralization when Oracles fetch real-world events data from external data sources . As a solution Decentralized Oracle Network concept emerged. Chainlink is an example for this.
 
 We can communicate with Oracle in two ways
 
 - Reference Data Method
-- Request-Receive Method
+- Request Receive Method
 
-First, we are going to familarize Reference Data Method. In this method, a smart contract present inside the blockchain will act as a reference point. This on-chain reference contract in blockchain, will get data updates from an off-chain oracle program. This program will collect information from an external API and populate the information into the on-chain reference contract.
+First, we are going to familarize Reference Data Method. In this method, a smart contract present inside the blockchain will act as a reference point. This on-chain reference contract in blockchain, will get data updates from a program running outside the blockchain (off-chain). This off-chain program will collect information from an external API and populate the information into the on-chain reference contract.
 
+Let us take a scenario in which a smart contract present needs to get real-time information regarding the price value of Ether in USD. The smart contract cannot directly interact with any API and hence it needs the help of Oracles. OracleV1 is the on-chain contract of Oracle. initOracle.js is the off-chain program.
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -58,7 +59,7 @@ contract OracleV1 {
 
 `OracleV1` is the on-chain contract. Here, this contract will act as a reference point for other contracts in the blockchain to get Ether price in real-time.
 
-Here `setEthPriceData` is the function used to update the Ether value in USD, which is stored as a state variable `ethPrice`. Here `ethPrice` is declared as `public`, so by default, it acts as a getter function.
+The `setEthPriceData` is the function used to update the Ether value in USD, which is stored as a state variable `ethPrice`. Since `ethPrice` is declared as `public` by default, it acts like a getter function.
 
 ```js
 import 'dotenv/config'
@@ -111,7 +112,8 @@ contract CallOracle {
 }
 ```
 
-Next, we are going to familiarise ourselves with the Request-Receive method. Here, there is also an on-chain contract and off-chain oracle program. However, the off-chain program will update the on-chain contract only upon getting a request from the on-chain contract. Here, from the on-chain contract, an event is emitted upon getting a request from any other contract, and the off-chain program continuously listens for the event. On getting a call, it will get the value using an API and populate the on-chain contract.
+
+Next, we are going to familiarise ourselves with the Request-Receive method. Here, there is also an on-chain contract and off-chain Oracle program. However, the off-chain program will update the on-chain contract only upon getting a request from the on-chain contract. Here, from the on-chain contract, an event is emitted upon getting a request from any other contract, and the off-chain program continuously listens for the event. On getting a call, it will get the value using an API and populate the on-chain contract.
 
 ```solidity
 // SPDX-License-Identifier: MIT
