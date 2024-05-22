@@ -101,7 +101,7 @@ Here we will be importing 6 contracts
 
 7. [IERC1155Errors interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/interfaces/draft-IERC6093.sol)
 
-We can copy these contracts from the respective links and create files in the remix IDE.
+We can copy these contracts from the respective links, create files in the remix IDE and import them in our code.
 
 ```solidity
 import {IERC1155} from "./IERC1155.sol";
@@ -131,8 +131,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
     string private _uri;
 }
 ```
-The _balances mapping is used to track the number of tokens of a specific id, hold by an address. The _operatorApprovals;
-The _operatorApprovals keeps track of operator approvals. 
+The _balances mapping is used to track the number of tokens of a specific id, held by an address. The _operatorApprovals keeps track of operator approvals. 
 
 Next, we have a constructor for setting URI of a token.
 
@@ -159,10 +158,10 @@ function supportsInterface(bytes4 interfaceId) public view virtual override(ERC1
 
 #### `uri`
 
-This function will return the uri of token with given id.
+This function will return the uri of token type with given id.
 
 ```solidity
-function uri(uint256 /* id */) public view virtual returns (string memory) {
+function uri(uint256 id) public view virtual returns (string memory) {
     return _uri;
 }
 ```
@@ -201,7 +200,7 @@ function balanceOfBatch(address[] memory accounts, uint256[] memory ids ) public
 
 #### `setApprovalforAll`
 
-This function sets who is authorized to use all your tokens. Such authorized entities are called operators.
+This function sets/resets permission for third parties to use caller's tokens. Such authorised third parties are called operators.
 
 ```solidity
 function setApprovalForAll(address operator, bool approved) public virtual {
@@ -212,7 +211,7 @@ function setApprovalForAll(address operator, bool approved) public virtual {
 
 #### `isApprovedForAll`
 
-This function checks whether that operator is under the specific owner. It returns a true/false value.
+This function checks whether a given operator is under the specific owner. It returns a true/false value.
 
 ```solidity
 function isApprovedForAll(address account, address operator) public view virtual returns (bool) {
@@ -235,7 +234,7 @@ function safeTransferFrom(address from, address to, uint256 id, uint256 value, b
 }
 ```
 
-Here we have two functions with similar names but with different arguments. The choice will depend on the parameters required.
+The safeBatchTransferFrom is similar to safeTransferFrom, except that it allows batch transfer.
 
 ```solidity
 function safeBatchTransferFrom( address from, address to, uint256[] memory ids, uint256[] memory values,  bytes memory data ) public virtual {
@@ -250,7 +249,8 @@ function safeBatchTransferFrom( address from, address to, uint256[] memory ids, 
 
 #### `_update`
 
-This function is used to transfer tokens from owner to recipient. This will also mint new tokens, if 'from' is the zero address. This will burn new tokens, if 'to' is a zero address.
+This function is used to transfer tokens from owner to recipient. The number of tokens is specified by 'values' input paramater. This will also mint new tokens, if the sender ('from' parameter) is the zero address and may burn new tokens, if the recipient ('to' parameter)is a zero address. The zero address (null address/zero account) refers to the Ethereum address 0x0000000000000000000000000000000000000000. The zero address usually denotes the absence of a valid Ethereum address.  
+
 
 ```solidity
 function _update(address from, address to, uint256[] memory ids, uint256[] memory values) internal virtual {
@@ -292,7 +292,7 @@ function _update(address from, address to, uint256[] memory ids, uint256[] memor
 
 #### `_updateWithAcceptanceCheck`
 
-This function is similar to  _update function. This function will do an additional check whether the contract receivers are aware of the ERC-1155 standard.
+This function is similar to _update function. but includes an additional check on whether the contract receivers are aware of the ERC-1155 standard.
 
 ```solidity
 function _updateWithAcceptanceCheck(address from, address to, uint256[] memoryids, uint256[] memory values,bytes memory data ) internal virtual {
@@ -313,9 +313,7 @@ function _updateWithAcceptanceCheck(address from, address to, uint256[] memoryid
 
 #### `_safeTransferFrom`
 
-This function safely transfers tokens from sender to receiver, it also checks those contract receivers are knowledgeable of the ERC1155 standard.
-
-Safely transfers tokenId token from "from" to "to", checking first that contract recipients are aware of the ERC1155 protocol to prevent tokens from being forever locked.
+This function safely transfers tokens from sender to receiver by performing some extra checks. It also checks whether the contract receivers are knowledgeable of the ERC1155 standard.
 
 ```solidity
 function _safeTransferFrom(address from, address to, uint256 id, uint256 value, bytes memory data) internal {
@@ -405,7 +403,7 @@ function _burn(address from, uint256 id, uint256 value) internal {
 
 #### `_burnBatch`
 
-This is a function to destroy a set of tokens of a given set of IDs.
+This is a function to remove a set of tokens with a given set of IDs.
 
 ```solidity
 function _burnBatch(address from, uint256[] memory ids, uint256[] memory values) internal {
@@ -419,7 +417,7 @@ function _burnBatch(address from, uint256[] memory ids, uint256[] memory values)
 
 #### `_asSingletonArrays`
 
-Used to create array and manage the array.
+Used to create array and manage the array. It is used in situations where a given variable needs to be represented as an array
 
 ```solidity
 function _asSingletonArrays(uint256 element1, uint256 element2) private pure returns (uint256[] memory array1, uint256[] memory array2) {
