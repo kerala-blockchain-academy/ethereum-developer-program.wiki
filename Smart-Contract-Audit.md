@@ -6,7 +6,7 @@ A smart contract audit involves a thorough analysis of the contract's source cod
 
 Smart contracts automate the fulfilment of agreements, with the terms of the contract directly encoded into lines of code. In the rapidly expanding world of decentralized finance (DeFi) and blockchain applications, smart contracts play a critical role.  However, given that these contracts often hold or manage significant value,  they must be rigorously checked to ensure their security and mitigate vulnerabilities. This is where smart contract audits come into play.
 
-The primary purpose of an audit is to identify any vulnerabilities that could be exploited by malicious actors. These vulnerabilities might include errors in the code's logic, susceptibility to reentrancy attacks, or unintended loopholes. Thorough audits also examine the contract's adherence to best practices and optimization potential to reduce inefficiencies.
+The primary purpose of an audit is to identify any vulnerabilities that could be exploited by malicious actors. These vulnerabilities might include errors in the code's logic or unintended loopholes. Thorough audits also examine the contract's adherence to best practices and optimization potential to reduce inefficiencies.
 
 # The Audit Process
 
