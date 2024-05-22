@@ -145,6 +145,7 @@ Let us check the summary of some major upgrades in Ethereum history in the order
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1803_Major-Upgrades.svg" alt="EIP" width="100%" height="100%">
+<p>Some major upgrades<p>
 </div>
 
 ## 2015 - Frontier
@@ -279,6 +280,7 @@ The inclusion of a new type of transaction allowing blob spaces has introduced s
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1805_Dencun.svg" alt="Dencun" width="100%" height="100%">
+<p>Updated block structure after Dencun upgrade<p>
 </div>
 
 Dencun upgrade introduced the below changes:
@@ -298,6 +300,7 @@ Dencun upgrade introduced the below changes:
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1806_4844.svg" alt="4844" width="100%" height="100%">
+<p> Example of blob-carrying transaction<p>
 </div>
 
 - [EIP-5656](https://eips.ethereum.org/EIPS/eip-5656)- MCOPY — A new Memory copying instruction. Currently copying data from one location to another in memory is done by MSTORE and MLOAD opcodes. MCOPY combines both functionalities, and it can efficiently handle copying between non-overlapping areas of memory and overlapping areas, as well as move memory backwards. It helps reduce the number of instructions for memory copy operations, thereby saving gas.
