@@ -42,7 +42,7 @@ There are two functions with same names, but with different arguments. These fun
 
 ### `transferFrom`
 
-It also transfers the ownership of an NFT from one address to another. Unlike the safeTransferFrom function, here, the caller is the one responsible for confirming that the receiver of the NFT is capable of receiving NFTs. If this is not ensured by the caller, there is a chance for the NFTs to get lost once the function execution is complete. 
+It also transfers the ownership of an NFT from one address to another. Unlike the safeTransferFrom function, here, the caller is the one responsible for confirming that the receiver of the NFT is capable of receiving NFTs. If this is not ensured by the caller, there is a chance for the NFTs to get lost once the function execution is complete.
 
 ### `approve`
 
@@ -70,11 +70,11 @@ event Approval(address indexed _owner, address indexed _approved, uint256 indexe
 event ApprovalForAll(address indexed _owner, address indexed _operator, bool _approved);
 ```
 
-* `Transfer`: This event is emitted whenever the ownership of any NFT is changed from one address to another.
+- `Transfer`: This event is emitted whenever the ownership of any NFT is changed from one address to another.
 
-* `Approval`: This event is emitted whenever an approved address for a particular NFT is updated or confirmed.
+- `Approval`: This event is emitted whenever an approved address for a particular NFT is updated or confirmed.
 
-* `ApprovalForAll`: This event is fired when an operator is allowed or prevented to use the NFTs of a particular owner.
+- `ApprovalForAll`: This event is fired when an operator is allowed or prevented to use the NFTs of a particular owner.
 
 # Contract
 
@@ -90,11 +90,11 @@ The `supportsInterface` function receives a single argument representing interfa
 
 We can use some additional interfaces to add more features to the ERC 721 token standard. Following are the optional interfaces.
 
-ERC721TokenReceiver:  A wallet-based application must implement this wallet interface. It will take up safe transfers.
+ERC721TokenReceiver: A wallet-based application must implement this wallet interface. It will take up safe transfers.
 
 ```solidity
 interface ERC721TokenReceiver {
-    function onERC721Received(address _operator, address _from, uint256 _tokenId, bytes _data) external returns(bytes4);    
+    function onERC721Received(address _operator, address _from, uint256 _tokenId, bytes _data) external returns(bytes4);
 }
 ```
 
@@ -124,14 +124,14 @@ Now let us take a look at the implementation of ERC-721 by OpenZeppelin. We are 
 
 Here we will be importing 8 solidity files.
 
-* [IERC721 Interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/IERC721.sol)
-* [ERC165 Interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/introspection/ERC165.sol)
-* [IERC721Receiver Interface](https://github.com/OpenZeppelin/openzeppelin-contracts/tree/master/contracts/token/ERC721)
-* [IERC721Metadata Interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/extensions/IERC721Metadata.sol)
-* [Address.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Address.sol)
-* [Context.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Context.sol)
-* [Strings.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Strings.sol)
-* [IERC165.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/introspection/IERC165.sol)
+- [IERC721 Interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/IERC721.sol)
+- [ERC165 Interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/introspection/ERC165.sol)
+- [IERC721Receiver Interface](https://github.com/OpenZeppelin/openzeppelin-contracts/tree/master/contracts/token/ERC721)
+- [IERC721Metadata Interface](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/extensions/IERC721Metadata.sol)
+- [Address.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Address.sol)
+- [Context.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Context.sol)
+- [Strings.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/Strings.sol)
+- [IERC165.sol](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/utils/introspection/IERC165.sol)
 
 We can copy these codes from the respective links, create local files in the remix IDE and import them in the code.
 
@@ -144,6 +144,7 @@ import "../../utils/Context.sol";
 import "../../utils/Strings.sol";
 import "../../utils/introspection/ERC165.sol";
 ```
+
 Here Address.sol is used for confirming whether an address is a contract or an externally owned account. Context.sol contract provides information about the current execution context, including the sender of the transaction and data through msg.sender and msg.data. If we need to perform any string operations in our contract, we can use Strings.sol library.
 Next, we can inherit our imported contracts to the ERC721 contract and we can define mappings and state variables used in this contract.
 
@@ -172,7 +173,7 @@ contract ERC721 is Context, ERC165, IERC721, IERC721Metadata {
 }
 ```
 
-The _owners mapping is created for retrieving the owner's address using token ID. Using _balances mapping, we can query token count using the owner's address. The _tokenApprovals mapping provides an approved address with respect to token ID. The _operatorApprovals is used by owners to provide a privilege to an account for operating tokens. This mapping is used for checking these operator privileges.
+The \_owners mapping is created for retrieving the owner's address using token ID. Using \_balances mapping, we can query token count using the owner's address. The \_tokenApprovals mapping provides an approved address with respect to token ID. The \_operatorApprovals is used by owners to provide a privilege to an account for operating tokens. This mapping is used for checking these operator privileges.
 
 Next, we have a constructor for setting token name and token symbol at the time of deployment.
 
@@ -199,23 +200,26 @@ function supportsInterface(bytes4 interfaceId) public view virtual override(ERC1
 
 ### `balanceOf`
 
-This function will take an address as an argument and return the uint256 value. ie, this function gives token balance with respect to the address we provide.
+This function will take an address as an argument and return the `uint256` value. ie, this function gives token balance with respect to the address we provide.
 
 ```solidity
 function balanceOf(address owner) public view virtual override returns (uint256) {
       require(owner != address(0), "ERC721: balance query for the zero address");
       return _balances[owner];
 }
+```
 
 ### `ownerOf`
 
 This function returns the owner of a given token.
 
+```solidity
 function ownerOf(uint256 tokenId) public view virtual override returns (address) {
       address owner = _owners[tokenId];
       require(owner != address(0), "ERC721: owner query for nonexistent token");
       return owner;
 }
+```
 
 ### `name`
 
@@ -259,6 +263,7 @@ This function is used for computing tokenURI. It is empty by default and can be 
 function _baseURI() internal view virtual returns (string memory) {
     return "";
 }
+```
 
 ### `approve`
 
@@ -444,7 +449,7 @@ function _approve(address to, uint256 tokenId) internal virtual {
 
 ### `_checkOnERC721Received`
 
-This is an internal function that checks if the recipient implements  IERC721receiver interface. This function ensures that the destination address can accept the ERC721 tokens.
+This is an internal function that checks if the recipient implements IERC721receiver interface. This function ensures that the destination address can accept the ERC721 tokens.
 
 ```solidity
 function _checkOnERC721Received(address from, address to, uint256 tokenId, bytes memory _data) private returns (bool) {
