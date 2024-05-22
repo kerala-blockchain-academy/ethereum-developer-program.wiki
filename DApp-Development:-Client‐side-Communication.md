@@ -213,7 +213,7 @@ const getCertificate = async () => {
     const signer = await provider.getSigner()
     const instance = new Contract(contractAddress, abi, signer)
 
-    const result = await instance.retrieve(queryID)
+    const result = await instance.Certificates(queryID)
     if (result) {
       setOutput(result)
     }
