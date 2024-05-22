@@ -38,19 +38,19 @@ The rollups are expected to post a commitment to their transaction data on-chain
 Let us understand using a super simplified example. Imagine you have a list of data, say 100 items, <D0, D1, D2, …D100> which can be plotted in a graph and represented by the curve below.
 
 <div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1808_Blob-Graph-1.png" alt="Blob Graph 1" width="100%" height="100%">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1808_Blob-Graph-1.png" alt="Blob Graph 1" width="50%" height="50%">
 </div>
 
 The commitment for this data will be a set of secret data points; let’s assume 4 data points <D12, D20, D78, D99>, which evaluates to the highlighted positions <P0, P1, P2, P3> in the curve. This commitment will be stored on the chain.
 
 <div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1809_Blob-Graph-2.png" alt="Blob Graph 2" width="100%" height="100%">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1809_Blob-Graph-2.png" alt="Blob Graph 2" width="50%" height="50%">
 </div>
 
 The prover now tries to fit the same curve over the blob data. To verify it, the prover will re-calculate the position of the data points in the commitment. If any blob data has been changed, the curve will be different, and consequently, the commitment data points may not fit in the altered graph.
 
 <div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1810_Blob-Graph-3.png" alt="Blob Graph 3" width="100%" height="100%">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1810_Blob-Graph-3.png" alt="Blob Graph 3" width="50%" height="50%">
 </div
 
 The illustration corresponds to a simplified explanation for a beginner-level reader. The actual proposed procedure for blob transaction processing uses cryptographic commitment technique called [KZG](https://ethereum.org/en/roadmap/danksharding/#what-is-kzg) scheme which is an alternative to Merkle proofs. The KZG fits a polynomial equation to the data. [The commitment evaluates the polynomial at some secret data points. A prover would fit the same polynomial over the data and evaluate it at the same values, checking that the result is the same](https://ethereum.org/en/roadmap/danksharding/#what-is-kzg).
@@ -83,8 +83,8 @@ Thus for a Verkle Tree with a certain number of transactions, say, T1, T2, T3 �
 
 To comprehend in a better way, consider Figure 2, here (T3,π3) means that transaction T3 exists in Commitment C1 and π3 is proof of this existence. Similarly (C1,π10) means that the Commitment C1 exists in the root Commitment C4 and π10 is proof of this existence.
 
-Vector commitments are cryptographic techniques which allow committing to an ordered sequence of k values (t1, t2 . . . ,tk ) in such a way that one can later reveal one or many values at a specific position and prove it consistent with the initial commitment (for e.g., prove that ti is the i-th committed value) values. A Merkle tree is also a vector commitment, with the property that opening the i-th value requires a specific number of hashes as proof (Merkle proof).
-The Ethereum team plans the use of [KZG polynomial commitment](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html) using [elliptic-curve cryptography](https://vitalik.ca/general/2017/01/14/exploring_ecp.html) scheme to replace the hash functions used in the Merkle tree.
+> Vector commitments are cryptographic techniques which allow committing to an ordered sequence of k values (t1, t2 . . . ,tk ) in such a way that one can later reveal one or many values at a specific position and prove it consistent with the initial commitment (for e.g., prove that ti is the i-th committed value) values. A Merkle tree is also a vector commitment, with the property that opening the i-th value requires a specific number of hashes as proof (Merkle proof).
+> The Ethereum team plans the use of [KZG polynomial commitment](https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html) using [elliptic-curve cryptography](https://vitalik.ca/general/2017/01/14/exploring_ecp.html) scheme to replace the hash functions used in the Merkle tree.
 
 Thus for a tree with billion data storage points, making Merkle proofs cumulatively would require about 1 kilobyte, but in a Verkle tree [the proof would be less than 150 bytes](https://vitalik.ca/general/2021/06/18/verkle.html). With the addition of nodes, the Merkle proof calculations continue to expand leading to an increase in the depth of the Merkle tree. On the contrary, the proof size in the Verkle tree remains constant and the depth of the tree is considerably reduced.
 
