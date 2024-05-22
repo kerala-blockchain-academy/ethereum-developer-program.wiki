@@ -37,12 +37,12 @@ Try to deploy the DerivedOne and check the interaction section in Remix IDE. We 
 pragma solidity ^0.8.20;
 
 contract BaseOne {
-   struct Book { 
+   struct Book {
         uint id;
         string title;
         string author;
    }
-   
+
    Book public book;
 
    function setBook() public {
@@ -64,12 +64,12 @@ We don't need to write all the code in a single file; instead, we can separately
 pragma solidity ^0.8.20;
 
 contract BaseOne {
-   struct Book { 
+   struct Book {
         uint id;
         string title;
         string author;
    }
-   
+
    Book public book;
 
    function setBook() public {
@@ -93,7 +93,7 @@ contract DerivedOne is BaseOne {
 
 Using the `import` keyword we can refer codes written in other Solidity files in our file by specifying the file name along with its path.
 
-The languages that allow multiple inheritance have to deal with some problems and one of them is called the [Diamond Problem](https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem). 
+The languages that allow multiple inheritance have to deal with some problems and one of them is called the [Diamond Problem](https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem).
 
 Solidity uses [C3 Linearization](https://en.wikipedia.org/wiki/C3_linearization), which is an algorithmic method primarily used to get the order in which methods should be inherited if multiple inheritance are implemented.
 
@@ -125,11 +125,11 @@ contract Test {
     function sum(uint a, uint b) public pure returns(uint) {
         return a + b;
     }
-    
+
     function sum(uint a, uint b, uint c) public pure returns(uint) {
         return a + b + c;
     }
-    
+
     function sum(uint a, uint b, uint c, uint d) public pure returns(uint) {
         return a + b + c + d;
     }
@@ -167,7 +167,7 @@ contract Test {
     }
 }
 
-contract A is Test { 
+contract A is Test {
     function calculate(uint a, uint b) public pure override returns(uint){
         return a * b;
     }
@@ -188,7 +188,7 @@ abstract contract Test {
     function calculate(uint a, uint b) public pure returns(uint){
         return a * b;
     }
-    
+
     function sum(uint a, uint b) public pure virtual returns(uint);
 }
 ```
@@ -205,7 +205,7 @@ abstract contract Test {
     function calculate(uint a, uint b) public pure returns(uint) {
         return a * b;
     }
-    
+
     function sum(uint a, uint b) public pure virtual returns(uint);
 }
 
@@ -230,7 +230,7 @@ If there is no constructor then the default one is used
 constructor() {}
 ```
 
-There will be only one constructor per contract, and the constructor's visibility will be public unless it is an abstract contract. 
+There will be only one constructor per contract, and the constructor's visibility will be public unless it is an abstract contract.
 
 A specific way of using constructor is to say the address of the one who deployed the contract, which can be accessed through the global variable `msg.sender`. It always returns the address of the caller entity.
 
@@ -277,7 +277,7 @@ pragma solidity ^0.8.20;
 // Base contracts just to make this compile
 contract B {
     uint x;
-    
+
     constructor(uint _x) {
         x = _x;
     }
@@ -285,7 +285,7 @@ contract B {
 contract C {
     uint a;
     uint b;
-    
+
     constructor(uint _a, uint _b) {
         a = _a;
         b = _b;
@@ -293,7 +293,7 @@ contract C {
 }
 contract D {
     uint y;
-    
+
     constructor(uint _y) {
         y = _y;
     }
@@ -322,16 +322,16 @@ pragma solidity ^0.8.20;
 
 contract Test {
     address public owner;
-    
+
     constructor() {
-        owner = msg.sender;    
+        owner = msg.sender;
     }
-    
+
     modifier isOwner() {
         require(msg.sender == owner, "Not owner");
         _;
     }
-    
+
     function changeOwner(address _owner)isOwner public {
         owner = _owner;
     }
@@ -342,10 +342,10 @@ contract Test {
 
 The `interface` is similar to an abstract contract in behaviour except that no function in them is defined, along with the following restrictions:
 
-* Can't inherit other contracts but can inherit other interfaces
-* All function declarations must have the external visibility
-* Can't declare a constructor and state variable
-* All functions in the interface are implicitly `virtual`; this means they can be overridden and do not need to be marked as virtual.
+- Can't inherit other contracts but can inherit other interfaces
+- All function declarations must have the external visibility
+- Can't declare a constructor and state variable
+- All functions in the interface are implicitly `virtual`; this means they can be overridden and do not need to be marked as virtual.
 
 The below example depicts how an interface is declared and used.
 
@@ -359,7 +359,7 @@ interface Test {
 }
 
 contract A is Test {
-    
+
     function calculate(uint a, uint b) public pure override returns(uint) {
         return a * b;
     }
@@ -375,18 +375,18 @@ A library is similar to a contract but is only deployed once to a specific addre
 
 ## Advantages of libraries
 
-* Usability: A library can be used by many contracts. If multiple contracts have to use common codes, the common logic can be coded and deployed as a library.
-* Economical: Deploying common code as a library saves gas costs by reducing the size of the contract.
-* Member Functions: Libraries can be added as member functions to Solidity types.
+- Usability: A library can be used by many contracts. If multiple contracts have to use common codes, the common logic can be coded and deployed as a library.
+- Economical: Deploying common code as a library saves gas costs by reducing the size of the contract.
+- Member Functions: Libraries can be added as member functions to Solidity types.
 
 ## Limitations
 
 Libraries in Solidity are considered stateless, so the following restrictions are applicable.
 
-* Can not have state variables
-* Can not hold or receive ether
-* Can not inherit nor be inherited
-* Can not be destroyed
+- Can not have state variables
+- Can not hold or receive ether
+- Can not inherit nor be inherited
+- Can not be destroyed
 
 Ideally, libraries are used to perform simple operations based on input and return the result, not to replace a contract. The interesting fact is that the same piece of code is reused throughout multiple contracts, which makes it more secure. Due to this fact that it will be scrutinized by all those developers.
 
@@ -404,7 +404,7 @@ library Lib {
 }
 
 contract LibraryTest {
-    
+
     using Lib for uint;
 
     function getPower(uint num1, uint num2) public pure returns (uint) {
@@ -447,7 +447,7 @@ contract Test {
 
 Events are a top-level EVM logging facility to which applications can subscribe and listen. They can be inherited by other contracts or interfaces. When an event is triggered, arguments can be stored in the transaction log, a special data structure in the blockchain. Events can be declared using the keyword event and triggered using the keyword emit.
 
-Syntax,  for declaring an event is:
+Syntax, for declaring an event is:
 
 ```solidity
 event <name>(<type> <variable_name>);
@@ -476,24 +476,24 @@ The events are usually used by the developer to indicate whether a state change 
 pragma solidity ^0.8.20;
 
 contract BookContract {
-   struct Book { 
+   struct Book {
         uint id;
         string title;
         string author;
    }
-   
+
    mapping(uint => Book) books;
    uint bookCont = 0;
 
     event BookAdded(uint bookId);
-    
+
    function addBook() public {
         books[bookCont] = Book(1001, 'Learn Blockchain Part 1', 'KBA');
         bookCont += 1;
-        
+
         emit bookAdded(1001);
    }
-   
+
    function getBookDetails() public view returns (uint, string memory, string memory) {
         return (books[1].id, books[1].title, books[1].author);
    }
@@ -518,21 +518,21 @@ pragma solidity ^0.8.20;
 
 contract Test {
     address public owner;
-    
+
     constructor() {
-        owner = msg.sender;    
+        owner = msg.sender;
     }
-    
+
     function checkIsOwner() public view returns(bool) {
         require(msg.sender == owner, "Not owner");
         return true;
     }
-    
+
     function isBalanceGreaterThanZero() public view returns(bool) {
         assert(address(this).balance > 0);
         return true;
     }
-    
+
     function checkIsOwnerAnother() public view returns(bool) {
         if(msg.sender == owner) {
             return true;
@@ -546,7 +546,7 @@ contract Test {
 
 # Delete & Self-Destruct
 
-## `delete` 
+## `delete`
 
 `delete` is used to reset a Solidity type to its default value. For example, if we reset an `int` type, the value will be set to `0`.
 
@@ -559,26 +559,26 @@ If we want to remove a contract in action from blockchain, the only way to do so
 pragma solidity ^0.8.20;
 
 contract Test {
-   struct Book { 
+   struct Book {
         uint id;
         string title;
         string author;
    }
-   
+
    mapping(uint => Book) books;
-    
+
    function addBook() payable public {
         books[1001] = Book(1001, 'Learn Blockchain Part 1', 'KBA');
    }
-   
+
    function getBookDetails() public view returns (uint, string memory, string memory) {
         return (books[1001].id, books[1001].title, books[1001].author);
    }
-   
+
    function deleteBookDetails() public {
        delete books[1001];
    }
-   
+
    function deleteContract() public {
        address payable addr = payable(msg.sender);
         selfdestruct(addr);
@@ -642,9 +642,9 @@ Now go ahead and try executing the contract to get a feel for the `contract` typ
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract ContractA { 
+contract ContractA {
     string public message = "Default Value";
-    
+
     function setMessage(string memory _message) public {
         message = _message;
     }
@@ -652,11 +652,11 @@ contract ContractA {
 
 contract ContractB {
     ContractA obj = ContractA(0x5Dfbf2e1b1473b8076298a845AA42D179c787B54);
-    
+
     function getMessageFromContractA() public returns(string memory) {
         return obj.message();
     }
-    
+
 }
 ```
 
@@ -672,9 +672,9 @@ Everything else will be the same as the above example, now go ahead and run it i
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract ContractA { 
+contract ContractA {
     string public message = "Default Value";
-    
+
     function setMessage(string memory _message) public {
         message = _message;
     }
@@ -682,11 +682,11 @@ contract ContractA {
 
 contract ContractB {
     ContractA obj = new ContractA();
-    
+
     function getMessageFromContractA() public returns(string memory) {
         return obj.message();
     }
-    
+
 }
 ```
 
