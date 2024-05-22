@@ -16,13 +16,17 @@ These three parts may not exist separately from each other. Oracles are classifi
 
 ## Types of Oracles
 
-* **Data Source**: Depending on the external data source, oracles can be classified into hardware, software, and human. Hardware oracles use specific devices like sensors and scanners to gather data. Software oracles use programmed interfaces to collect data like schedules, price data and exchange rates. Human oracles refer to the manual entry of data.
+* **Data Source**: Depending on the external data source, oracles can be classified into _hardware_, _software_, and _human_. _Hardware_ oracles use specific devices like sensors and scanners to gather data. _Software_ oracles use programmed interfaces to collect data like schedules, price data and exchange rates. _Human_ oracles refer to the manual entry of data.
 
 * **Trust Model**: The number of nodes in the oracle network defines the trust model of an oracle. A centralised oracle may be depending on a single source, whereas a decentralised oracle gathers data from multiple sources and reaches a decision based on a consensus mechanism. Provable and Town Crier are centralised oracles. Chainlink is a decentralised oracle which acquired Town Crier.
 
-* **Design Pattern**: Oracles can be designed in a request-reply setup, where the smart contract initiates a request serviced by an off-chain element. In a publish-subscribe design pattern, an oracle keeps track of fluctuating data like market prices, temperature etc. Updated data will be broadcasted to its subscribers. The immediate-read pattern is helpful in quick response scenarios like academic certificates or dial codes.
+* **Design Pattern**: Oracles can be designed in 3 main patters.
+* * a _request-reply_ setup, where the smart contract initiates a request serviced by an off-chain element. 
+* * In a _publish-subscribe_ design pattern, an oracle keeps track of fluctuating data like market prices, temperature etc. Updated data will be broadcasted to its subscribers. 
+* * The _immediate-read_ pattern is helpful in quick response scenarios like academic certificates or dial codes.
 
-* **Interactions with external data sources**: Interactions can be classified as inbound or outbound. Inbound oracles feed data from external sources to the blockchain (like reading input data from a sensor and storing it in the blockchain). In contrast, outbound oracles allow smart contracts to deliver data to the external world (like sending a notification once a blockchain payment is received).
+
+* **Interactions with external data sources**: Interactions can be classified as _inbound_ or _outbound_. _Inbound_ oracles feed data from external sources to the blockchain (like reading input data from a sensor and storing it in the blockchain). In contrast, _outbound_ oracles allow smart contracts to deliver data to the external world (like sending a notification once a blockchain payment is received).
 
 ## Oracle Implementation
 
@@ -30,7 +34,7 @@ These three parts may not exist separately from each other. Oracles are classifi
 
 The consensus mechanism is responsible for the trustless data on the blockchain, which confirms their reliability. At the same time, Oracles skip the consensus mechanism and get the privilege of inserting arbitrary data on the blockchain. Since oracles operate separately from the blockchain, they do not guarantee the decentralisation, immutability and transparency of the blockchain environment.
 
-Thus the inclusion of oracles may make blockchain adoption risky for specific real-world scenarios. The centralization of oracles raises the Oracle Problem which brings the puzzle between efficiency and decentralization when oracles fetch real-world events data from external data sources . As a solution Decentralized Oracle Network concept emerged. Chainlink is an example for this.
+Thus the inclusion of oracles may make blockchain adoption risky for specific real-world scenarios. The centralisation of oracles raises the Oracle Problem which brings the puzzle between efficiency and decentralisation when oracles fetch real-world events data from external data sources . As a solution Decentralised Oracle Network concept emerged. Chainlink is an example for this.
 
 We can communicate with Oracle in two ways
 
@@ -52,9 +56,9 @@ contract OracleV1 {
 }
 ```
 
-`OracleV1` is the on-chain contract. Here, this contract will act as a reference point for other contracts in the blockchain to get real-time ether status.
+`OracleV1` is the on-chain contract. Here, this contract will act as a reference point for other contracts in the blockchain to get Ether price in real-time.
 
-Here `setEthPriceData` is the function used to update the ether value in USD, which is stored as a state variable `ethPrice`. Here `ethPrice` is declared as `public`, so by default, it acts as a getter function.
+Here `setEthPriceData` is the function used to update the Ether value in USD, which is stored as a state variable `ethPrice`. Here `ethPrice` is declared as `public`, so by default, it acts as a getter function.
 
 ```js
 import "dotenv/config";
@@ -80,9 +84,9 @@ async function initOracle () {
 }
 ```
 
-'**initOracle.js**' is the offline program used to update the on-chain contract. This off-chain program will get the ether price data from  API.
+'**initOracle.js**' is the offline program used to update the on-chain contract. This off-chain program will get the Ether price data from  API.
 
-Here, at regular intervals (as specified on `timer`), the `initOracle` function will call the API, get the ether price, and store it in the `OracleV1` contract using the `setethPriceData` function.
+Here, at regular intervals (as specified on `timer`), the `initOracle` function will call the API, get the Ether price, and store it in the `OracleV1` contract using the `setethPriceData` function.
 
 So now the value is present on-chain, i.e., in the `OracleV1` contract. That means any other contract can get the value from the `OracleV1` contract.
 
@@ -126,7 +130,7 @@ contract OracleV2 {
 }
 ```
 
-`OracleV2` is the on-chain contract. Here, the ether price is stored in the state variable `priceData`, which was declared `public`. An event `PriceDataRequest` is declared, which emits when some other contract calls `requestPriceData()` function.
+`OracleV2` is the on-chain contract. Here, the Ether price is stored in the state variable `priceData`, which was declared `public`. An event `PriceDataRequest` is declared, which emits when some other contract calls `requestPriceData()` function.
 
 `updatePriceData()` function is used to set a new value to the priceData.
 
@@ -152,7 +156,7 @@ async function eventOracleV1() {
 }
 ```
 
-'**eventOracleV1.js**' is the off-chain program that interacts with `OracleV2` contract. `eventOracleV1()` is the function that updates the on-chain contract. This off-chain program will continuously listen for the  `PriceDataRequest` event emitted by the on-chain contract. Once it receives the call, it will get the ether price value through API and update it to the `OracleV2` contract using `updatePriceData()` function.
+'**eventOracleV1.js**' is the off-chain program that interacts with `OracleV2` contract. `eventOracleV1()` is the function that updates the on-chain contract. This off-chain program will continuously listen for the  `PriceDataRequest` event emitted by the on-chain contract. Once it receives the call, it will get the Ether price value through API and update it to the `OracleV2` contract using `updatePriceData()` function.
 
 Here, the interacting contract has to make a request to the on-chain contract and on getting the request the event will get emitted and the off-chain program will send the reply to on-chain contract.
 
@@ -179,13 +183,13 @@ contract CallOracle {
 }
 ```
 
-`CallOracle` is another contract that needs to get ether price data. For this, the contract has to make an object, `OracleV2Obj`, of the `OracleV2` contract with `OracleV2`'s contract address. With this object, the `CallOracle` contract can directly interact with the `OracleV2` contract. With this object, `CallOracle` can get the price data details using the `priceData()` function.
+`CallOracle` is another contract that needs to get Ether price data. For this, the contract has to make an object, `OracleV2Obj`, of the `OracleV2` contract with `OracleV2`'s contract address. With this object, the `CallOracle` contract can directly interact with the `OracleV2` contract. With this object, `CallOracle` can get the price data details using the `priceData()` function.
 
 # Layer 2
 
 Ethereum is currently home to thousands of DApps and smart contracts. This number could have been much more extensive. The main factor which prevents DApps from choosing Ethereum is its low scalability. Researchers in the domain have come up with various ideas to solve the scalability issue. Some straight suggestions are: changing the consensus mechanism, optimizing data storage in a block, sharding and alternatives to blockchain storage structures such as [DAG](https://kbaiiitmk.medium.com/directed-acyclic-graph-dag-based-distributed-ledgers-e2f42c39366) and so on. These solutions propose changes to the underlying blockchain infrastructure and protocols. They are termed **Layer 1** or **L1 solutions**. However, changing the fundamentals of a currently live blockchain platform is both challenging and risky. It may give rise to compatibility issues that may cause network forks.
 
-But in Ethereum, we do have the option to bring changes that do not affect the live blockchain layer. Ethereum has built a programmable base layer for deploying smart contracts and facilitating ether transfers. It also supports creating applications on top of this base layer, which can help improve the scalability. Such solutions are termed **Layer 2** or **L2**.
+But in Ethereum, we do have the option to bring changes that do not affect the live blockchain layer. Ethereum has built a programmable base layer for deploying smart contracts and facilitating Ether transfers. It also supports creating applications on top of this base layer, which can help improve the scalability. Such solutions are termed **Layer 2** or **L2**.
 
 L2 is a collective term used to denote those protocols which try to push the majority of activities “off-chain” and report to a smart contract on-chain (L1) with a summary of its off-chain activity. Since L1 is freed from intensive computations and storage requirements, it helps improve the scalability.
 
@@ -202,7 +206,7 @@ Imagine we have a sidechain: A minor blockchain running alongside the leading Et
 
 * Alice will transfer a part of her assets to the sidechain using a bridge. The bridge is a two-way peg component that allows the transfer of assets back and forth between blockchains. Just like how you transfer money from your bank account to wallet applications like Paytm, Mobikwik etc. But this may take longer.
 * Alice then initiates the transfer to Bob, Carol, David and Elsa on the sidechain. The nodes in the sidechain network process these transactions. Since it’s a shorter and faster chain, the transactions happen faster.
-* Occasionally, the sidechain pushes a proof, which will be a comprehensive representation of a list of L2 transactions, onto the Ethereum chain. It can be a hash of headers of sidechain blocks, a[ Merkle proof](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9) and so on. Proofs are usually based on cryptographic algorithms. A simple example will be[ Merkle tree](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9). Other techniques include Zero-Knowledge proofs, polynomial commitments etc. This will be done using a smart contract deployed on the mainchain. Anytime the state of the sidechain can be confirmed by referring to the proof on Ethereum.
+* Occasionally, the sidechain pushes a proof, which will be a comprehensive representation of a list of L2 transactions, onto the Ethereum chain. It can be a hash of headers of sidechain blocks, a [Merkle proof](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9) and so on. Proofs are usually based on cryptographic algorithms. A simple example will be[Merkle tree](https://medium.com/blockchain-stories/merkle-tree-a-beginners-guide-5c53a7defeb9). Other techniques include [Zero-Knowledge proofs](https://kbaiiitmk.medium.com/zero-knowledge-proofs-a-beginners-take-a11adfa3e085), polynomial commitments etc. This will be done using a smart contract deployed on the mainchain. Anytime the state of the sidechain can be confirmed by referring to the proof on Ethereum.
 * The users can transact on the sidechain without informing the main chain. If the users want to transfer the funds to the main chain, they use the bridge. Since chains are independent, assets are typically locked on one chain and minted(created) on another. They are burned(destroyed) and unlocked when they are transferred back.
 
 <div align="center">
@@ -220,13 +224,13 @@ Some popular sidechains are Polygon and Gnosis chain.
 
 ## L2 and Ethereum
 
-L2 options offer the advantage of smaller and faster networks alongside utilizing the security and decentralization of Ethereum.
+L2 options offer the advantage of smaller and faster networks alongside utilizing the security and decentralisation of Ethereum.
 L2 applications try to reduce the workload of the main network. It will perform the major computations to itself (off-chain) and occasionally communicate with the main chain. It uses the decentralized security features offered by L1 as a guarantee. So main chain will continue to serve decentralization, security and data availability, whereas the L2 protocol will handle scalability.
 State channels, Rollups, and Plasma chains are well-known L2 solutions.
 
 # Rollup
 
-Rollups offer a solution to perform transactions secured by blockchain at a lower cost. The basic idea strongly resembles the concept of[ shadow chains](https://blog.ethereum.org/2014/09/17/scalability-part-1-building-top) proposed by Vitalik Buterin in 2014.Rollup is an L2 scaling solution that extends the concept of sidechains. They help reduce the load of Ethereum by performing transaction executions on L2 (off-chain). Unlike the sidechain example which we discussed, rollups save certain data corresponding to each transaction on Ethereum. Rollups group transactions into batches, execute them off-chain and store some data related to each transaction on the main chain. 
+Rollups offer a solution to perform transactions secured by blockchain at a lower cost. The basic idea strongly resembles the concept of[ shadow chains](https://blog.ethereum.org/2014/09/17/scalability-part-1-building-top) proposed by Vitalik Buterin in 2014. Rollup is an L2 scaling solution that extends the concept of sidechains. They help reduce the load of Ethereum by performing transaction executions on L2 (off-chain). Unlike the sidechain example which we discussed, rollups save certain data corresponding to each transaction on Ethereum. Rollups group transactions into batches, execute them off-chain and store some data related to each transaction on the main chain. 
 Rollups execute transactions “off-chain” from the main network (L1), batch (“rollup”) these transactions into a single block, and then send that block to the L1 as a single transaction. In short, thousands of transactions can be processed off-chain and represented by submitting a single transaction to the main network. In this way, rollups can significantly increase the scalability and throughput of the underlying L1 blockchain.
 
 ## Rollup Vs Sidechain
@@ -241,7 +245,7 @@ In the Ethereum network, transactions from an account can only occur sequentiall
 
 Rollups offer a solution to reduce the overall time and price to carry out these transactions by exempting Ethereum from doing the execution. To understand this concept, let’s review what happens when a user submits a transaction.
 
-Ethereum maintains the state of the blockchain, which refers to the current balance held by each account (contract & user accounts), and current values assigned to the state variables in the contract. This data is represented using Merkle Patricia Tries, which are stored in Key-Value databases like LevelDB or CouchDB. A transaction is a request for state transition. When the transaction: Alice transfers 10 ETH to Bob is processed, Ethereum will check if Alice has enough amount to pay Bob, debits her account balance and credits Bob’s account. This will alter the data stored in the trie, which will generate a new root value.
+Ethereum maintains the state of the blockchain, which refers to the current balance held by each account (contract & user accounts), and current values assigned to the state variables in the contract. This data is represented using [Merkle Patricia Tries](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490), which are stored in Key-Value databases like LevelDB or CouchDB. A transaction is a request for state transition. When the transaction: Alice transfers 10 ETH to Bob is processed, Ethereum will check if Alice has enough amount to pay Bob, debits her account balance and credits Bob’s account. This will alter the data stored in the trie, which will generate a new root value.
 
 Assume we have a rollup. Rollup will maintain a state that records the addresses and account states being handled by them. The state of a rollup is stored on the L1 chain by a rollup smart contract.
 
@@ -261,7 +265,7 @@ Rollups try to replace data with computation wherever possible. They can reduce 
 
 ## Cost reduction in Rollups
 
-Batching multiple transactions together reduces overall transaction fees by spreading fixed costs over all transactions within a given batch. The L2 operators also apply some compression techniques to minimize the data posted to Ethereum. Rollups convey their state roots back to Ethereum using calldata for storage. After the recent Dencun upgrade, blobs in the consensus layer are another storage location that can be used for storing the proofs at a lower cost.
+Batching multiple transactions together reduces overall transaction fees by spreading fixed costs over all transactions within a given batch. The L2 operators also apply some compression techniques to minimize the data posted to Ethereum. Rollups convey their state roots back to Ethereum using calldata for storage. After the recent [Dencun upgrade](https://kbaiiitmk.medium.com/dencun-upgrade-goes-live-read-on-proto-danksharding-and-more-01b495ac8e32), [blobs](https://kbaiiitmk.medium.com/danksharding-the-next-leap-in-ethereums-scalability-journey-bdd147647c1f) in the consensus layer are another storage location that can be used for storing the proofs at a lower cost.
 
 ## Securing Rollup transactions
 
@@ -271,9 +275,9 @@ Though Ethereum is not executing the rollup transactions, Ethereum guarantees th
 
 Rollups are categorized based on the nature of the proof.
 
-**Optimistic rollups** such as[ Arbitrum](https://arbitrum.io/) and[ Optimism](https://www.optimism.io/) are based on fraud proofs. They follow an optimistic perspective and assume that transactions are valid unless someone challenges them. They post the updated state to Ethereum without posting any proof. Anyone can post a batch of transactions. To challenge it, one should execute the same transactions and submit a proof of incorrect computation called fraud-proof on the rollup smart contract. The contract will verify this. If incorrect computation is detected, that batch of transactions and subsequent batches will be reverted. The contract maintains a history of previous state root upgrades and the corresponding batch hashes. An incentive mechanism rewards the participating entities so that they are tempted to produce correct claims and challenge incorrect claims.
+**Optimistic rollups** such as[Arbitrum](https://arbitrum.io/) and[Optimism](https://www.optimism.io/) are based on fraud proofs. They follow an optimistic perspective and assume that transactions are valid unless someone challenges them. They post the updated state to Ethereum without posting any proof. Anyone can post a batch of transactions. To challenge it, one should execute the same transactions and submit a proof of incorrect computation called fraud-proof on the rollup smart contract. The contract will verify this. If incorrect computation is detected, that batch of transactions and subsequent batches will be reverted. The contract maintains a history of previous state root upgrades and the corresponding batch hashes. An incentive mechanism rewards the participating entities so that they are tempted to produce correct claims and challenge incorrect claims.
 
-**ZK-Rollups** (Zero-Knowledge) submits a validity proof along with every batch of transactions. The validity proof is a cryptographic proof which proves the new root has been computed correctly from the submitted batch of transactions. This proof is checked by the contract. ZK-proof represents the mathematical certainty that whatever is posted on L1 is valid and occurred on the rollup. If the proof evaluates to true, the transaction can be considered final.[ StarkWare](https://starkware.co/) and[ Zksync](https://zksync.io/) are working on ZK-rollups in Ethereum.
+**ZK-Rollups** ([Zero-Knowledge](https://kbaiiitmk.medium.com/zero-knowledge-proofs-a-beginners-take-a11adfa3e085)) submits a validity proof along with every batch of transactions. The validity proof is a cryptographic proof which proves the new root has been computed correctly from the submitted batch of transactions. This proof is checked by the contract. ZK-proof represents the mathematical certainty that whatever is posted on L1 is valid and occurred on the rollup. If the proof evaluates to true, the transaction can be considered final.[ StarkWare](https://starkware.co/) and[ Zksync](https://zksync.io/) are working on ZK-rollups in Ethereum.
 
 Optimistic rollups are less expensive and suitable for general-purpose computations.
 Generally optimistic rollups are EVM-compatible. However, they have limited throughput. Though the proof computation is technically challenging and costly, ZK-rollups offer better data compression and faster finality. This makes ZK-rollups fit for financial applications. EVM compatibility of ZK-rollups is an active research area.
@@ -284,7 +288,7 @@ The proofs ensure that even if the validators/operators of the rollup act wrongl
 
 [Zero-Knowledge proofs](https://kbaiiitmk.medium.com/zero-knowledge-proofs-a-beginners-take-a11adfa3e085) fully convince that a statement is true without yielding additional knowledge.
 
-> “A Zero-Knowledge protocol is a method by which one party (the prover) can prove to another party (the verifier) that a statement is true, without revealing any information apart from the fact that this specific statement is true” . [[Ref](http://users.cms.caltech.edu/~vidick/teaching/101_crypto/GMR85_ZeroKnowledge.pdf)]
+> “A Zero-Knowledge protocol is a method by which one party (the prover) can prove to another party (the verifier) that a statement is true, without revealing any information apart from the fact that this specific statement is true”. [[Ref](http://users.cms.caltech.edu/~vidick/teaching/101_crypto/GMR85_ZeroKnowledge.pdf)]
 
 Zero-Knowledge proofs must satisfy three properties:
 
