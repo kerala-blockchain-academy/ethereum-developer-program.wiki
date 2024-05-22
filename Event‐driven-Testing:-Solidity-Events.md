@@ -89,47 +89,47 @@ Now that our contract is set up and deployed, we can start listening to events r
 To retrieve a smart contract's past events, we can use a method named `getLogs` from the `ethers`. We can call this method directly from the `provider` object. Copy and paste the code below into '**events.js**'.
 
 ```js
-import { Router } from "express";
-import { id, Interface, JsonRpcProvider } from "ethers";
-import details from "../lib/deployed_addresses.json" assert { type: "json" };
-import Cert from "../lib/Cert.json" assert { type: "json" };
-const router = Router();
+import { Router } from 'express'
+import { id, Interface, JsonRpcProvider } from 'ethers'
+import details from '../lib/deployed_addresses.json' assert { type: 'json' }
+import Cert from '../lib/Cert.json' assert { type: 'json' }
+const router = Router()
 
-const provider = new JsonRpcProvider("http://127.0.0.1:8545");
-const eventTopic = id("Issued(string,uint256,string)");
-const iface = new Interface(Cert.abi);
+const provider = new JsonRpcProvider('http://127.0.0.1:8545')
+const eventTopic = id('Issued(string,uint256,string)')
+const iface = new Interface(Cert.abi)
 
-router.get("/", async (req, res) => {
-    let eventlogs = [];
+router.get('/', async (req, res) => {
+  let eventlogs = []
 
-    BigInt.prototype.toJSON = function () {
-        return this.toString();
-    };
+  BigInt.prototype.toJSON = function () {
+    return this.toString()
+  }
 
-    await provider
-        .getLogs({
-            fromBlock: "earliest",
-            toBlock: "latest",
-            address: details["CertModule#Cert"],
-            topics: [eventTopic],
-        })
-        .then((logs) => {
-            logs.forEach((log) => {
-                eventlogs.push(iface.parseLog(log));
-            });
-        });
+  await provider
+    .getLogs({
+      fromBlock: 'earliest',
+      toBlock: 'latest',
+      address: details['CertModule#Cert'],
+      topics: [eventTopic],
+    })
+    .then((logs) => {
+      logs.forEach((log) => {
+        eventlogs.push(iface.parseLog(log))
+      })
+    })
 
-    res.json(eventlogs);
-});
+  res.json(eventlogs)
+})
 
-export default router;
+export default router
 ```
 
 Edit the '**app.js**' file to configure the new handler.
 
 ```js
-import eventsRouter from "./routes/events.js";
-app.use("/events", eventsRouter);
+import eventsRouter from './routes/events.js'
+app.use('/events', eventsRouter)
 ```
 
 Let's explain the code.
@@ -137,35 +137,35 @@ Let's explain the code.
 First, we create a new provider object using `JsonRpcProvider` class.
 
 ```js
-const provider = new JsonRpcProvider("http://127.0.0.1:8545");
+const provider = new JsonRpcProvider('http://127.0.0.1:8545')
 ```
 
 To query an event, we need to convert the event definition to a hex value and use it as a '**topic**' for the query. For the conversion, we can use a function `id` from Ethers, which is used to compute a 32-byte identifier.
 
 ```js
-const eventTopic = id("Issued(string,uint256,string)");
+const eventTopic = id('Issued(string,uint256,string)')
 ```
 
 Now, we need the `abi` to create an interface for parsing the logs to a readable format.
 
 ```js
-const iface = new Interface(Cert.abi);
+const iface = new Interface(Cert.abi)
 ```
 
 Afterwards, we define our route handler. Let's take a look at the different parameters.
 
-* `fromBlock` & `toBlock` - These are used to specify the query range of the event, the starting block, and the ending blocks, respectively. The input can be the block number or one of the following:
-* `earliest` - The very first block
-* `latest` - The very last block
-* `address` - Contract address.
-* `topics` - Think of topics as searchable tags for your event logs, allowing you to pinpoint relevant events without sifting through all event data.
+- `fromBlock` & `toBlock` - These are used to specify the query range of the event, the starting block, and the ending blocks, respectively. The input can be the block number or one of the following:
+- `earliest` - The very first block
+- `latest` - The very last block
+- `address` - Contract address.
+- `topics` - Think of topics as searchable tags for your event logs, allowing you to pinpoint relevant events without sifting through all event data.
 
 Event logs have variables of type `BigInt`. At the moment, we cannot JSON serialize these variables. So, we add this tweak to convert all BigInt values to strings and send them through JSON.
 
 ```js
 BigInt.prototype.toJSON = function () {
-  return this.toString();
-};
+  return this.toString()
+}
 ```
 
 For the `getLogs` function, we must pass in the range of the blocks we're querying. Here, we are simply querying from the first block to the latest. However, we can limit the range as we want. Then, we pass the contract address and topic. As you see, the property `topics` accepts an array. We will further utilize this later.
@@ -173,14 +173,20 @@ For the `getLogs` function, we must pass in the range of the blocks we're queryi
 Finally, we parse the returned `logs` in a `then` block using the `interface` and push it to an array we defined above. Then, we send the array as the response.
 
 ```js
-await provider.getLogs({ fromBlock: 0, toBlock: "latest", address: details["CertModule#Cert"], topics: [eventTopic], })
-.then((logs) => {
-  logs.forEach((log) => {
-    eventlogs.push(iface.parseLog(log));
-  });
-});
+await provider
+  .getLogs({
+    fromBlock: 0,
+    toBlock: 'latest',
+    address: details['CertModule#Cert'],
+    topics: [eventTopic],
+  })
+  .then((logs) => {
+    logs.forEach((log) => {
+      eventlogs.push(iface.parseLog(log))
+    })
+  })
 
-res.json(eventlogs);
+res.json(eventlogs)
 ```
 
 Start/restart the server. Use cURL/Postman to send a 'GET' request to '/events' route.
@@ -188,6 +194,9 @@ Start/restart the server. Use cURL/Postman to send a 'GET' request to '/events' 
 ```sh
 curl http://127.0.0.1:8080/events
 ```
+
+This will return an array of `Issued` events occured from `fromBlock` to `toBlock`.
+
 # Querying Specific Events
 
 Let's customize our event querying a little bit more. First, add `indexed` modifier to the `course` in the `event` definition. This will store the parameter as a `topic`.
@@ -199,24 +208,24 @@ event Issued(string indexed course, uint256 id, string grade);
 We need to update our logic from the previous chapter to incorporate the new change. First, we must convert the desired course to hex format to use it as a topic.
 
 ```js
-const courseTopic = id("Ethereum Developer Program");
+const courseTopic = id('Ethereum Developer Program')
 ```
 
 Then add `courseTopic` to `topics` array inside `getLogs` as argument along the event topic.
 
 ```js
 await provider
-    .getLogs({
-        fromBlock: "earliest",
-        toBlock: "latest",
-        address: details["CertModule#Cert"],
-        topics: [eventTopic, courseTopic],
+  .getLogs({
+    fromBlock: 'earliest',
+    toBlock: 'latest',
+    address: details['CertModule#Cert'],
+    topics: [eventTopic, courseTopic],
+  })
+  .then((logs) => {
+    logs.forEach((log) => {
+      eventlogs.push(iface.parseLog(log))
     })
-    .then((logs) => {
-        logs.forEach((log) => {
-            eventlogs.push(iface.parseLog(log));
-        });
-    });
+  })
 ```
 
 Now, instead of querying all `Issued` events from the contract, we can narrow it down to specific courses.
@@ -228,30 +237,30 @@ We must establish a **WebSocket** connection with the blockchain to query the ev
 So instead of importing `JsonRpcProvider`, we need `WebSocketProvider` from `ethers`. Create a new file, '**event-listener.js**', and let's update it further.
 
 ```js
-const wsprovider = new WebSocketProvider("ws://127.0.0.1:8545");
+const wsprovider = new WebSocketProvider('ws://127.0.0.1:8545')
 ```
 
 Create a `wallet` from the provider and a contract instance.
 
 ```js
-const wallet = new Wallet("<your-private-key>", wsprovider);
-const instance = new Contract(contractAddress, abi, wallet);
+const wallet = new Wallet('<your-private-key>', wsprovider)
+const instance = new Contract(contractAddress, abi, wallet)
 ```
 
 Finally, we write a self-executing anonymous function that listens to the contract instance for our event `Issued` and logs the events in the console whenever it occurs.
 
 ```js
-(() => {
-  console.log("Listening for Issue Events...");
-  instance.on("Issued", (course, id, grade, event) => {
-         console.log("**** EVENT OCCURRED ****");
-         console.log("course:", course);
-         console.log("id:", id);
-         console.log("grade:", grade);
-         console.log("event:", event);
-         console.log("************************");
-    });
-})();
+;(() => {
+  console.log('Listening for Issue Events...')
+  instance.on('Issued', (course, id, grade, event) => {
+    console.log('**** EVENT OCCURRED ****')
+    console.log('course:', course)
+    console.log('id:', id)
+    console.log('grade:', grade)
+    console.log('event:', event)
+    console.log('************************')
+  })
+})()
 ```
 
 We can listen to events concurrently using the `on` function on the contract instance. The function accepts the event's name as its first argument, followed by the arguments of the `event` and the entire `event` itself. We can use `console.log` to view all these values.
@@ -261,5 +270,7 @@ Execute the file using Node.js.
 ```sh
 node ./event-listener.js
 ```
+
+The terminal will constantly listen for `Issued` events from the smart contract. Whenever a event occurs, it will be logged on to the console.
 
 </div>
