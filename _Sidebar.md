@@ -109,3 +109,4 @@
   - [Ethereum Improvement Proposals (EIP)](https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum#ethereum-improvement-proposals-eip)
   - [Some Major EIPs](https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum#some-major-eips)
   - [Some Major Upgrades](https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum#some-major-upgrades)
+- [Conclusion](https://github.com/ananthanir/ethereum-developer-program/wiki/Conclusion)
