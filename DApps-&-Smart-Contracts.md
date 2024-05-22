@@ -16,6 +16,7 @@ In a DApp, the control and responsibilities get distributed and shared among the
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/202_DApp-Stack.svg" alt="DApp Stack" width="50%" height="50%">
+<p>DApp technical stack<p>
 </div>
 
 This stack is a minimal representation based on some popular tools used for DApp development.
@@ -54,6 +55,7 @@ The business logic for DApps is embedded in a self-executing program called a sm
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/203_Smart-Contract.svg" alt="Smart Contract" width="100%" height="100%">
+<p>Smart contract execution<p>
 </div>
 
 The smart contracts are simple and expressive. But, they possess some flaws. Smart contracts can get out of hand sometimes. Any bug in the smart contract can lead to the failure or collapse of the DApp.
@@ -77,6 +79,7 @@ Consider a house ownership transfer. Imagine Bob wants to sell his house for a c
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/204_Smart-Contract-Scenario.svg" alt="Smart Contract Scenario" width="100%" height="100%">
+<p>House ownership transfer in physical world<p>
 </div>
 
 ### Enter smart contract
@@ -93,6 +96,7 @@ While a computer run program represents a set of instructions for a specific tas
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/205_Smart-Contract-Benefits.svg" alt="Smart Contract Benefits" width="75%" height="75%">
+<p>Benefits of smart contract<p>
 </div>
 
 # First Smart Contract
