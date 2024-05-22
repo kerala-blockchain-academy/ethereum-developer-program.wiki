@@ -4,9 +4,11 @@ In traditional applications, we often use logs to catch and depict what’s happ
 
 An **event** is an inheritable part of a smart contract. It stores the arguments passed in transaction logs during event emission. These transaction logs are stored on the blockchain and are accessible with the contract's address until the contract is present on the blockchain. Generated events are not accessible from within contracts.
 
+Let us see how we can use Ethers to listen to our contract events.
+
 # Querying Events
 
-Let us see how we can use Ethers to listen to our contract events. Here, we will use the previous Dapp to generate certificates on the blockchain. Let us go through the steps to get the overall idea for this exercise:
+Here, we will use the previous Dapp to generate certificates on the blockchain. Let us go through the steps to get the overall idea for this exercise:
 
 1. Add an Event to the Contract.
 2. Querying Past Events.
@@ -186,7 +188,6 @@ Start/restart the server. Use cURL/Postman to send a 'GET' request to '/events' 
 ```sh
 curl http://127.0.0.1:8080/events
 ```
-
 # Querying Specific Events
 
 Let's customize our event querying a little bit more. First, add `indexed` modifier to the `course` in the `event` definition. This will store the parameter as a `topic`.
