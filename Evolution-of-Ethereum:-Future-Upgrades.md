@@ -25,7 +25,9 @@ The danksharding refers to an updated sharding design proposed by a researcher, 
 
 _Proto-Danksharding_ says that the rollup data can be stored in blobs, and these blobs can be stored in the beacon nodes (consensus layer). Though they can be larger, they are relatively cheap to transact with as the consensus layer holds them rather than Ethereum’s computationally expensive execution layer. The data stored in the blob is needed for verifying the transaction execution by rollup. But it is not required to be available forever. So it will be automatically deleted after a specific period (1 to 3 months). The blob data is not accessible by EVM. This makes it cheaper.
 
-[image]
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1807_Blob.png" alt="Blob" width="100%" height="100%">
+</div>
 
 The blob storage cost is measured using a separate metering mechanism called data gas; 1 byte = 1 data gas. Each data gas will be priced using a specific pricing logic.
 
@@ -35,15 +37,21 @@ The rollups are expected to post a commitment to their transaction data on-chain
 
 Let us understand using a super simplified example. Imagine you have a list of data, say 100 items, <D0, D1, D2, …D100> which can be plotted in a graph and represented by the curve below.
 
-[image]
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1808_Blob-Graph-1.png" alt="Blob Graph 1" width="100%" height="100%">
+</div>
 
 The commitment for this data will be a set of secret data points; let’s assume 4 data points <D12, D20, D78, D99>, which evaluates to the highlighted positions <P0, P1, P2, P3> in the curve. This commitment will be stored on the chain.
 
-[image]
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1809_Blob-Graph-2.png" alt="Blob Graph 2" width="100%" height="100%">
+</div>
 
 The prover now tries to fit the same curve over the blob data. To verify it, the prover will re-calculate the position of the data points in the commitment. If any blob data has been changed, the curve will be different, and consequently, the commitment data points may not fit in the altered graph.
 
-[image]
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1810_Blob-Graph-3.png" alt="Blob Graph 3" width="100%" height="100%">
+</div
 
 The illustration corresponds to a simplified explanation for a beginner-level reader. The actual proposed procedure for blob transaction processing uses cryptographic commitment technique called [KZG](https://ethereum.org/en/roadmap/danksharding/#what-is-kzg) scheme which is an alternative to Merkle proofs. The KZG fits a polynomial equation to the data. [The commitment evaluates the polynomial at some secret data points. A prover would fit the same polynomial over the data and evaluate it at the same values, checking that the result is the same](https://ethereum.org/en/roadmap/danksharding/#what-is-kzg).
 
