@@ -48,8 +48,8 @@ Six Key Functions (Mandatory)
 
 Events
 
-* **Approval** The Approval event is triggered whenever the approve() function is invoked.
-* **Transfer** The Transfer event is triggered when the actual token transfer has occurred.
+* **Approval** -The Approval event is triggered whenever the approve() function is invoked.
+* **Transfer** -The Transfer event is triggered when the actual token transfer has occurred.
 
 Optional Functions
 
