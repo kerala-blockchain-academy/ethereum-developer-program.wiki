@@ -34,7 +34,7 @@ This function is used to find the number of tokens that a given address owns.
 
 ### `ownerOf`
 
-This function returns the address of the owner of a token. Because each ERC721 token is non-fungible and, therefore, unique, it’s referenced on the blockchain via a unique ID. We can determine the owner of a token using its ID.
+This function returns the address of the owner of a token. Because each ERC-721 token is non-fungible and, therefore, unique, it’s referenced on the blockchain via a unique ID. We can determine the owner of a token using its ID.
 
 ### `safeTransferFrom`
 
@@ -184,7 +184,7 @@ constructor (string memory name_, string memory symbol_) {
 }
 ```
 
-Now, let us go through the functions used in the ERC721 contract implementation.
+Now, let us go through the functions used in the ERC-721 contract implementation.
 
 ### `supportsInterface`
 
@@ -327,7 +327,7 @@ function transferFrom(address from, address to, uint256 tokenId) public virtual 
 
 ### `safeTransferFrom`
 
-This function is similar to transferFrom function, except that they check whether the receiver is a valid ERC721 receiver contract.
+This function is similar to transferFrom function, except that they check whether the receiver is a valid ERC-721 receiver contract.
 
 ```solidity
 function safeTransferFrom(address from, address to, uint256 tokenId) public virtual override {
@@ -346,7 +346,7 @@ function safeTransferFrom(address from, address to, uint256 tokenId, bytes memor
 
 ### `_safeTransfer`
 
-This function safely transfers tokens from sender to receiver and confirms that the contract receivers are aware of the ERC721 standard.
+This function safely transfers tokens from sender to receiver and confirms that the contract receivers are aware of the ERC-721 standard.
 
 ```solidity
 function _safeTransfer(address from, address to, uint256 tokenId, bytes memory _data) internal virtual {
@@ -449,7 +449,7 @@ function _approve(address to, uint256 tokenId) internal virtual {
 
 ### `_checkOnERC721Received`
 
-This is an internal function that checks if the recipient implements IERC721receiver interface. This function ensures that the destination address can accept the ERC721 tokens.
+This is an internal function that checks if the recipient implements IERC721receiver interface. This function ensures that the destination address can accept the ERC-721 tokens.
 
 ```solidity
 function _checkOnERC721Received(address from, address to, uint256 tokenId, bytes memory _data) private returns (bool) {
