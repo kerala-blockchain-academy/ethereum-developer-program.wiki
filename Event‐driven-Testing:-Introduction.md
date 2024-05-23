@@ -2,7 +2,7 @@
 
 # Introduction
 
-Smart contract testing is essential to DApp development because smart contracts are immutable programs. Once a contract is deployed, it can not be altered. If you create a contract with vulnerability, it is there forever.
+Smart contract testing is essential to DApp development because smart contracts are immutable programs. Once a contract is deployed, it cannot be altered. If you create a contract with vulnerability, it is there forever.
 
 On the Ethereum blockchain, a single mistake while creating your smart contract can cost you funds or, worse, the funds of those who use your application; the cost for these mistakes can be in tens or hundreds of millions of dollars. That's why testing is crucial.
 

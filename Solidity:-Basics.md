@@ -157,7 +157,7 @@ Implicit conversion from a `string` value to `byte` is possible. So it is possib
 
 ## Fixed Point Numbers
 
-The fixed-point number system or floating-point number system is used to store numbers that have decimal values. Solidity has not yet begun to start supporting fixed-point numbers due to the requirement for computation whenever they are included in an operation. As of now they can be declared but can not be assigned to or from.
+The fixed-point number system or floating-point number system is used to store numbers that have decimal values. Solidity has not yet begun to start supporting fixed-point numbers due to the requirement for computation whenever they are included in an operation. As of now they can be declared but cannot be assigned to or from.
 
 `ufixedMxN` and `fixedMxN` are reserved, where `M` denotes the number of bits taken by the type and `N` denotes how many decimal points are there. `M` should be divisible by 8 and ranges from 8 to 256. `N` ranges from 0 to 80 including 0 and 80.
 

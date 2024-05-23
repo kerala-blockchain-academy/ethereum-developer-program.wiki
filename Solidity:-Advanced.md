@@ -384,10 +384,10 @@ A library is similar to a contract but is only deployed once to a specific addre
 
 Libraries in Solidity are considered stateless, so the following restrictions are applicable.
 
-- Can not have state variables
-- Can not hold or receive ether
-- Can not inherit nor be inherited
-- Can not be destroyed
+- Cannot have state variables
+- Cannot hold or receive ether
+- Cannot inherit nor be inherited
+- Cannot be destroyed
 
 Ideally, libraries are used to perform simple operations based on input and return the result, not to replace a contract. The interesting fact is that the same piece of code is reused throughout multiple contracts, which makes it more secure. Due to this fact that it will be scrutinized by all those developers.
 
