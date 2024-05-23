@@ -2,9 +2,7 @@
 
 Ethereum is the first of its kind, general-purpose programmable blockchain technology. 
 
-Blockchain technology plays a pivotal role in storing transaction information within a transparent public ledger replicated across numerous nodes worldwide. This network is governed by a decentralized protocol or a consensus mechanism, which ensures that the decentralized ledger holds a single version of the truth.
-
-Ethereum strived to build a platform that allows computer programs to be recorded in the blockchain ledger. These programs also known as smart contracts, can help build logic that is immutable and auditable across the globe.
+Ethereum strives to build a platform that allows computer programs to be recorded in the blockchain ledger. These programs also known as smart contracts, can help build logic that is immutable and auditable across the globe.
 
 # Formation of Ethereum: The Journey
 
