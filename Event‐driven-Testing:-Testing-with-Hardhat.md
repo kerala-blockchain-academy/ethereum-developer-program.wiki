@@ -84,9 +84,9 @@ To know more about Mocha tests, please refer [Mocha's documentation](https://moc
 Now, let's start writing the test for our certificate application contract. The tests will check whether the contract:
 
 - Is deployed correctly.
-- Is able to issue new certificates by authorized personnel.
-- Is able to retrieve issued certificate details.
-- Only authorized personnel can issue certificates.
+- Can issue new certificates by authorized personnel.
+- Can retrieve the issued certificate details.
+- Ensures only authorized personnel can issue certificates.
 
 First, create a new file named '**Cert.test.js**' inside the '**test**' directory. Let's start by importing the required modules and plugins.
 
