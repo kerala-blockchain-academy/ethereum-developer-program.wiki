@@ -79,11 +79,11 @@ Now each set of tests in Hardhat is declared using the describe() function, whic
 
 Hardhat leverages Ethers.js for communication with the simulated environment. Also, we will use the Hardhat plugin for fixtures to avoid code duplication and improve the performance of our test suite. A fixture is a setup function that is run only the first time it's invoked. On subsequent invocations, instead of re-running it, Hardhat will reset the state of the network to the point after the fixture was initially executed.
 
-If you are unfamiliar with how Mocha tests are written, please see [Mocha's documentation](https://mochajs.org/).
+To know more about Mocha tests, please refer [Mocha's documentation](https://mochajs.org/).
 
-Now, let's start writing our test for our certificate application contract. The following tests are we will be doing:
+Now, let's start writing the test for our certificate application contract. The tests will check whether the contract:
 
-- The contract is deployed correctly.
+- Is deployed correctly.
 - Is able to issue new certificates by authorized personnel.
 - Is able to retrieve issued certificate details.
 - Only authorized personnel can issue certificates.
