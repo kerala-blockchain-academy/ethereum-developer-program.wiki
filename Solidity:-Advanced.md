@@ -111,7 +111,7 @@ contract C is A, X {}
 
 What happens here is that Contract `C` requests Contract `X` to override Contract `A` (by specifying the inheritance order `A`, `X`), but the contradiction here is that Contract `A` itself requests to override Contract `X`. This leads to an unresolved circumstance.
 
-The execution order of the constructor in the inheritance hierarchy will follow the linearized order.
+The execution order of the constructor in the inheritance hierarchy will follow the linearized order to prevent such scenarios.
 
 # Function Overload
 
@@ -195,7 +195,7 @@ abstract contract Test {
 
 The abstract contract can't be deployed directly; it must be inherited by another contract to be deployed.
 
-_**Note**: If the inherited contract does not define the function not defined in the abstract contract, it has to be marked abstract._
+_**Note**: If the inherited contract does not define the undefined function in the abstract contract, the child contract should also be marked abstract._
 
 ```solidity
 // SPDX-License-Identifier: MIT
