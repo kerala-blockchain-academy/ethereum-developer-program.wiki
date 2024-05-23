@@ -2,11 +2,11 @@
 
 # Solidity: Smart Contract Language
 
-In the previous section, we learned what a smart contract is and even written and executed one. We need to understand more about the smart contract programing language Solidity. Let us start with what it is and why we use it.
+In the previous section, we learned what a smart contract is and even wrote and executed one. We need to understand more about the smart contract programming language Solidity. Let us start with what it is and why we use it.
 
 Solidity is an object-oriented, statically typed high-level programming language for writing smart contracts for the Ethereum blockchain network. The solidity language is influenced by C++, JavaScript and Python. The syntax of the solidity programming language closely resembles the JavaScript. Solidity is also known as a Contract-Oriented programming language.
 
-Gavin James Wood has invented solidity in August 2014. Later it got developed as a programming language targeting the EVM by the Ethereum Solidity team led by Christian Reitwiessner.
+Gavin James Wood invented solidity in August 2014. Later it was developed as a programming language targeting the EVM by the Ethereum Solidity team led by Christian Reitwiessner.
 
 ## Features
 
@@ -40,7 +40,7 @@ contract Storage {
         number = num;
     }
 
-    function retreive() public view returns (uint256) {
+    function retrieve() public view returns (uint256) {
         return number;
     }
 }
