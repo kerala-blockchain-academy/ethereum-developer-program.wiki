@@ -51,7 +51,7 @@ The prover now tries to fit the same curve over the blob data. To verify it, the
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1810_Blob-Graph-3.png" alt="Blob Graph 3" width="50%" height="50%">
-</div
+</div>
 
 The illustration corresponds to a simplified explanation for a beginner-level reader. The actual proposed procedure for blob transaction processing uses cryptographic commitment technique called [KZG](https://ethereum.org/en/roadmap/danksharding/#what-is-kzg) scheme which is an alternative to Merkle proofs. The KZG fits a polynomial equation to the data. [The commitment evaluates the polynomial at some secret data points. A prover would fit the same polynomial over the data and evaluate it at the same values, checking that the result is the same](https://ethereum.org/en/roadmap/danksharding/#what-is-kzg).
 
@@ -71,13 +71,17 @@ Generally, the Merkle tree is represented as a binary tree where the branching f
 
 Consider the branching factor as 3. Initially the transactions are hashed using a cryptographic hash function. These hashed transactions are grouped into subsets, further generating a hash from the subsets until the root hash is computed. The root hash or Merkle proof denotes the entire block of transactions. The figure below shows how a Merkle tree is constructed.
 
-[image]
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1811_Verkle-1.svg" alt="Verkle 1" width="100%" height="100%">
+</div>
 
 As depicted in the figure, the hashes of sibling nodes of T<sub>3</sub> i.e. Hash(T<sub>1</sub>) and Hash(T<sub>2</sub>) + concatenated hashes of T<sub>4</sub> to T<sub>9</sub> can cumulatively help in tracing if T<sub>3</sub> belongs to the entire set of transactions. And here the root Hash [T<sub>123456789</sub>] is the Merkle proof that serves as the digest (footprint) for the entire set of transactions.
 
 Unlike the Merkle tree which uses a cryptographic hash function to calculate the proof, the Verkle tree uses the [Vector Commitment](https://eprint.iacr.org/2011/495.pdf) (VC) method for computing the same. The Vector Commitment is computed using the [polynomial functions](https://vitalik.ca/general/2021/06/18/verkle.html).
 
-[image]
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1812_Verkle-2.svg" alt="Verkle 2" width="100%" height="100%">
+</div>
 
 Thus for a Verkle Tree with a certain number of transactions, say, T1, T2, T3 …T9, the branching factor of the tree, k (here k = 3) is considered first. The Vector Commitment is then computed over each of these subsets. Here C1, C2, and C3 are the resulting Vector Commitments. The membership proofs πi for each transaction Ti in the subset is computed with respect to the Vector Commitment (note that i refers to the index position of the given transactions). The Vector Commitment C4 is computed over these three commitments along with their membership proofs π10 , π11 , and π12 respectively. Hence, C4 is the root commitment that forms the digest of the Verkle Tree.
 
