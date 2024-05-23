@@ -81,12 +81,12 @@ Hardhat leverages Ethers.js for communication with the simulated environment. Al
 
 To know more about Mocha tests, please refer [Mocha's documentation](https://mochajs.org/).
 
-Now, let's start writing the test for our certificate application contract. The tests will check whether the contract:
+Now, let's start writing the test for our certificate application contract. The tests will check whether:
 
-- Is deployed correctly.
-- Can issue new certificates by authorized personnel.
-- Can retrieve the issued certificate details.
-- Ensures only authorized personnel can issue certificates.
+- The contract is deployed correctly.
+- The authorized personnel can issue new certificates.
+- Anyone can retrieve the issued certificate details.
+- Ensures only the authorized personnel can issue certificates.
 
 First, create a new file named '**Cert.test.js**' inside the '**test**' directory. Let's start by importing the required modules and plugins.
 
