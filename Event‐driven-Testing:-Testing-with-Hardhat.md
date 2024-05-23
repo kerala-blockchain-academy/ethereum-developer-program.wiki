@@ -153,7 +153,7 @@ it('Should read the certificate', async function () {
 })
 ```
 
-Lastly, we are going to ensure the issue function is only accessible by the deployer. Hence, we return the second signer from the fixture and use that account to issue a certificate. This can be achieved with the connect function in the contract instance cert. Since we are checking the modifier `onlyAdmin` we have to handle the revert operation initiated by the smart contract if require return false. For that, we can use revertedWith function from the Hardhat test suite.
+Lastly, we are going to ensure the issue function is only accessible by the deployer. Hence, we return the second signer from the fixture and use that account to issue a certificate. This can be achieved with the connect function in the contract instance cert. Since we are checking the modifier `onlyAdmin` we have to handle the revert operation initiated by the smart contract if require return false. For that, we can use `revertedWith` function from the Hardhat test suite.
 
 ```js
 it('Should revert the issuing', async function () {
