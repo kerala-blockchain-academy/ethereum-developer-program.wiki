@@ -105,8 +105,8 @@ Here, first we need to deploy the `OracleV1`(on-chain contract) and then we can 
 
 
 ```solidity
-// SPDX-License-Identifier: UNLICENSED
-pragma solidity 0.8.19;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
 import "./OracleV1.sol";
 
 contract CallOracle {
