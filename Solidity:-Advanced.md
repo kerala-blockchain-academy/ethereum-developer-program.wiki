@@ -195,7 +195,7 @@ abstract contract Test {
 
 The abstract contract can't be deployed directly; it must be inherited by another contract to be deployed.
 
-_**Note**: If the inherited contract does not define the function not defined in abstract class it too has to be marked abstract._
+_**Note**: If the inherited contract does not define the function not defined in the abstract contract, it has to be marked abstract._
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -210,6 +210,7 @@ abstract contract Test {
 }
 
 contract A is Test {
+    // Try removing the function definition and see what happens.
     function sum(uint a, uint b) public pure override returns(uint) {
         return a + b;
     }
@@ -476,27 +477,27 @@ The events are usually used by the developer to indicate whether a state change 
 pragma solidity ^0.8.20;
 
 contract BookContract {
-   struct Book {
+    struct Book {
         uint id;
         string title;
         string author;
-   }
+    }
 
-   mapping(uint => Book) books;
-   uint bookCont = 0;
+    mapping(uint => Book) books;
+    uint bookCont = 0;
 
     event BookAdded(uint bookId);
 
-   function addBook() public {
+    function addBook() public {
         books[bookCont] = Book(1001, 'Learn Blockchain Part 1', 'KBA');
         bookCont += 1;
 
-        emit bookAdded(1001);
-   }
+        emit BookAdded(1001);
+    }
 
-   function getBookDetails() public view returns (uint, string memory, string memory) {
+    function getBookDetails() public view returns (uint, string memory, string memory) {
         return (books[1].id, books[1].title, books[1].author);
-   }
+    }
 }
 ```
 
