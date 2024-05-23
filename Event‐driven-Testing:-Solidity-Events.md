@@ -156,7 +156,7 @@ Afterwards, we define our route handler. Let's take a look at the different para
 
 - `fromBlock` & `toBlock` - These are used to specify the query range of the event, the starting block, and the ending blocks, respectively. The input can be the block number or one of the following:
 - `earliest` - The very first block
-- `latest` - The very last block
+- `latest` - The very recent block
 - `address` - Contract address.
 - `topics` - Think of topics as searchable tags for your event logs, allowing you to pinpoint relevant events without sifting through all event data.
 
