@@ -95,7 +95,7 @@ Let us see how an ether transfer transaction is initiated and committed in Ether
 
 # Ethereum Account
 
-Alice used her Ethereum account to manage her ether and perform the transactions. Basically, one requires an Ethereum account to interact with the network. An Ethereum account can hold ether or send it to another account on the Ethereum blockchain network. Ethereum has two main types of accounts: externally owned accounts (EOAs) and contract accounts. EOAs represent individual users and contract accounts represent a smart contract code. An account address may be generated offline. It gets recorded in the blockchain only if a transaction (ether transfer or a code deployment) becomes associated with it. 
+Alice used her Ethereum account to manage her ether and perform the transactions. Basically, one requires an Ethereum account to interact with the network. An Ethereum account can hold or send ether to another account on the Ethereum blockchain network. Ethereum has two main types of accounts: externally owned accounts (EOAs) and contract accounts. EOAs represent individual users and contract accounts represent a smart contract code. An account address may be generated offline. It gets recorded in the blockchain only if a transaction (ether transfer or a code deployment) becomes associated with it. 
 
 ## Externally Owned Accounts (EOA)
 
