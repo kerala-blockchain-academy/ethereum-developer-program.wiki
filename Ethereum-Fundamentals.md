@@ -49,7 +49,7 @@ The machine state is cleared after processing each transaction.
 
 ## Virtual ROM
 
-Virtual ROM is an immutable area to which the code of the smart contract being executed is loaded. The smart contracts compiled into EVM byte code are permanently stored in the blockchain, and loaded into virtual ROM whenever required for execution.
+Virtual ROM is an immutable area to which the code of the smart contract being executed is loaded. The smart contracts compiled into EVM bytecode are permanently stored in the blockchain, and loaded into virtual ROM whenever required for execution.
 
 ## World state
 
