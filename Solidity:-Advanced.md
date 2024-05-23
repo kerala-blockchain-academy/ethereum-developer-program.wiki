@@ -593,7 +593,7 @@ The ones we have seen so far are simple types where we have a variable, and the 
 
 Each contract defines its own type. Explicit conversion of `contract` to `address` type and vice versa is possible. However, explicit conversion from `address payable` to `contract` and vice versa is only possible if the `contract` type has a `payable` function or a `fallback` function.
 
-Contracts do not support any operators.
+Contract types do not support any operators.
 
 We can declare a variable of the type of a deployed contract and then call the function of that contract using the variable, just like class-object relation in object-oriented languages. We only need to provide the deployed contract address as a parameter to do this.
 
