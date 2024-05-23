@@ -84,7 +84,7 @@ _**Note**: To change the command to `teku`, copy the entire path of teku’s bin
 Now create a new file '**config.yaml**' an copy the below contents into it.
 
 ```sh
-network: "goerli"  
+network: "sepolia"  
 ee-endpoint: "http://localhost:8551"
 ee-jwt-secret-file: "/path to jwtsecret.hex"
 metrics-enabled: true  
