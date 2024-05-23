@@ -2,7 +2,7 @@
 
 # Initialize a Node.js Project
 
-We are using **Node.js** to create a backend application to communicate with the blockchain. We use Node.js because it is simple, has a fast development cycle, and uses **JavaScript**, a single language on both the front-end and back-end.
+We are using **Node.js** to create a backend application to communicate with the blockchain. We use Node.js because it is simple, has a fast development cycle, and uses **JavaScript**, a single language on both the frontend and backend.
 
 However, we require some kind of gateway for the user to access our backend application. This is where **APIs** come in. Now, for Node.js, we can write them from scratch, but having a framework like **Express** eases our process. 
 
