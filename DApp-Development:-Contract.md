@@ -125,7 +125,7 @@ contract Cert {
 
 # Run an Ethereum Simulation
 
-Now that we have written our contract and designed our front end, the next step is to compile and deploy the contract.
+Now that we have written our contract and designed our frontend, the next step is to compile and deploy the contract.
 
 The next step is to run a simulated Ethereum node, which you can run using the '**Hardhat**' framework.
 
