@@ -168,7 +168,11 @@ Apart from the above basic structure, there are some specific types of transacti
 
 If you need to perform a transaction in Ethereum, a fee must be paid. Setting a fee for transaction executions prevents malicious actors from spamming the network. It also helps to prevent accidental infinite loops and encourages developers to create optimized code for execution in the EVM. In any case, the unused gas will be returned to the user. The gas is also a way in which EVM ensures the terminable nature of Ethereum World Computer i.e. once the allocated gas for an operation is consumed, the operation stops, irrespective of its completion status.
 
-Transaction Fee (paid in Ether)  = Gas Limit *(Base fee + Tip)
+<div align="center">
+<b>Transaction Fee (paid in Ether)  = Gas Limit *(Base fee + Tip)</b>
+<br />
+<br />
+</div>
 
 The base fee is the minimum price per unit of gas the user has to pay. The base fee will be burnt (destroyed by removing from circulation), so users are expected to include a tip (priority fee) in their transactions. The tip incentivizes validators to process transactions and is usually set automatically by wallets. The burning of the base fees is intended to make ETH deflationary.
  
