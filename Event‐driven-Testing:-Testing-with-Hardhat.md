@@ -127,7 +127,7 @@ it('Should set the right admin', async function () {
 
 Here, we `expect` the deployer address from the deployment to be equal to the address of the admin account.
 
-Now, let's check whether the admin is able to issue a certificate to the contract. For that, we require events. Since we have defined an event `Issued` inside the contract, which emits the `course`, `id` and `grade` as its arguments. Since Hardhat supports event-driven testing, we can use emit, and `withArgs` functions for this utilization.
+Now, let's check whether the admin is able to issue a certificate to the contract. For that, we require events. Since we have defined an event `Issued` inside the contract, which emits the `course`, `id` and `grade` as its arguments. Since Hardhat supports event-driven testing, we can use `emit`, and `withArgs` functions for this utilization.
 
 ```js
 it('Should issue the certificate', async function () {
