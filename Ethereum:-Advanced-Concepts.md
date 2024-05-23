@@ -22,9 +22,10 @@ These three parts may not exist separately from each other. Oracles are classifi
 - **Trust Model**: The number of nodes in the Oracle network defines the trust model of an Oracle. A centralised Oracle may be depending on a single source, whereas a decentralized Oracle gathers data from multiple sources and reaches a decision based on a consensus mechanism. Provable and Town Crier are centralised Oracles. Chainlink is a decentralized Oracle which acquired Town Crier.
 
 - **Design Pattern**: Oracles can be designed in 3 main patterns.
-    - The _request-reply_ setup where the smart contract initiates a request serviced by an off-chain element.
-    - In a _publish-subscribe_ design pattern, an Oracle keeps track of fluctuating data like market prices, temperature etc. Updated data will be broadcasted to its subscribers.
-    - The _immediate-read_ pattern is helpful in quick response scenarios like academic certificates or dial codes.
+
+  - The _request-reply_ setup where the smart contract initiates a request serviced by an off-chain element.
+  - In a _publish-subscribe_ design pattern, an Oracle keeps track of fluctuating data like market prices, temperature etc. Updated data will be broadcasted to its subscribers.
+  - The _immediate-read_ pattern is helpful in quick response scenarios like academic certificates or dial codes.
 
 - **Interactions with external data sources**: Interactions can be classified as _inbound_ or _outbound_. _Inbound_ Oracles feed data from external sources to the blockchain (like reading input data from a sensor and storing it in the blockchain). In contrast, _outbound_ Oracles allow smart contracts to deliver data to the external world (like sending a notification once a blockchain payment is received).
 
@@ -53,7 +54,7 @@ contract OracleV1 {
     string public ethPrice;
 
     // function to set the price value
-    function setPriceData(string memory _ethPrice) public {  
+    function setPriceData(string memory _ethPrice) public {
         ethPrice = _ethPrice
     }
 }
@@ -71,26 +72,26 @@ import axios from 'axios'
 import { abi, instance } from './app.js'
 const timer = (ms) => new Promise((res) => setTimeout(res, ms))
 
-initOracle();
+initOracle()
 
 async function initOracle() {
   while (true) {
     // axios to get a value from an API
     let data1 = await axios.get(
       'https://minapi.cryptocompare.com/data/pricefsym=ETH&tsyms=BTC,USD,EUR'
-    ) 
+    )
     // store the value of ether in usd
-    let usd = JSON.stringify(data1.data.USD); 
-    console.log('Read Data from truth point, USD rate is:', USD);
+    let usd = JSON.stringify(data1.data.USD)
+    console.log('Read Data from truth point, USD rate is:', USD)
 
     //call the setPriceData to set the updated value
-    let txnReceipt = await instance.setPriceData(usd); 
+    let txnReceipt = await instance.setPriceData(usd)
 
-    console.log(txnReceipt);
-    console.log('Updated on-chain oracle contract');
+    console.log(txnReceipt)
+    console.log('Updated on-chain oracle contract')
 
     // to repeat the function on regular intervals
-    await timer(30000);
+    await timer(30000)
   }
 }
 ```
@@ -103,7 +104,6 @@ Here, first we need to deploy the `OracleV1`(on-chain contract) and then we can 
 
 `CallOracle` is a smart contract that wants to get the real-time Ether price data in USD. The `CallOracle` contract will get the help of the previous Oracle to get the price value.
 
-
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -114,7 +114,7 @@ contract CallOracle {
 
     //initialise the object to directly interact with contract
     constructor(address OracleV1Addr) {
-        OracleV1Obj = OracleV1(OracleV1Addr); 
+        OracleV1Obj = OracleV1(OracleV1Addr);
     }
 
      //get the updated price value from the OracleV1 contract
@@ -123,6 +123,7 @@ contract CallOracle {
     }
 }
 ```
+
 For getting the data, this contract directly interact with `OracleV1` contract by creating an object, `OracleV1Obj`, using the contract address of `OracleV1` contract. Then it gets the Ether value directly from the `ethPrice` variable of the `OracleV1` contract using `OracleV1Obj`.
 
 Next, let us see the Request Receive method. Here also we have an on-chain contract (Oracle contract) and off-chain Oracle program. However, the off-chain program will update the Oracle contract only upon getting a request from the Oracle contract. When the Oracle contract gets a request from any other smart contract, it will emit an event. The off-chain program continuously listens for this event from Oracle contract. On receiving the event, it will get the data using an API and populate the on-chain contract.
@@ -137,12 +138,12 @@ contract OracleV2 {
 
     // event is emitted when the contract makes a request
     function requestPriceData() public {
-       emit PriceDataRequest();  
+       emit PriceDataRequest();
     }
 
-    // updated value is stored 
+    // updated value is stored
     function updatePriceData(string memory _priceData) public {
-       priceData = _priceData;  
+       priceData = _priceData;
     }
 }
 ```
@@ -168,14 +169,14 @@ async function eventOracleV1() {
     let data1 = await axios.get(
       ' https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=BTC,USD,EUR'
     )
-    
+
     // get the value of ether in usd
-    let usd = JSON.stringify(data1.data.USD);
-    console.log('Read Data from truth point, USD rate is:', USD);
+    let usd = JSON.stringify(data1.data.USD)
+    console.log('Read Data from truth point, USD rate is:', USD)
 
     // call the Oracle contract to update the value
-    await instance1.updatePriceData(usd);
-    console.log('Updated on-chain oracle contract');
+    await instance1.updatePriceData(usd)
+    console.log('Updated on-chain oracle contract')
   })
 }
 ```
@@ -184,7 +185,7 @@ async function eventOracleV1() {
 
 Here, the interacting contract has to make a request to the Oracle contract. When the request is received, the event will get emitted and the off-chain program will send the reply to Oracle contract.
 
-Now let us code a smart contract to interact with our Oracle contract. 
+Now let us code a smart contract to interact with our Oracle contract.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -197,24 +198,24 @@ contract CallOracle {
 
     // create an object of OracleV2
     constructor(address OracleV2Addr) {
-        OracleV2Obj = OracleV2(OracleV2Addr);  
+        OracleV2Obj = OracleV2(OracleV2Addr);
     }
 
     // making a request to OracleV2
     function requestUpdate() public {
-        OracleV2Obj.requestPriceData();  
+        OracleV2Obj.requestPriceData();
     }
 
     // getting the updated value from OracleV2
     function getPriceData() public view returns (string memory) {
-        return OracleV2Obj.priceData(); 
+        return OracleV2Obj.priceData();
     }
 }
 ```
 
 `CallOracle` is another contract that needs to get Ether price data. For this, the contract has to create an object, `OracleV2Obj`, of the `OracleV2` contract, using `OracleV2`'s contract address as a parameter. Using this object, the `CallOracle` contract can invoke the `priceData()` function of the `OracleV2` contract.
 
-These are some of the ways in which smart contracts get real-time data. Oracles are an exciting feature that keeps smart contracts closer to the physical world. They have a wide range of applications in usecases involving the collection and monitoring of real-time data. 
+These are some of the ways in which smart contracts get real-time data. Oracles are an exciting feature that keeps smart contracts closer to the physical world. They have a wide range of applications in usecases involving the collection and monitoring of real-time data.
 
 # Layer 2
 
