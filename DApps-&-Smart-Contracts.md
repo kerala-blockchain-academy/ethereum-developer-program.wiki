@@ -89,9 +89,9 @@ Assume Bob wants to sell his house. The price of the house is 150 ETH. Bob repre
 So, if someone wants to buy Bob's house, all they need to do is send the right amount of ETH to the smart contract.
 If it’s the right amount, the token (the ownership of your house) is sent to that person and the 150 ETH is sent to Bob. If it is not the right amount, then the ETH will be returned to the sender and Bob’s house stays in the smart contract. This transaction will be recorded in the Ethereum ledger and can be verified by anyone.
 
-### What differs the smart contract from a conventional computer-run program?
+### How smart contract differs from a conventional computer-run program?
 
-While a computer run program represents a set of instructions for a specific task, the smart contract can cover the entire business logic including the asset behavior, legal obligations, user roles, access restrictions, and any other protocols needed for the smooth running of the business.It offers the following advantages to the businessmen.
+While a computer-run program represents a set of instructions for a specific task, the smart contract can cover the entire business logic including the asset behavior, legal obligations, user roles, access restrictions, and any other protocols needed for the smooth running of the business.It offers the following advantages to the businessmen.
 
 ### Benefits of Smart Contracts
 
