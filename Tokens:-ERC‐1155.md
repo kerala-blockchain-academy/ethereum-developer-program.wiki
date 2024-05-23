@@ -122,7 +122,7 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
     using Arrays for uint256[];
     using Arrays for address[];
 
-    // mapping from tokenid to owner's balance
+    // mapping from token ID to owner's balance
     mapping(uint256 id => mapping(address account => uint256)) private _balances;
 
     //Mapping from owner to operator approval
@@ -389,7 +389,7 @@ function _mintBatch(address to, uint256[] memory ids, uint256[] memory values, b
 
 #### `_burn`
 
-The \_burn function is used if you want to remove a set of tokens of specific tokenId from circulation.
+The \_burn function is used if you want to remove a set of tokens of specific token ID from circulation.
 
 ```solidity
 function _burn(address from, uint256 id, uint256 value) internal {
