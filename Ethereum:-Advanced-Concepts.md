@@ -95,29 +95,11 @@ async function initOracle() {
 }
 ```
 
-This off-chain program will get the Ether price data from API. Here, at regular intervals (as specified by `timer`), the `initOracle` function will call the API, get the Ether price, and store it in the `OracleV1` contract using the `setPriceData` function.
+This off-chain program will get the Ether price data from API. Here, at regular intervals (as specified by `timer`), the `initOracle` function will call the API, get the Ether price, and store it in the `OracleV1` contract using the `setPriceData` function. So now the value is present on the blockchain, in the `OracleV1` contract. Now any other contract can get the value from the `OracleV1` contract.
 
-So now the value is present on the blockchain, in the `OracleV1` contract. Now any other contract can get the value from the `OracleV1` contract.
+### Contract Deployment
 
-```solidity
-// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
-
-import "./OracleV1.sol";
-
-contract CallOracle {
-    OracleV1 internal OracleV1Obj;
-
-    constructor(address OracleV1Addr) {
-        OracleV1Obj = OracleV1(OracleV1Addr); // initialise the object to directly interact with contract
-    }
-
-    function getTempData() public view returns (string memory) {
-        return OracleV1Obj.ethPrice(); // get the updated price value from the OracleV1 contract
-    }
-}
-```
-Here, first we need to deploy the `OracleV1`(on-chain contract) and then we can start the `initOracle.js`(off-chain program). The off-chain program will populate on-chain contract from API. Now if we have a smart contract which needs to know the ether price, it can interact with OracleV1 contract to get the required data. Let us see an example.
+Here, first we need to deploy the `OracleV1`(on-chain contract) and then we can start the `initOracle.js`(off-chain program). The off-chain program will populate on-chain contract from API. If we have any other smart contract which needs to know the ether price, it can interact with OracleV1 contract to get the required data. Let us see an example.
 
 `CallOracle` is a smart contract that wants to get the real-time Ether price data in USD. The `CallOracle` contract will get the help of the previous Oracle to get the price value.
 
@@ -141,7 +123,7 @@ contract CallOracle {
     }
 }
 ```
-For getting the data, this contract directly interact with `OracleV1` contract by creating an object, `OracleV1Obj`, using the contract address of `OracleV1` contract. Then it get the Ether value directly from the `ethPrice` variable of `OracleV1` contract using `OracleV1Obj`.
+For getting the data, this contract directly interact with `OracleV1` contract by creating an object, `OracleV1Obj`, using the contract address of `OracleV1` contract. Then it gets the Ether value directly from the `ethPrice` variable of the `OracleV1` contract using `OracleV1Obj`.
 
 Next, let us see the Request Receive method. Here also we have an on-chain contract (Oracle contract) and off-chain Oracle program. However, the off-chain program will update the Oracle contract only upon getting a request from the Oracle contract. When the Oracle contract gets a request from any other smart contract, it will emit an event. The off-chain program continuously listens for this event from Oracle contract. On receiving the event, it will get the data using an API and populate the on-chain contract.
 
