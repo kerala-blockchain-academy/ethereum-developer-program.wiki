@@ -1,10 +1,6 @@
 <div align="justify">
 
-Hardhat comes with a built-in unit testing framework, which makes testing as easy as possible. The testing can be done in two ways:
-
-In Javascript, for exercising your contracts from the outside world, just like your application.
-In TypeScript, for exercising your contracts in advanced, type-safe scenarios.
-All the test files will be located inside the test directory.
+Hardhat comes with a built-in unit testing framework, which makes testing as easy as possible. The testing can be done in either JavaScript or TypeScript. Here, we will go with JavaScript. All the test files will be located inside the test directory.
 
 First, initialize a Node.js project.
 
@@ -77,7 +73,7 @@ contract Cert {
 
 # Writing Tests
 
-For testing using JavaScript, Hardhat uses Mocha as the test runner and Chai for assertions; these provide a solid foundation upon which we can write our JavaScript tests.
+For testing using JavaScript, Hardhat uses [Mocha](https://mochajs.org/) as the test runner and [Chai](https://www.chaijs.com/) for assertions; these provide a solid foundation upon which we can write our JavaScript tests.
 
 Now each set of tests in Hardhat is declared using the describe() function, which breaks our test suite into components. Meanwhile it() is where we perform individual tests.
 
