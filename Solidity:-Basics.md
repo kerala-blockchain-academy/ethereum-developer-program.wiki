@@ -603,7 +603,7 @@ function isItGreaterthanFive(int value) pure public yesItIs(value) returns(bool)
 }
 ```
 
-Try to execute this contract in Remix IDE and let's see if it will execute or not if we give a value less than 5. Full contract code is given below.
+Try to execute this contract in Remix IDE and check the result if we give a value less than 5. Full contract code is given below.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -741,12 +741,12 @@ contract MyContract {
 The `for` loop in Solidity is used to iteratively execute a code block as long as a condition holds. The syntax is
 
 ```solidity
-for (initialize counter; condition check; increment counter) {
+for (initialize counter; condition check; update counter) {
          // code block to be executed
 }
 ```
 
-The initialize counter is executed before the execution of the code block, then we have a condition check that defines the condition for the code block to be executed, and finally, increment counter that executes every time after the code block is executed.
+The initialize counter is executed before the execution of the code block, then we have a condition check that defines the condition for the code block to be executed, and finally, update counter that executes every time after the code block is executed.
 
 Let us check an example of a `for` loop that finds the factorial of the given number.
 
