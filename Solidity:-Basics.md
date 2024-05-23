@@ -969,17 +969,17 @@ Struct allows us to group the different or the same type of variables together t
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract TestStrct {
-   struct BookDetails {
+contract TestStruct {
+   struct Book {
         uint id;
         string title;
         string author;
    }
 
-   BookDetails book;
+   Book book;
 
    function setBook() public {
-        book = BookDetails(1001, 'Learn Blockchain Part 1', 'KBA');
+        book = Book(1001, 'Learn Blockchain Part 1', 'KBA');
    }
 
    function setBookAnother() public {
@@ -1006,63 +1006,86 @@ We can nest the structs together, let's look at the below example.
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract TestStrct {
-   struct kyc {
-        uint iD;
+contract TestStruct {
+    // Define a struct to hold KYC information
+    struct kyc {
+        uint256 iD;
         string firstName;
         string lastName;
         AddressDetails location;
-   }
+    }
 
-   struct AddressDetails {
-       string buildingName;
-       string street;
-       string state;
-       uint pinCode;
-   }
+    // Define a nested struct to hold address details
+    struct AddressDetails {
+        string buildingName;
+        string street;
+        string state;
+        uint256 pinCode;
+    }
 
-   kyc customer;
+    // Create a public variable of type kyc to store customer information
+    kyc public customer;
 
-   function newCustomer (
-       uint _iD,
-       string memory _firstName,
-       string memory _lastName,
-       string memory _buildingName,
-       string memory _street,
-       string memory _state,
-       uint _pinCode) public {
-           customer = kyc(_iD, _firstName, _lastName, AddressDetails(_buildingName, _street, _state, _pinCode));
-       }
+    // Function to create a new customer with KYC details
+    function newCustomer(
+        uint256 _iD,
+        string memory _firstName,
+        string memory _lastName,
+        string memory _buildingName,
+        string memory _street,
+        string memory _state,
+        uint256 _pinCode
+    ) public {
+        // Create a new kyc struct instance with provided details
+        customer = kyc(
+            _iD,
+            _firstName,
+            _lastName,
+            AddressDetails(_buildingName, _street, _state, _pinCode)
+        );
+    }
 
-    function _newCustomer (
-       uint _iD,
-       string memory _firstName,
-       string memory _lastName,
-       string memory _buildingName,
-       string memory _street,
-       string memory _state,
-       uint _pinCode) public {
-           customer.iD = _iD;
-           customer.firstName = _firstName;
-           customer.lastName = _lastName;
-           customer.location.buildingName = _buildingName;
-           customer.location.street = _street;
-           customer.location.state = _state;
-           customer.location.pinCode = _pinCode;
-       }
+    // Function to update customer details (less efficient, prefer newCustomer)
+    function _newCustomer(
+        uint256 _iD,
+        string memory _firstName,
+        string memory _lastName,
+        string memory _buildingName,
+        string memory _street,
+        string memory _state,
+        uint256 _pinCode
+    ) public {
+        // Update individual fields of the customer kyc struct
+        customer.iD = _iD;
+        customer.firstName = _firstName;
+        customer.lastName = _lastName;
+        customer.location.buildingName = _buildingName;
+        customer.location.street = _street;
+        customer.location.state = _state;
+        customer.location.pinCode = _pinCode;
+    }
 
-    function getCustomerDetails() public view returns(kyc memory) {
+    // Function to retrieve complete customer KYC details
+    function getCustomerDetails() public view returns (kyc memory) {
+        // Return the entire customer kyc struct
         return customer;
     }
 
-    function _getCustomerDetails() public view returns(
-        uint,
-        string memory,
-        string memory,
-        string memory,
-        string memory,
-        string memory,
-        uint ) {
+    // Function to retrieve customer details individually (less efficient, prefer getCustomerDetails)
+    function _getCustomerDetails()
+        public
+        view
+        returns (
+            uint256,
+            string memory,
+            string memory,
+            string memory,
+            string memory,
+            string memory,
+            uint256
+        )
+    {
+        // Return individual fields of the customer kyc struct
         return (
             customer.iD,
             customer.firstName,
@@ -1070,7 +1093,8 @@ contract TestStrct {
             customer.location.buildingName,
             customer.location.street,
             customer.location.state,
-            customer.location.pinCode );
+            customer.location.pinCode
+        );
     }
 }
 ```
@@ -1172,7 +1196,7 @@ The below table depicts the suitability of Solidity types as `key` and `value`.
 
 ## Iterable Mappings
 
-One cannot iterate over mapping due to the fact that mappings are not sequential. But it is possible to do so if one build a data structure using mapping and iterate over that. For example, if we want to make the example of the previous unit for mapping-struct, we can simply implement a count variable and use it as a key for the mapping. Then we can iterate over mapping.
+One cannot iterate over mapping due to the fact that mappings are not sequential. But it is possible to do so if one build a data structure using mapping and iterate over that. For example, if we want to make the example for mapping struct, we can simply implement a count variable and use it as a key for the mapping. Then we can iterate over mapping.
 
 The example below depicts this.
 
@@ -1180,32 +1204,54 @@ The example below depicts this.
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-contract TestStrct {
-   struct Book {
-        uint id;
+contract IterableMapping {
+
+    // Define a struct to hold book information
+    struct Book {
+        uint256 id;
         string title;
         string author;
-   }
+    }
 
-   mapping(uint => Book) books;
-   uint bookCont = 0;
+    // Create a mapping to store books with unique identifiers (uint) as keys
+    mapping(uint256 => Book) public books; // Specify public visibility for readability
 
-   function setBook() public {
-        books[bookCont] = Book(1001, 'Learn Blockchain Part 1', 'KBA');
-        bookCont += 1;
-   }
+    // Variable to track the number of books added (acts as a counter)
+    uint256 public bookCount = 0; // Use a more descriptive name
 
-   function setBookAnother() public {
-        books[bookCont].id = 1002;
-        books[bookCont].title = 'Learn Blockchain Part 2';
-        books[bookCont].author = 'KBA';
-        bookCont += 1;
-   }
-   // Change index to get details
-   function getBookDetails() public view returns (uint, string memory, string memory) {
-        return (books[1].id, books[1].title, books[1].author);
-   }
+    // Function to add a new book with predefined details
+    function setBook() public {
+        // Add a new book to the mapping using bookCount as the key
+        books[bookCount] = Book(1001, "Learn Blockchain Part 1", "KBA");
+        // Increment bookCount after adding the book
+        bookCount += 1;
+    }
+
+    // Function to add another book with separate details
+    function setBookAnother() public {
+        // Add a new book using bookCount as the key and update details individually
+        books[bookCount].id = 1002;
+        books[bookCount].title = "Learn Blockchain Part 2";
+        books[bookCount].author = "KBA";
+        // Increment bookCount after adding the book
+        bookCount += 1;
+    }
+
+    // Function to retrieve details of a specific book based on index
+    function getBookDetails(uint256 index)
+        public
+        view
+        returns (
+            uint256,
+            string memory,
+            string memory
+        )
+    {
+        // Return details of the book at the provided index (be cautious of out-of-bounds access)
+        return (books[index].id, books[index].title, books[index].author);
+    }
 }
+
 ```
 
 </div>
