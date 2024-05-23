@@ -120,7 +120,7 @@ Now that the code is compiled and error-free, let us go ahead and deploy it to t
 npx hardhat node
 ```
 
-This will spring up a simulated node with 20 refunded accounts and corresponding private keys. Next, we will write a script to deploy our contract to the node. Before doing so, let's configure our hardhat project to connect to the newly run node when we perform a deployment operation.
+This will spring up a simulated node with 20 prefunded accounts and corresponding private keys. Next, we will write a script to deploy our contract to the node. Before doing so, let's configure our hardhat project to connect to the newly run node when we perform a deployment operation.
 
 Open the '**hardhat.config.js**' file.
 
