@@ -22,12 +22,12 @@ In a DApp, the control and responsibilities get distributed and shared among the
 
 This stack is a minimal representation based on some popular tools used for DApp development.
 
-* **User Interface**: DApp requires a user interface for the end user to interact with the blockchain. This user interface can be designed and developed using popular frameworks like React, Vue, Angular, Svelte, or using simple HTML-CSS-JS combination.
-* **Libraries and Frameworks**: There are libraries and frameworks such as Web3JS, Ethers.js, Hardhat, Foundry which help the communication with the blockchain.
-* **Wallets**: Wallets are used for managing your accounts in the blockchain network. Metamask  is a prominent example.
-* **Smart Contracts**: Smart Contracts are self-executing programs that represent business logic digitally. Smart contracts are written using specific programming languages like Solidity, Vyper, which are then compiled and deployed to the blockchain network. 
-* **Ethereum Blockchain**: Blockchain clients such as Besu, Teku, Lighthouse, and Prysm for connecting to the Ethereum network or simulations like Remix VM, Hardhat node are used during development.
-* **OS**: The commonly used operating systems like Windows, Linux and Mac.
+- **User Interface**: DApp requires a user interface for the end user to interact with the blockchain. This user interface can be designed and developed using popular frameworks like React, Vue, Angular, Svelte, or using simple HTML-CSS-JS combination.
+- **Libraries and Frameworks**: There are libraries and frameworks such as Web3JS, Ethers.js, Hardhat, Foundry which help the communication with the blockchain.
+- **Wallets**: Wallets are used for managing your accounts in the blockchain network. Metamask is a prominent example.
+- **Smart Contracts**: Smart Contracts are self-executing programs that represent business logic digitally. Smart contracts are written using specific programming languages like Solidity, Vyper, which are then compiled and deployed to the blockchain network.
+- **Ethereum Blockchain**: Blockchain clients such as Besu, Teku, Lighthouse, and Prysm for connecting to the Ethereum network or simulations like Remix VM, Hardhat node are used during development.
+- **OS**: The commonly used operating systems like Windows, Linux and Mac.
 
 Decentralized applications are the core of [Web3](https://kbaiiitmk.medium.com/web-3-0-the-decentralized-web-7ba28a895124), the decentralized web.
 
@@ -39,10 +39,10 @@ Blockchain is indeed staying at the forefront in revolutionizing Web3, which aim
 
 ## Advantages of Web3
 
-* **Decentralized** - The users of these protocols do not need to put their trust in centralized authority, and also need not be concerned about single-point failures.
-* **Private** - Blockchain technologies preserve the privacy of the users, giving them the ability to choose with whom and what information they want to share.
-* **Censorship Resistant** - Information stored on public blockchains cannot be manipulated and there are no constraints on the type of data being stored.
-* **Digital Ownerships** - The inbuilt token frameworks provided by blockchain technology  provides innovative ways for ensuring ownership of digital goods.
+- **Decentralized** - The users of these protocols do not need to put their trust in centralized authority, and also need not be concerned about single-point failures.
+- **Private** - Blockchain technologies preserve the privacy of the users, giving them the ability to choose with whom and what information they want to share.
+- **Censorship Resistant** - Information stored on public blockchains cannot be manipulated and there are no constraints on the type of data being stored.
+- **Digital Ownerships** - The inbuilt token frameworks provided by blockchain technology provides innovative ways for ensuring ownership of digital goods.
 
 # Smart Contract
 
@@ -67,10 +67,10 @@ Smart contracts are tamper-resistant and the outcome of the smart contract can b
 
 ## Limitations
 
-* Smart contracts can only be enforced on digital assets.
-* The blockchain network is decentralized and not legally regulated.
-* The interaction with the real world can't be bound by the smart contract.
-* The smart contracts may not be able to implement sophisticated logic.
+- Smart contracts can only be enforced on digital assets.
+- The blockchain network is decentralized and not legally regulated.
+- The interaction with the real world can't be bound by the smart contract.
+- The smart contracts may not be able to implement sophisticated logic.
 
 # Applications of Smart Contract
 
@@ -102,9 +102,14 @@ While a computer-run program represents a set of instructions for a specific tas
 
 # First Smart Contract
 
-Now to understand the structure and working of a smart contract, let's write a simple smart contract in Solidity. We will stick to **Solidity**, the  most popular smart contract language, to code our smart contracts. The below program is used to store and retrieve an integer value from the blockchain network. This integer will be stored in a variable called `number`.
+Now to understand the structure and working of a smart contract, let's write a simple smart contract in Solidity. We will stick to **Solidity**, the most popular smart contract language, to code our smart contracts. The below program is used to store and retrieve an integer value from the blockchain network. This integer will be stored in a variable called `number`.
 
 Let us understand the Storage smart contract.
+
+<div align="center">
+<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/206_First-Contract.svg" alt="First Contract" width="75%" height="75%">
+<p>Storage.sol<p>
+</div>
 
 When writing a contract using Solidity language we need to specify the [SPDX-License-Identifier tag](https://spdx.github.io/spdx-spec/appendix-V-using-SPDX-short-identifiers-in-source-files/) for the source file.
 
@@ -142,25 +147,24 @@ contract [name] { }
 
 The `contract` keyword is followed by the name of the contract and curly braces are used to specify the body of the contract. When naming the contract, it will be always helpful to provide a name that describes the intentions for which the contract is written. In the above example, the contract name is `Storage`.
 
-
 The next line declares a variable called `number` of the type `uint` (unsigned integer of length 256 bits), for storing the numerical value.
 
 ```solidity
 uint256 number;
 ```
 
-Then we define a function named `store()` for storing data into the `number` variable.  The function is tagged with the keyword `public`, which means it's accessible to anyone who can interact with the contract.
+Then we define a function named `store()` for storing data into the `number` variable. The function is tagged with the keyword `public`, which means it's accessible to anyone who can interact with the contract.
 
 ```solidity
-function store (uint256 num) public { 
-     number = num; 
+function store (uint256 num) public {
+     number = num;
 }
 ```
 
 To read the data from the `number` variable, we define another function named `retrieve()`. The `view` keyword specifies the mutability of the function; function mutability means how the function interacts with the state of the blockchain (either reading or writing on it).
 
 ```solidity
-function retrieve() public view returns (uint256){ 
+function retrieve() public view returns (uint256){
       return number;
 }
 ```
