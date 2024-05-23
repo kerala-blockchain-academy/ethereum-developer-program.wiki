@@ -8,7 +8,7 @@ Let us see how we can use Ethers to listen to our contract events.
 
 # Querying Events
 
-Here, we will use the previous Dapp to generate certificates on the blockchain. Let us go through the steps to get the overall idea for this exercise:
+Here, we will use the previous DApp to generate certificates on the blockchain. Let us go through the steps to get the overall idea for this exercise:
 
 1. Add an Event to the Contract.
 2. Querying Past Events.

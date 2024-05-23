@@ -2,7 +2,7 @@
 
 # Introduction
 
-**WalletConnect** is a utility provider that can be leveraged to integrate wallet applications with dapps. 
+**WalletConnect** is a utility provider that can be leveraged to integrate wallet applications with DApps. 
 
 WalletConnect provides SDKs that can be integrated into various platforms, such as web, mobile, and desktop applications, and utilize native features.
 
