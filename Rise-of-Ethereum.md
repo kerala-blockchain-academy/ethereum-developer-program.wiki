@@ -10,6 +10,7 @@ The [Ethereum whitepaper](https://ethereum.org/content/whitepaper/whitepaper-pdf
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/101_Ethereum-History.svg" alt="Ethereum History" width="50%" height="50%">
+<p>Journey of Ethereum<p> 
 </div>
 
 After the launch of the Ethereum main network (mainnet) in 2015, the network protocol underwent several [upgrades](https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum), reshaping it to its current status.
