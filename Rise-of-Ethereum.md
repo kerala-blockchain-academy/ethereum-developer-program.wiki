@@ -1,6 +1,6 @@
 <div align="justify">
 
-Ethereum was the first of its kind, general-purpose programmable blockchain technology. 
+Ethereum is the first of its kind, general-purpose programmable blockchain technology. 
 
 Blockchain technology plays a pivotal role in storing transaction information within a transparent public ledger replicated across numerous nodes worldwide. This network is governed by a decentralized protocol or a consensus mechanism, which ensures that the decentralized ledger holds a single version of the truth.
 
