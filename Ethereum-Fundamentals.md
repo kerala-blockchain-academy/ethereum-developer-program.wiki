@@ -86,14 +86,13 @@ Ether (ETH) is the native currency of Ethereum. Ether is a metric unit and it ha
 
 # Transaction Lifecycle
 
-Let us see how an Ether transfer transaction is initiated and committed in Ethereum.
-
+Transactions are interactions among accounts in the Ethereum ecosystem. In our example, Alice is trying to transfer certain amount of Ether to Bob. This is an example for a _transfer_ transaction, where a certain amount of Ether is transferred from one account to another. Let us see how this transaction is initiated and committed in Ethereum.
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/104_Transaction-Flow.svg" alt="Transaction Flow" width="50%" height="50%">
 <p>Transaction Flow<p>
 </div>
 
-Transactions are interactions among accounts in the Ethereum ecosystem. The transaction between Alice and Bob is an example for a _transfer_ transaction, where a certain amount of Ether is transferred from one account to another. 
+
 # Ethereum Account
 
 Alice used her Ethereum account to manage her Ether and perform the transactions. Basically, one requires an Ethereum account to interact with the network. An Ethereum account can hold or send Ether to another account on the Ethereum blockchain network. Ethereum has two main types of accounts: externally owned accounts (EOAs) and contract accounts. EOAs represent individual users and contract accounts represent a smart contract code. An account address may be generated offline. It gets recorded in the blockchain only if a transaction (Ether transfer or a code deployment) becomes associated with it. 
