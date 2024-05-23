@@ -134,7 +134,7 @@ The addresses of contract accounts are derived from the sender’s address (who 
 Ethereum accounts have four fields: 
 
 * **nonce** - is a counter used to keep track of the number of transactions sent from a particular account address. This ensures that transactions are only processed once. In the case of a contract account, this value keeps track of the number of contracts created by the account.
-* **balance** - the amount of ether owned by the address, which is always specified in Wei. Wei represents the smallest denomination of Ether (ETH) where 1018 wei is one Ether.
+* **balance** - the amount of ether owned by the address, which is always specified in Wei. Wei represents the smallest denomination of Ether (ETH) where 1e18 wei is one Ether.
 * **codeHash** - refers to the hash of the code associated with an account in the Ethereum Virtual Machine. Contract accounts have value in the codeHash field. Once assigned, this value cannot be changed. The codeHash value for externally owned accounts is the hash of an empty string.
 * **storageRoot** -  The 256-bit hash of the root node of a [Merkle Patricia Trie](https://kbaiiitmk.medium.com/merkle-patricia-trie-in-ethereum-a-silhouette-c8d04155b490), a structure used to represent the account storage.
 
