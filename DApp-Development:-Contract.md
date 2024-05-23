@@ -29,7 +29,7 @@ pragma solidity 0.8.20;
 Let's call the contract `cert`.
 
 ```solidity
-contract cert {
+contract Cert {
 }
 ```
 
@@ -90,7 +90,7 @@ We will add this `modifier` to the `issue` function. The entire source code for 
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.20;
 
-contract cert {
+contract Cert {
 
   address admin;
 
