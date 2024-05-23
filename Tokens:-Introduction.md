@@ -22,7 +22,7 @@ Apart from these classifications, we have some categories to represent different
 
 Fungibility is the feature of goods or assets to be merged, split, and interchanged with each other. An example is fiat currency. A higher denomination currency note may be replaced with an equivalent value of lower denomination notes. Both have the same value.
 
-Non-fungible tokens are non-divisible. Therefore non-fungible tokens are used to represent collectibles and unique assets like identity, certificates, etc. For example, let's consider the case of a birth certificate, which is a unique asset with an owner. Although the birth certificates may look to be identical at a glance, each birth certificate will have distinctive attributes that make them irreplaceable or impossible to swap. Therefore, you cannot exchange your birth certificate with another person's birth certificate.
+Non-fungible tokens are non-replicable and non-divisible. Therefore non-fungible tokens are used to represent collectibles and unique assets like identity, certificates, etc. For example, let's consider the case of a birth certificate, which is a unique asset with an owner. Although the birth certificates may look to be identical at a glance, each birth certificate will have distinctive attributes that make them irreplaceable or impossible to swap. Therefore, you cannot exchange your birth certificate with another person's birth certificate.
 
 Ethereum offers several easy options to create and maintain various types of tokens.
 
