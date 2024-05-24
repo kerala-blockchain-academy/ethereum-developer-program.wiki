@@ -125,5 +125,10 @@ curl http://127.0.0.1:8080/fetch?id=101
 ```
 
 If everything works fine, then we have successfully created a server-side application to communicate our deployed smart contract in the blockchain.
+<div align="center">
+<a href="https://youtu.be/yTAhYuFtMPM">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/17.%20Building%20Dapp%20Part%203%20-%20API.png" alt="DApp" width="50%" height="50%">
+</a>
 
+</div>
 </div>
