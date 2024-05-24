@@ -477,7 +477,7 @@ DeFi built on Ethereum offers numerous advantages over traditional finance:
 While DeFi holds significant promise, it's still a nascent space with several challenges to overcome:
 
 - **Scalability**: Being the most popular public blockchain, transaction fees can be higher and occasionally the network load may impose slower processing.
-- Security: The complexity of smart contracts makes them vulnerable to bugs and exploits. Rigorous auditing and security practices are crucial.
+- **Security**: The complexity of smart contracts makes them vulnerable to bugs and exploits. Rigorous auditing and security practices are crucial.
 - **Regulation**: The regulatory landscape for DeFi remains uncertain, posing challenges for wider adoption.
 - **User Experience**: DeFi's technical complexities can be a barrier to entry for less tech-savvy users.
 
