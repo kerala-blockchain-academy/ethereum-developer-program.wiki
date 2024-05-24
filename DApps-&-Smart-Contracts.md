@@ -213,4 +213,10 @@ Expand the '**STORAGE**' contract entry.
 
 Here we can access the functions written in the smart contract. Write a number onto the blockchain using the text box next to the '**store**' button and click the button. Click on the '**retrieve**' button to read the value from the blockchain.
 
+<div align="center">
+<a href="https://youtu.be/CAQWjgan9a0">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/1.%20First%20Smart%20Contract.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
 </div>
