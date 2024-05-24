@@ -1,6 +1,6 @@
 Previously, we saw that we could connect to various Ethereum networks using the MetaMask light wallet. This can also be done using the Ethereum clients.
 
-Please keep in mind that if you are actually syncing with mainnet or test networks, and if you want to run a full node, ensure good internet connectivity and storage space.
+Please keep in mind that if you are trying to sync with mainnet or test networks to run a full node,the sync time and speed will depend on your internet connectivity and available storage .
 
 After the merge update, Ethereum client layer consist of two clients: a consensus client and an execution client.
 
