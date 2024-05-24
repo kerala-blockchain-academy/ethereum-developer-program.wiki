@@ -30,7 +30,7 @@ Now try to run it in Remix IDE.
 
 In the case of inheritance, we don't need to deploy the base contract separately; rather, we need to deploy only the derived contract, which will contain the features of the base contract except the ones restricted with appropriate access modifiers.
 
-Try to deploy the DerivedOne and check the interaction section in Remix IDE. We can see the public function of the `BaseOne` contract and the functions available in `DerivedOne`.
+Try to deploy the `DerivedOne` and check the interaction section in Remix IDE. We can see the public function of the `BaseOne` contract and the functions available in `DerivedOne`.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -525,6 +525,8 @@ Solidity uses state-reverting exceptions to handle errors, which reverts all the
 
 The `revert` function can be used to flag an error and revert the current call. It is possible to provide a `string` message containing details about the error that will be passed back to the caller. The exceptions can also be triggered manually by relaying an error message to the caller.
 
+Let us see an example contract which demonstrates error-handling options. 
+
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -556,6 +558,7 @@ contract Test {
     }
 }
 ```
+Here the `checkIsOwner` function use a `require` function to check if the caller is the `owner`,if not it reverts the transaction with the message "Not owner". The `isBalanceGreaterThanZero` function has an `assert` statement to make sure the balance of the contract is greater than zero. The `checkIsOwnerAnother` function checks whether the caller is the `owner`, and reverts if caller is not `owner` stating the reason as "Not owner".
 
 # Delete & Self-Destruct
 
@@ -566,6 +569,8 @@ contract Test {
 ## `selfdestruct`
 
 If we want to remove a contract in action from blockchain, the only way to do so is to call `selfdestruct` on the contract which will send the Ether balance in the contract to the specified address and clear the storage and code associated with the contract address.
+
+In the below example, the `Test` smart contract maintains a list of books. The `deleteBookDetails` function is used to delete a specific book. It will reset the mapping value to default. The `deleteContract` function is used to send the smart contract Ether balance to the caller and destroy the smart contract. 
 
 ```solidity
 // SPDX-License-Identifier: MIT
