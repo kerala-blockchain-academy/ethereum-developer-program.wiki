@@ -505,11 +505,11 @@ Decentralized Autonomous Organizations are offering a compelling alternative to 
 2. **Governor Contract**:
    - This is the central nervous system of DAO governance. Key elements include:
      - **Proposal Submission**: The process for members to submit proposals for changes or actions within the DAO.
-     - Voting Delay: An optional period after a proposal is submitted before voting begins, allowing for review and discussion.
+     - **Voting Delay**: An optional period after a proposal is submitted before voting begins, allowing for review and discussion.
      - **Voting Period**: The timeframe for members to cast votes.
      - **Quorum**: The minimum percentage of votes required for a proposal to pass.
      - **Vote Weighting**: How voting power is calculated (e.g., one token, one vote, or alternative schemes).
-3. Timelock Contract:
+3. **Timelock Contract**:
    - This contract introduces a critical safeguard. Key functions include:
      - **Delayed Execution**: A mandatory delay between proposal approval and execution, giving the community a chance to intervene if malicious actions are passed.
      - **Role-based Permissions**: Setting up specific roles (e.g., 'Proposer', 'Executor', 'Admin') to manage the contract and control proposal execution.
