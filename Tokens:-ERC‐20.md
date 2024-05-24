@@ -445,4 +445,11 @@ contract ERC20 is Context, IERC20, IERC20Metadata {
 }
 ```
 
+<div align="center">
+<a href="https://youtu.be/ogWqKCaOAJ4">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/23.%20ERC%2020.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
+
 </div>
