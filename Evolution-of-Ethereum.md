@@ -150,7 +150,7 @@ Let us check the summary of some major upgrades in Ethereum history in the order
 
 ## 2015 - Frontier
 
-Frontier represents the first official release of Ethereum based on proof of work. This is essentially a beta release that allows developers to learn, experiment, and begin building on Ethereum. The genesis block was mined which included 8893 transactions of users who bought Ether during the official presale. Around 72 million ETH was pre-mined, of which about 12 million was allocated for the Ethereum development fund. As per the initial settings, the gas limit per block was hard-coded as 5,000 gas. Since transactions have a base cost of 21,000 gas, thus the initial blocks did not have any transactions, only the mining rewards were getting credited. This period was meant to help the miners to start their operations and adapt to the ecosystem. The frontier thawing fork was the one which enabled transaction processing.
+Frontier represents the first official release of Ethereum based on Proof of Work. This is essentially a beta release that allows developers to learn, experiment, and begin building on Ethereum. The genesis block was mined which included 8893 transactions of users who bought Ether during the official presale. Around 72 million ETH was pre-mined, of which about 12 million was allocated for the Ethereum development fund. As per the initial settings, the gas limit per block was hard-coded as 5,000 gas. Since transactions have a base cost of 21,000 gas, thus the initial blocks did not have any transactions, only the mining rewards were getting credited. This period was meant to help the miners to start their operations and adapt to the ecosystem. The frontier thawing fork was the one which enabled transaction processing.
 
 ## Frontier Thawing
 
@@ -158,7 +158,7 @@ This fork was initiated on Sep 7, 2015. This included a software update for the 
 
 This version also had “Canary contracts”, which were controlled by development team members. In fact, throughout the life of Frontier, developers have been able to undo several users’ actions on the network.
 
-To help the future upgradation to proof of stake, the difficulty bomb was introduced. Difficulty implies the effort required to mine the next block. The difficulty is adjusted automatically in order to maintain specific block times. Difficulty bombing is the act of exponentially increasing the difficulty, making it difficult for miners to keep up with the increased difficulty, eventually leading to a scenario such that no one can mine a block. This will lead to an ice age situation where no blocks are mined and the blockchain is freezed- a situation suitable for introducing the next proposed hard-fork for switching the consensus to proof of stake.
+To help the future upgradation to Proof of Stake, the difficulty bomb was introduced. Difficulty implies the effort required to mine the next block. The difficulty is adjusted automatically in order to maintain specific block times. Difficulty bombing is the act of exponentially increasing the difficulty, making it difficult for miners to keep up with the increased difficulty, eventually leading to a scenario such that no one can mine a block. This will lead to an ice age situation where no blocks are mined and the blockchain is freezed- a situation suitable for introducing the next proposed hard-fork for switching the consensus to Proof of Stake.
 
 ## 2016 - Homestead
 
@@ -202,7 +202,7 @@ A total of 6 EIPs are included in this update. The update was aimed to increase 
 
 ## 2020 - Muir Glacier
 
-The purpose of the Muir Glacier fork was to delay the difficulty bomb. As the proposed difficulty bomb was approaching, block creation times were getting extended and consequently the transaction fee was also increasing. Since the work related to proof of stake was delayed, the difficulty bomb was also delayed. This further improved the waiting time of transactions.
+The purpose of the Muir Glacier fork was to delay the difficulty bomb. As the proposed difficulty bomb was approaching, block creation times were getting extended and consequently the transaction fee was also increasing. Since the work related to Proof of Stake was delayed, the difficulty bomb was also delayed. This further improved the waiting time of transactions.
 
 ## 2021 - Berlin
 
@@ -248,14 +248,14 @@ Now the beacon chain was set to accept blocks from the Ethereum mainnet. This is
 
 ## 2022 - Paris (The Merge)
 
-The Paris upgrade triggers the execution layer’s transition from Proof of Work to Proof of Stake. The changes came into effect once the total difficulty hit a preset TERMINAL_TOTAL_DIFFICULTY (TTD) of 58750000000000000000000 on September 15, 2022. The client software was also updated so that once they receive a block exceeding the difficulty limit on the proof of work chain, they will enter a transition mode and start listening to the proof of stake layer for consensus. As soon as the consensus layer has finalized a block whose difficulty exceeds the TERMINAL_TOTAL_DIFFICULTY, the execution layer will start ignoring the PoW blocks completely. Thus signalling a complete switch to Proof of Stake.
+The Paris upgrade triggers the execution layer’s transition from Proof of Work to Proof of Stake. The changes came into effect once the total difficulty hit a preset TERMINAL_TOTAL_DIFFICULTY (TTD) of 58750000000000000000000 on September 15, 2022. The client software was also updated so that once they receive a block exceeding the difficulty limit on the Proof of Work chain, they will enter a transition mode and start listening to the Proof of Stake layer for consensus. As soon as the consensus layer has finalized a block whose difficulty exceeds the TERMINAL_TOTAL_DIFFICULTY, the execution layer will start ignoring the PoW blocks completely. Thus signalling a complete switch to Proof of Stake.
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1804_Merge-Difference.svg" alt="Merge Difference" width="100%" height="100%">
-<p>Merging proof-of-work Ethereum with Beacon chain<p>
+<p>Merging Proof of Work Ethereum with Beacon chain<p>
 </div>
 
-The Beacon chain validators produce the blocks after the TTD, officially confirming the successful transition from Proof of Work to Proof of Stake. Since the merge happened, many fields related to proof of work consensus have retired. Some of the changes were:
+The Beacon chain validators produce the blocks after the TTD, officially confirming the successful transition from Proof of Work to Proof of Stake. Since the merge happened, many fields related to Proof of Work consensus have retired. Some of the changes were:
 
 - **Difficulty**, **nonce**, **mixHash**, **ommersHash** and **ommers** fields are no longer valid.
 - Block and ommer rewards are deprecated. Rewards will be given to validators based on their stake.
@@ -263,7 +263,7 @@ The Beacon chain validators produce the blocks after the TTD, officially confirm
 
 ## 2023 - Shanghai-Capella ("Shapella")
 
-This was the first update since Ethereum switched to proof-of-stake. This has changes to the execution layer (Shanghai) as well as the consensus layer (Capella).
+This was the first update since Ethereum switched to Proof of Stake. This has changes to the execution layer (Shanghai) as well as the consensus layer (Capella).
 
 ### Shanghai summary
 
@@ -311,7 +311,7 @@ Dencun upgrade introduced the below changes:
 
 - [EIP-7045](https://eips.ethereum.org/EIPS/eip-7045)- Increase Max Attestation Inclusion Slot: The attestations (votes) of validators are used to decide the fork-choice rule LMD GHOST used in Ethereum. Attestations for a specific slot must be included in a block within a specific time period, after which it is considered invalid. This time period is extended by this upgrade so that more validator attestations will be considered before deciding on a fork choice. The more the attestations, the more will be the efficiency of LMD-GHOST.
 
-- [EIP-7514](https://eips.ethereum.org/EIPS/eip-7514) -Add Max Epoch Churn Limit: The churn limit restricts the number of validators that can enter or exit the Ethereum network during an epoch. This is adjusted in such a way that the proof of stake consensus works in a stable manner. The churn limit was a variable which is adjusted based on the number of active validators. This EIP sets Ethereum’s churn limit as 8, thereby decreasing the growth of the validator set.
+- [EIP-7514](https://eips.ethereum.org/EIPS/eip-7514) -Add Max Epoch Churn Limit: The churn limit restricts the number of validators that can enter or exit the Ethereum network during an epoch. This is adjusted in such a way that the Proof of Stake consensus works in a stable manner. The churn limit was a variable which is adjusted based on the number of active validators. This EIP sets Ethereum’s churn limit as 8, thereby decreasing the growth of the validator set.
 
 - [EIP-7516](https://eips.ethereum.org/EIPS/eip-7516)- BLOBBASEFEE opcode: Add a BLOBBASEFEE (0x4a) instruction that returns the value of the blob base-fee of the current block it is executing in.
 
