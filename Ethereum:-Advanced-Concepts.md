@@ -567,30 +567,30 @@ The approval process for issuing certificates in universities can involve severa
 
 # Communication Libraries
 
-Smart contracts residing on the Ethereum blockchain offer a fascinating way to create decentralized, trustless applications. To interact with these smart contracts, popular libraries like web3.js or ethers.js streamline the process. However, there are scenarios where building a custom communication layer might be a preferable or necessary choice.
+Smart contracts residing on the Ethereum blockchain offer a fascinating way to create decentralized, trustless applications. To interact with these smart contracts, popular libraries like web3.js or ethers.js streamline the process.  However, there are scenarios where building a custom communication layer might be a preferable or necessary choice.
 
 ## The Need for Custom Communication Layers
 
-- **Specialized Use Cases**: Libraries like web3.js are comprehensive but they are of generic nature. If you have a highly specific use case for your smart contract interactions, building a custom layer allows you to tailor it precisely to your requirements, potentially optimizing performance.
-- **Enhanced Control**: Using established libraries means relying on their structures and abstractions. A custom communication layer grants you complete control over the interaction mechanisms and data handling.
-- **Potential Performance Gains**: While libraries are powerful, they add overhead. In performance-critical scenarios, a custom, barebones approach could offer speed improvements, albeit at the cost of development time.
+* **Specialized Use Cases**: Libraries like web3.js are comprehensive but  they are of generic nature. If you have a highly specific use case for your smart contract interactions, building a custom layer allows you to tailor it precisely to your requirements, potentially optimizing performance.
+* **Enhanced Control**: Using established libraries means relying on their structures and abstractions. A custom communication layer grants you complete control over the interaction mechanisms and data handling.
+* **Potential Performance Gains**: While libraries are powerful, they add overhead. In performance-critical scenarios, a custom, barebones approach could offer speed improvements, albeit at the cost of development time.
 
 ## The Mechanics
 
 Building a custom communication layer for Ethereum smart contracts involves these core elements:
 
-- **Ethereum JSON-RPC API**: Your primary interface to the Ethereum network is through its JSON-RPC API. This API exposes a set of methods that allow you to query blockchain data and send transactions. Understanding its specifications is essential.
-- **ABI Encoding**: Smart contracts define their interface using an Application Binary Interface (ABI). The ABI describes the contract's functions and parameters. You'll need to encode function calls and decode responses according to this ABI for meaningful communication.
-- **Transaction Construction**: To execute smart contract functions, you must assemble transactions. Transactions contain data like the target smart contract address, the function to be called, encoded parameters, gas limits, and potentially a value (if the function involves Ether transfers).
-- **Transaction Signing**: Ethereum transactions must be cryptographically signed using your private key. This ensures authenticity and prevents tampering. You'll need a suitable mechanism to handle the signing process.
-- **Transaction Submission**: Finally, you'll broadcast the signed transaction to the Ethereum network via an Ethereum node.
+* **Ethereum JSON-RPC API**: Your primary interface to the Ethereum network is through its JSON-RPC API. This API exposes a set of methods that allow you to query blockchain data and send transactions. Understanding its specifications is essential. ([invalid URL removed])
+* **ABI Encoding**: Smart contracts define their interface using an Application Binary Interface (ABI). The ABI describes the contract's functions and parameters. You'll need to encode function calls and decode responses according to this ABI for meaningful communication.
+* **Transaction Construction**: To execute smart contract functions, you must assemble transactions. Transactions contain data like the target smart contract address, the function to be called, encoded parameters, gas limits, and potentially a value (if the function involves Ether transfers).
+* **Transaction Signing**: Ethereum transactions must be cryptographically signed using your private key. This ensures authenticity and prevents tampering. You'll need a suitable mechanism to handle the signing process.
+* **Transaction Submission**: Finally, you'll broadcast the signed transaction to the Ethereum network via an Ethereum node.
 
-## Limitations of a Custom Communication Layer
+## Limitations
+* **Increased Development Time**: Rolling your own solution is inherently more time-consuming than utilizing existing, well-tested libraries.
+* **Security Considerations**: There's greater responsibility in handling transactions, signing, and security, especially when compared to mature libraries that have been battle-tested.
+* **Reliance on JSON-RPC**: Ethereum's JSON-RPC API might not always be the most efficient way to interact with the blockchain, particularly for complex or frequent data requests.
 
-- **Increased Development Time**: Rolling your own solution is inherently more time-consuming than utilizing existing, well-tested libraries.
-- **Security Considerations**: There's a greater responsibility in handling transactions, signing, and security, especially when compared to mature libraries that have been battle-tested.
-- **Reliance on JSON-RPC**: Ethereum's JSON-RPC API might not always be the most efficient way to interact with the blockchain, particularly for complex or frequent data requests.
+Deciding whether to build a custom communication layer for Ethereum smart contracts comes down to a balance between control, customization needs, and development resources. In the majority of cases,  web3.js or ethers.js provide excellent abstractions and save considerable development time.  Yet, for specific use cases or the desire for in-depth understanding, the custom route might prove invaluable.
 
-Deciding whether to build a custom communication layer for Ethereum smart contracts comes down to a balance between control, customization needs, and development resources. In the majority of cases, web3.js or ethers.js provide excellent abstractions and save considerable development time. Yet, for specific use cases or the desire for in-depth understanding, the custom route might prove invaluable.
 
 </div>
