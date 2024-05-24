@@ -202,7 +202,7 @@ A total of 6 EIPs are included in this update. The update was aimed to increase 
 
 ## 2020 - Muir Glacier
 
-The purpose of the Muir Glacier fork was to delay the difficulty bomb. As the proposed difficulty bomb as aproaching, block creation times were getting extended and consequently the transaction fee was also getting increased. Since the work related to proof of stake was delayed, difficulty bomb was also delayed. This further improved the waiting time of transactions.
+The purpose of the Muir Glacier fork was to delay the difficulty bomb. As the proposed difficulty bomb was approaching, block creation times were getting extended and consequently the transaction fee was also increasing. Since the work related to proof of stake was delayed, the difficulty bomb was also delayed. This further improved the waiting time of transactions.
 
 ## 2021 - Berlin
 
@@ -218,11 +218,11 @@ This fork introduced 4 main EIPs in Ethereum.
 
 ## 2021 - London
 
-This upgrade Implemented 5 EIPs -EIP-1559,EIP 3198, EIP 3541, EIP 3554 and EIP 3529. We have already discussed EIP-1559, the other upgrades are:
+This upgrade implemented 5 EIPs -EIP-1559, EIP 3198, EIP 3541, EIP 3554 and EIP 3529. We have already discussed EIP-1559; the other upgrades are:
 
 - EIP-3198- added a new BASEFEE opcode that returns the value of the base fee of the current block, which will be useful for smart contracts, based on the fee changes as per the 1559 proposal. This can help to reduce the cost of executing smart contracts by providing more accurate information about the minimum required fees for transactions. It can also reduce the number of failed transactions due to insufficient fees.
 
-- EIP-3541- Every time the EVM processes an instruction, it should do a series of checks regarding the existence of that instruction, compatibility with the environment, gas availability etc. EVM Object Format (EOF) brings a structure to smart contracts so that the EVM can analyze a smart contract before it is deployed on-chain and if it fails, it can be rejected outright. This EIP specified a byte sequence that doesn’t exist in any of the already deployed contracts. Starting from a specific block number, any new code deployment is restricted if it commences with the that specific sequence. The proposal suggests disallowing the starting byte of the format to narrow down the analysis to the contracts which were deployed before this fork.
+- EIP-3541- Every time the EVM processes an instruction, it should do a series of checks regarding the existence of that instruction, compatibility with the environment, gas availability etc. EVM Object Format (EOF) brings a structure to smart contracts so that the EVM can analyze a smart contract before it is deployed on-chain and if it fails, it can be rejected outright. This EIP specified a byte sequence that doesn’t exist in any of the already deployed contracts. Starting from a specific block number, any new code deployment is restricted if it commences with that specific sequence. The proposal prohibits the starting byte of the format from narrowing down the analysis to the contracts which were deployed before this fork.
 
 - EIP-3554: This update was launched to delay the difficulty bomb further so that it will not happen before the Merge.
 
