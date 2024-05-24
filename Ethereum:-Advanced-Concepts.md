@@ -525,9 +525,9 @@ Decentralized Autonomous Organizations are offering a compelling alternative to 
    - Token holders cast votes according to pre-defined rules (often 'yes', 'no', 'abstain').
    - Voting power is usually proportional to token holdings.
 3. Execute the Proposal:
-   - **Reaching Quorum**: If the quorum is met, the proposal is considered successful.
-   - **Timelock Queue**: The proposal enters the Timelock queue.
-   - **Execution**: After the delay, the proposal can be executed, affecting changes to the DAO's contracts, treasury, or rules.
+   - Reaching Quorum: If the quorum is met, the proposal is considered successful.
+   - Timelock Queue: The proposal enters the Timelock queue.
+   - Execution: After the delay, the proposal can be executed, affecting changes to the DAO's contracts, treasury, or rules.
 
 ## Note
 
