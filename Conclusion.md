@@ -1,3 +1,5 @@
+<div align="justify">
+
 We hope this course helped you gain the basic skills needed to be an Ethereum developer. The knowledge and skills you've acquired in this course are the building blocks for a future filled with endless possibilities. Ethereum ecosystem is ever expanding and the only way to keep up with the pace is to be a continuous learner. The blockchain world is constantly evolving, and we encourage you to stay curious, keep learning, and continue exploring the vast landscape of decentralised applications.
 
 Kerala Blockchain Academy (KBA) will always support you on this journey. We invite you to stay connected with us and join our community to explore the vast Ethereum ecosystem together.
@@ -5,3 +7,6 @@ Stay updated on career opportunities and course updates by following us on [Link
 
 Thank you once again for being a part of this course. We wish you all the very best in your Ethereum endeavours.
 Kindly mark your feedback and suggestions [here](https://forms.gle/LkxavEoky26LaUnQ6).
+
+</div>
+
