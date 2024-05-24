@@ -585,7 +585,7 @@ Building a custom communication layer for Ethereum smart contracts involves thes
 - **Transaction Signing**: Ethereum transactions must be cryptographically signed using your private key. This ensures authenticity and prevents tampering. You'll need a suitable mechanism to handle the signing process.
 - **Transaction Submission**: Finally, you'll broadcast the signed transaction to the Ethereum network via an Ethereum node.
 
-## Limitaions of a Custom Communication Layer
+## Limitations of a Custom Communication Layer
 
 - **Increased Development Time**: Rolling your own solution is inherently more time-consuming than utilizing existing, well-tested libraries.
 - **Security Considerations**: There's a greater responsibility in handling transactions, signing, and security, especially when compared to mature libraries that have been battle-tested.
