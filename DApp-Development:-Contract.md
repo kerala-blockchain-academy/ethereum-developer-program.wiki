@@ -163,4 +163,10 @@ Now open the Remix IDE.
 - Connect to the Hardhat node client using the '**Hardhat Provider**' in Remix IDE and deploy the contract.
 - Issue and retrieve certificates using the deployed instance.
 
+<div align="center">
+<a href="https://youtu.be/dqHYX-bwl1g">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/14.%20Building%20Dapp%20Part%201%20-%20Smart%20Contract.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
 </div>
