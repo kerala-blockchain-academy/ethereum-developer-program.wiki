@@ -4,7 +4,7 @@
 
 Blockchain creates an isolated system environment which is separated from the real world. Smart contracts can only passively receive the data into the chain but cannot actively obtain the data out of the chain. A large number of blockchain use cases are based on retrieving and storing real-time data: like location, temperature, price, quantity, quality etc. For this, we need specific services that can feed real-time data onto smart contracts. They are termed Oracles.
 
-Oracle is comprised of an entire system that collects off-chain data, verifies it, and transmits it to smart contracts on the blockchain. An Oracle may consist of three elements.
+Oracle comprises an entire system that collects off-chain data, verifies it, and transmits it to smart contracts on the blockchain. An Oracle may consist of three elements.
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-17/1701_Oracle.svg" alt="Oracle" width="100%" height="100%">
