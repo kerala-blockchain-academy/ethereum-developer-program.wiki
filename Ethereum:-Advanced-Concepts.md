@@ -64,6 +64,7 @@ This contract will act as a reference point for other contracts in the blockchai
 
 The `setPriceData` is the function used to update the Ether value in USD, which is stored as a state variable `ethPrice`. Since `ethPrice` is declared as `public` by default, it acts like a getter function.
 
+Save the below code in a file `initOracle.js`
 '**initOracle.js**' is the offline program used to update the on-chain contract.
 
 ```js
@@ -95,7 +96,6 @@ async function initOracle() {
   }
 }
 ```
-
 This off-chain program will get the Ether price data from API. Here, at regular intervals (as specified by `timer`), the `initOracle` function will call the API, get the Ether price, and store it in the `OracleV1` contract using the `setPriceData` function. So now the value is present on the blockchain, in the `OracleV1` contract. Now any other contract can get the value from the `OracleV1` contract.
 
 ### Contract Deployment
@@ -136,7 +136,7 @@ contract OracleV2 {
 
     event PriceDataRequest();
 
-    // event is emitted when the contract makes a request
+    // event is emitted when another contract calls this function to make a request
     function requestPriceData() public {
        emit PriceDataRequest();
     }
@@ -152,7 +152,8 @@ contract OracleV2 {
 
 `updatePriceData()` function is used to set a new value to the priceData.
 
-'**eventOracle.js**' is the off-chain program that interacts with `OracleV2` contract.\
+Add the below code in a file `eventOracle.js`
+'**eventOracle.js**' is the off-chain program that interacts with `OracleV2` contract.
 
 ```js
 import 'dotenv/config'
