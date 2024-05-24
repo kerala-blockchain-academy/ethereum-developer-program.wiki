@@ -229,7 +229,7 @@ contract Storage {
 These are special variables that exist in the global workspace and provide information about the blockchain and transaction properties. Some examples are:
 
 - `msg.sender`: returns an address, that of the sender of the message
-- `now`: current block timestamp UNIX timestamp format.
+- `timestamp`: current block timestamp UNIX timestamp format.
   The complete list is available [here](https://docs.soliditylang.org/en/v0.8.25/units-and-global-variables.html).
 
 ```solidity
@@ -248,6 +248,7 @@ contract Storage {
     }
 }
 ```
+In the above example, the `msgSender` function will return the address which has invoked that function. The function `getTime` will return the block timestamp.
 
 ## Who can access a Contract?
 
@@ -497,7 +498,7 @@ contract FunctionTest {
     }
 }
 ```
-
+Once deployed, you may notice that the setVar1 function is not available in the remix interface. Since it is a private function, it can only be invoked within the smart contract and thus not available for external users.
 ## Function Mutability Modifier
 
 The mutability of a function means the extent of interaction of a function with the blockchain state. The function mutability is categorized into four:
@@ -552,6 +553,7 @@ contract FunctionMutability {
     }
 }
 ```
+The `get` function returns the value of a state variable, and hence, it views the state. The `calculate` function is operating on the given input parameters only. Since it does not affect the state, it is tagged as pure. The `sendEther` function accepts Ether and thus it is marked as payable.  
 
 ## Custom Modifier
 
@@ -573,7 +575,7 @@ Let us write a modifier that will check an integer input value, and if the input
 First, let us write a function called isItGreaterthanFive, which will take an integer as input and simply return a true value if nothing else happens.
 
 ```solidity
-function isItGreaterthanFive(int value) pure public returns(bool) {
+function isItGreaterThanFive(int value) pure public returns(bool) {
     return true;
 }
 ```
@@ -598,7 +600,7 @@ modifier yesItIs(int _value) {
 Let us integrate this into our function.
 
 ```solidity
-function isItGreaterthanFive(int value) pure public yesItIs(value) returns(bool) {
+function isItGreaterThanFive(int value) pure public yesItIs(value) returns(bool) {
     return true;
 }
 ```
@@ -616,7 +618,7 @@ contract Test {
         _;
     }
 
-    function isItGreaterthanFive(int value) pure public yesItIs(value) returns(bool) {
+    function isItGreaterThanFive(int value) pure public yesItIs(value) returns(bool) {
         return true;
     }
 }
@@ -684,7 +686,7 @@ if (condition) {
 }
 ```
 
-Now let's look at the below example, which aims to find the largest number amongst three numbers.
+Now let's look at the example below, which aims to find the largest of the three numbers.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -795,6 +797,7 @@ contract MyContract {
     }
 }
 ```
+During each iteration of the loop, we get the last digit(remainder) of the current number (num) add it to previous last digit and remove the last digit of the number(num) by dividing it with 10 and ignoring the decimal. The process is continued until all the digits of the number is extracted.
 
 The `while` loop and `for` loop are also known as the entry control loop as the condition is evaluated before processing a body of the loop.
 
@@ -850,6 +853,7 @@ contract MyContract {
     }
 }
 ```
+Here we are using a `continue` conditionally inside the loop. If the value of `i` is 1, the following statement is skipped and execution continues from next iteration of the loop.
 
 - `break` - will exit the loop.
 
@@ -868,6 +872,7 @@ contract MyContract {
     }
 }
 ```
+Here we are using a `break` conditionally inside the loop. If the value of `i` is 5, the remaining loop execution is skipped and execution resumes from statement after the loop.
 
 # Arrays
 
