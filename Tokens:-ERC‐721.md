@@ -694,5 +694,10 @@ contract ERC721 is Context, ERC165, IERC721, IERC721Metadata {
 }
 
 ```
+<div align="center">
+<a href="https://youtu.be/EgsltTb6QQE">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/24.%20ERC%20721.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
 
 </div>
