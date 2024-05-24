@@ -182,7 +182,7 @@ After the DAO hack, the network witnessed several Denial of Service (DoS) attack
 
 The empty transactions by attackers were followed by empty accounts. Attackers created empty accounts, and they transferred zero balances. Though the accounts contained no data, the transactions were processed and included in the blocks, which delayed normal transactions. It affected the block creation time also.
 
-To counter this attack, another fork was implemented to change the cost of some transaction codes, to remove a large number of empty accounts that were a result of earlier DoS attacks. It also adds replay attack protection, which prevents copying of transactions from one Ethereum chain and circulating it in another chain.
+To counter this attack, another fork was implemented to change the cost of some transaction codes, to remove a large number of empty accounts that were a result of earlier DoS attacks. It also added replay attack protection, which prevented copying of transactions from one Ethereum chain and circulating it in another chain.
 
 ## Metropolis hard fork
 
