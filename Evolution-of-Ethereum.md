@@ -113,9 +113,9 @@ The standard offers the basic functionality to track and transfer NFTs. EIP-721 
 
 ### EIP-3675: The Merge
 
-This proposal resulted in Ethereum switching from its original computationally complex and expensive proof-of-work consensus mechanism to the less energy-intensive Proof-of-Stake system.
+This proposal resulted in Ethereum switching from its original computationally complex and expensive Proof of Work consensus mechanism to the less energy-intensive Proof of Stake system.
 
-This upgrade was authored by Vitalik, Danny Ryan and Mikhail Kalinin. This upgarde includes changes to the block structure, block processing, fork choice rule and network interface inorder to transition Ethereum from Proof-of-Work (PoW) consensus to the more sustainable Proof-of-Stake (PoS).
+This upgrade was authored by Vitalik, Danny Ryan and Mikhail Kalinin. This upgarde includes changes to the block structure, block processing, fork choice rule and network interface inorder to transition Ethereum from Proof of Work (PoW) consensus to the more sustainable Proof of Stake (PoS).
 
 This was successfully executed in 2022 and resulted in a 99.95% decrease in energy consumption.
 
@@ -248,7 +248,7 @@ Now the beacon chain was set to accept blocks from the Ethereum mainnet. This is
 
 ## 2022 - Paris (The Merge)
 
-The Paris upgrade triggers the execution layer’s transition from proof-of-work to proof-of-stake. The changes came into effect once the total difficulty hit a preset TERMINAL_TOTAL_DIFFICULTY (TTD) of 58750000000000000000000 on September 15, 2022. The client software was also updated so that once they receive a block exceeding the difficulty limit on the proof of work chain, they will enter a transition mode and start listening to the proof of stake layer for consensus. As soon as the consensus layer has finalized a block whose difficulty exceeds the TERMINAL_TOTAL_DIFFICULTY, the execution layer will start ignoring the PoW blocks completely. Thus signalling a complete switch to proof of stake.
+The Paris upgrade triggers the execution layer’s transition from Proof of Work to Proof of Stake. The changes came into effect once the total difficulty hit a preset TERMINAL_TOTAL_DIFFICULTY (TTD) of 58750000000000000000000 on September 15, 2022. The client software was also updated so that once they receive a block exceeding the difficulty limit on the proof of work chain, they will enter a transition mode and start listening to the proof of stake layer for consensus. As soon as the consensus layer has finalized a block whose difficulty exceeds the TERMINAL_TOTAL_DIFFICULTY, the execution layer will start ignoring the PoW blocks completely. Thus signalling a complete switch to Proof of Stake.
 
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-18/1804_Merge-Difference.svg" alt="Merge Difference" width="100%" height="100%">
