@@ -19,6 +19,7 @@
   - [Applications of Smart Contract](https://github.com/ananthanir/ethereum-developer-program/wiki/DApps-&-Smart-Contracts#applications-of-smart-contract)
   - [First Smart Contract](https://github.com/ananthanir/ethereum-developer-program/wiki/DApps-&-Smart-Contracts#first-smart-contract)
   - [Executing Smart Contract](https://github.com/ananthanir/ethereum-developer-program/wiki/DApps-&-Smart-Contracts#executing-smart-contract)
+- [MetaMask Wallet & Ether](https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/wiki/MetaMask-Wallet-&-Ether)
 - [Solidity: Basics](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Basics)
   - [Basic Data Types](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Basics#basic-data-types)
   - [Solidity Variables](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Basics#solidity-variables)
