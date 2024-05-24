@@ -317,7 +317,7 @@ Rollups are categorized based on the nature of the proof.
 Optimistic rollups are less expensive and suitable for general-purpose computations.
 Generally optimistic rollups are EVM-compatible. However, they have limited throughput. Though the proof computation is technically challenging and costly, ZK-rollups offer better data compression and faster finality. This makes ZK-rollups fit for financial applications. EVM compatibility of ZK-rollups is an active research area.
 
-The proofs ensure that even if the validators/operators of the rollup act wrongly, they cannot steal any funds since the ultimate security guarantees are derived from Ethereum.
+The proofs ensure that even if the validators/operators of the rollup act fraudulently, they cannot steal any funds since the ultimate security guarantees are derived from Ethereum.
 
 # Zero Knowledge Proof
 
