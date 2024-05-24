@@ -104,12 +104,12 @@ While a computer-run program represents a set of instructions for a specific tas
 
 Now to understand the structure and working of a smart contract, let's write a simple smart contract in Solidity. We will stick to **Solidity**, the most popular smart contract language, to code our smart contracts. The below program is used to store and retrieve an integer value from the blockchain network. This integer will be stored in a variable called `number`.
 
-Let us understand the Storage smart contract.
-
 <div align="center">
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-2/206_First-Contract.svg" alt="First Contract" width="75%" height="75%">
 <p>Storage.sol<p>
 </div>
+
+Let us understand the Storage smart contract.
 
 When writing a contract using Solidity language we need to specify the [SPDX-License-Identifier tag](https://spdx.github.io/spdx-spec/appendix-V-using-SPDX-short-identifiers-in-source-files/) for the source file.
 
@@ -193,7 +193,9 @@ contract Storage {
 }
 ```
 
-We use an online IDE called `Remix IDE` to run our smart contract program. Kindly go to https://remix.ethereum.org/
+Now, we need to execute our smart contract. For that we will use a simple tool called Remix IDE. Remix IDE is an open-source Ethereum IDE which is available as a web and desktop application. It has options to write, compile, debug and deploy Solidity code. It is the preferred tool for learning smart contract development and familiarizing the Ethereum network. 
+
+Kindly go to https://remix.ethereum.org/
 
 The site will show you a quick review of its function. Kindly read through it. After that, create a new file by clicking on the '**Create New File**' symbol in the top left corner.
 
