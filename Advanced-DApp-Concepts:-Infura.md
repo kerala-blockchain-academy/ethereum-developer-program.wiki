@@ -67,4 +67,10 @@ Afterwards, run the application and see the changes yourself.
 npm run dev
 ```
 
+<div align="center">
+<a href="https://youtu.be/flvaxqMF1Kc">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/19.%20Building%20Dapp%20Part%205%20Infura.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
 </div>
