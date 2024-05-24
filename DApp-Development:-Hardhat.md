@@ -214,4 +214,10 @@ CertModule#Cert - 0x5FbDB2315678afecb367f032d93F642f64180aa3
 
 For further communication with the smart contract, we can use the abi from the '**CertModule#Cert.json**' file inside the '**ignition/deployments/chain-ID/artifacts**' folder. The contract address is displayed on the console. If we want, we can use the '**deployed_addresses.json**' file inside the '**ignition/deployments/chain-ID**' folder.
 
+<div align="center">
+<a href="https://youtu.be/HvV2N1IZ2vU">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/15.%20Building%20Dapp%20Part%202%20-%20Hardhat.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
 </div>
