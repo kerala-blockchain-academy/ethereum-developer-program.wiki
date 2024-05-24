@@ -376,5 +376,10 @@ function App() {
 
 export default App
 ```
+<div align="center">
+<a href="https://youtu.be/EY97_4WytpM">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/18.%20Building%20Dapp%20Part%204%20Client%20Side.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
 
 </div>
