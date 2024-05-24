@@ -700,4 +700,10 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
 }
 ```
 
+<div align="center">
+<a href="https://youtu.be/L7JqqwYzVd0">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/25.%20ERC%201155.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
 </div>
