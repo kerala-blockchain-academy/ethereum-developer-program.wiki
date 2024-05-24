@@ -230,7 +230,7 @@ This upgrade implemented 5 EIPs -EIP-1559, EIP 3198, EIP 3541, EIP 3554 and EIP 
 
 ## 2021 - Altair
 
-The Altair upgrade was the first scheduled upgrade for the Beacon chain.[ Beacon Chain](https://ethereum.org/en/roadmap/beacon-chain/). It introduced "sync committees"— which makes it possible for light clients, like mobile phones, to act as validators, proposing and voting for blocks on the Beacon Chain. It also updated the beacon chain reward and penalty accounting. Unlike miners, validators are penalized if they disconnect from the network for long periods of time or if they attempt any malicious activity, like proposing two blocks at the same height. This upgrade increased these penalties, motivating validators to stay connected and behave genuinely.
+The Altair upgrade was the first scheduled upgrade for the [ Beacon Chain](https://ethereum.org/en/roadmap/beacon-chain/). It introduced "sync committees"— which makes it possible for light clients, like mobile phones, to act as validators, proposing and voting for blocks on the Beacon Chain. It also updated the beacon chain reward and penalty accounting. Unlike miners, validators are penalized if they disconnect from the network for long periods of time or if they attempt any malicious activity, like proposing two blocks at the same height. This upgrade increased these penalties, motivating validators to stay connected and behave genuinely.
 
 ## 2021 - Arrow Glacier
 
