@@ -115,7 +115,7 @@ The execution order of the constructor in the inheritance hierarchy will follow 
 
 # Function Overload
 
-The instance in which a contract has multiple functions with the same name but different parameters is called **function overloading**.
+The instance in which a contract has multiple functions with the same name but different parameters is called **function overloading**. In the Test contract, we have functions of the name sum. First sum function adds two numbers and returns the result, second one adds three number, and finally third one adds three numbers.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -157,6 +157,8 @@ The base contract function can be overridden by the derived contract to change t
 
 Apart from changing the process defined inside the function, the overriding function can change the function's visibility from `external` to `internal`. The function's mutability can be changed from `non-payable` to `view` and `view` to `pure`. The exception here is that `payable` functions can't be changed to any other mutability.
 
+The contract Test has a virtual function to add two numbers. It is overridden by the child contract A to find product of two numbers.
+
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -178,7 +180,7 @@ contract A is Test {
 
 A contract can be called an abstract contract when at least one of the functions in the contract lacks a definition. In this case, it must be marked as an abstract contract using the keyword `abstract`.
 
-_**Note**: The contract can be marked abstract even if all the functions are defined._
+Here, the abstract contract `Test` has an undefined function `sum`. 
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -193,9 +195,10 @@ abstract contract Test {
 }
 ```
 
-The abstract contract can't be deployed directly; it must be inherited by another contract to be deployed.
+_**Note**: A contract can be marked abstract even if all the functions are defined._
 
-_**Note**: If the inherited contract does not define the undefined function in the abstract contract, the child contract should also be marked abstract._
+The abstract contract can't be deployed directly; it must be inherited by another contract to be deployed. Let us write another contract, `A`, as a child of the abstract contract, `Test` and define the function `sum`.
+
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -216,6 +219,9 @@ contract A is Test {
     }
 }
 ```
+Try to deploy the contract `A`, and interact with it.
+
+_**Note**: If the inherited contract does not define the undefined function in the abstract contract, the child contract should also be marked abstract._
 
 # Constructor
 
@@ -247,7 +253,7 @@ contract A {
 }
 ```
 
-If the constructor has arguments, they need to be passed and inherited at the time of contract creation. If a derived contract does not pass arguments, it should be marked as abstract.
+If the constructor has arguments, they need to be passed and inherited at the time of contract creation. A derived contract should be marked as abstract if it does not pass arguments.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -268,7 +274,8 @@ contract C {
 
 abstract contract D is A {}
 ```
-
+Contract `A` has a constructor that initializes its state variable number. When contract `B` inherits `A`, it should also pass the input for the constructor. Contract `C` is defining an instance of contract `A`, using the `new` keyword and passing the constructor parameter.
+ 
 If you want to initialize the base contract constructor inside the derived contract, it can be done as follows.
 
 ```solidity
@@ -312,6 +319,7 @@ contract A is B, C, D {
     }
 }
 ```
+Here contract `A` is inheriting `B`, `C`, and `D` smart contracts. All the individual constructors are invoked within the constructor of `A`.
 
 We can also incorporate constructor with the function `modifier`. In the following example, we set the address of the entity who deploys the contract as `owner`. Using modifier, we can write a function only accessible to this particular address.
 
@@ -338,6 +346,7 @@ contract Test {
     }
 }
 ```
+Here constructor sets the owner variable. The modifier check whether caller is the owner. Any function which is a privilege of owner can make use of this modifier to implement the access restriction. 
 
 # Interface
 
@@ -370,6 +379,8 @@ contract A is Test {
 }
 ```
 
+The interface Test has only declared two functions, `calculate` and `sum`. The contract `A`, which inherits the interface, overrides and defines these functions.
+
 # Library
 
 A library is similar to a contract but is only deployed once to a specific address and reused many times. Libraries enable a modular way of development.
@@ -385,7 +396,7 @@ A library is similar to a contract but is only deployed once to a specific addre
 Libraries in Solidity are considered stateless, so the following restrictions are applicable.
 
 - Cannot have state variables
-- Cannot hold or receive ether
+- Cannot hold or receive Ether
 - Cannot inherit nor be inherited
 - Cannot be destroyed
 
@@ -413,12 +424,13 @@ contract LibraryTest {
     }
 }
 ```
+The `LibraryTest` contract uses the `Lib` in it. It should first attach the library to the datatypes. Inside the function `getPower`, it invokes the library function `powerOf`. The first parameter is used to invoke the function and the second parameter is passed as an input.
 
 # Receive and Fallback Functions
 
 ## Receive
 
-The `receive` function enables the contract to receive ether, just like transferring ether between two externally owned accounts. The receive function should be of external visibility with payable mutability. It neither has any arguments nor returns anything.
+The `receive` function enables the contract to receive Ether, just like transferring Ether between two externally owned accounts. The receive function should be of external visibility with payable mutability. It neither has any arguments nor returns anything.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -431,7 +443,7 @@ contract Test {
 
 ## Fallback
 
-The `fallback` function is triggered when the call to the contract does not match any existing function signature. In the case of a contract with no receive function and a call containing ether transactions, the fallback function has to be marked payable to receive ether. The fallback function should be of external visibility. The function neither has any argument nor returns anything.
+The `fallback` function is triggered when the call to the contract does not match any existing function signature. In the case of a contract with no receive function and a call containing Ether transactions, the fallback function has to be marked payable to receive Ether. The fallback function should be of external visibility. The function neither has any argument nor returns anything.
 
 ```solidity
 
@@ -553,7 +565,7 @@ contract Test {
 
 ## `selfdestruct`
 
-If we want to remove a contract in action from blockchain, the only way to do so is to call `selfdestruct` on the contract which will send the ether balance in the contract to the specified address and clear the storage and code associated with the contract address.
+If we want to remove a contract in action from blockchain, the only way to do so is to call `selfdestruct` on the contract which will send the Ether balance in the contract to the specified address and clear the storage and code associated with the contract address.
 
 ```solidity
 // SPDX-License-Identifier: MIT
