@@ -19,7 +19,7 @@ The community is working on all the upgrades in parallel. Some upgrades are lowe
 [Vitalik Buterin, co-founder of Ethereum, proposed a vision for the Ethereum roadmap](https://twitter.com/VitalikButerin/status/1741190491578810445) that was organized into several categories related to their effects on Ethereum's architecture. It included:
 
 - **The Merge**: switch of consensus from PoW to PoS
-- **The Surge**: improving scalability by and data sharding
+- **The Surge**: improving scalability by data sharding
 - **The Scourge**: censorship resistance, decentralization and protocol risks from MEV
 - **The Verge**: easy verification of blocks
 - **The Purge**: reducing the computational costs of running nodes and simplifying the protocol
@@ -85,7 +85,7 @@ The full list of EIPs is available [here](https://eips.ethereum.org/all).
 
 ### EIP-2: Homestead Hard-fork Changes
 
-This is the first EIP that was published a month after the repository appeared. It belongs to the Standards Track category and was advanced by Vitalik. It included multiple changes including increasing the gas cost for creating contracts via transactions from 21,000 to 53,000.
+This is the first EIP that was published a month after the repository appeared. It belongs to the Standards Track category. It included multiple changes including increasing the gas cost for creating contracts via transactions from 21,000 to 53,000.
 
 ### EIP-1559: Fee market change
 
