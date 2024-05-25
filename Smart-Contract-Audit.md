@@ -145,3 +145,9 @@ Summarizes the audit's key takeaways, including:
 Smart contract audits provide a multitude of benefits for blockchain projects. Foremost is the enhanced security they provide – identifying issues before deployment can prevent disastrous hacks and loss of user funds. Audits also instil trust within the community, demonstrating a commitment to the safety of the project. Moreover, audits can flag areas where a contract's code can be optimized, leading to reduced transaction costs (gas fees) and a more seamless user experience. Smart contracts that have undergone successful audits tend to attract greater adoption and investment.
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/wiki/Solidity:-By-Examples"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum:-Advanced-Concepts"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
