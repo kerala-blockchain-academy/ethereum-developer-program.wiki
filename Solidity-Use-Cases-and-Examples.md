@@ -53,4 +53,7 @@ An example of the **super** keyword's functionality in Solidity
 <img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/13.%20Solidity%20Contract%20Developmetn%20Exampes%204.png" alt="DApp" width="50%" height="50%">
 </a>
 </div>
+
+Check out the Solidity cheat sheet from [here](https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/docs/Solidity_Cheat-Sheet.pdf).
+
 </div>
