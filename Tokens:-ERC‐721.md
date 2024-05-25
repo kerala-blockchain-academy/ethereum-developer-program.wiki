@@ -701,3 +701,9 @@ contract ERC721 is Context, ERC165, IERC721, IERC721Metadata {
 </div>
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens:-ERC%E2%80%9020"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens:-ERC%E2%80%901155"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
