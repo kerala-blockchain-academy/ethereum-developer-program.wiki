@@ -344,4 +344,10 @@ const message = await contract.retrieve()
 console.log('Message:', message)
 ```
 
+<div align="center">
+<a href="https://youtu.be/NHJf_CXGzYs">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/20.%20Solc%20And%20Ether%20JS.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
 </div>
