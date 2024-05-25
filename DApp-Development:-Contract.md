@@ -123,6 +123,14 @@ contract Cert {
 }
 ```
 
+# Installing NodeJS
+
+<div align="center">
+<a href="https://youtu.be/0yfPPJkETzw">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/16.%20Installing%20Nodejs.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
 # Run an Ethereum Simulation
 
 Now that we have written our contract and designed our frontend, the next step is to compile and deploy the contract.
