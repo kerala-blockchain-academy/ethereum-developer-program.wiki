@@ -106,3 +106,9 @@ PBS solves this problem by reconfiguring the economics of MEV. As per the propos
 PBS prevents transaction censorship at the protocol level by avoiding situations where the block builder is favouring certain transactions and disregarding some other set of transactions. This separation can enforce inclusion criteria that prevent censorship. For example, inclusion lists can be introduced so that when validators notice transactions which are not included in blocks, they can tag them to be mandatory in the next block. The block builders being specialized entities may be able to maximise the earnings from block rewards. They will be selecting the transactions from the mempool in such a way that the transaction fee and block reward earnings of validator will be maximum. These specialized block builders may also be able to compute the necessary data proofs for Danksharding.
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Conclusion"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
