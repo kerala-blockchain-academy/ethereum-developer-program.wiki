@@ -42,6 +42,7 @@
   - [Error Handling](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#error-handling)
   - [Delete & Self-Destruct](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#delete--self-destruct)
   - [Contract Type](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#contract-type)
+- [Solidity Use cases and Examples](https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/wiki/Solidity-Use-cases-and-Examples)
 - [DApp Development: Introduction](https://github.com/ananthanir/ethereum-developer-program/wiki/DApp-Development:-Introduction)
   - [What is Ethers.js?](https://github.com/ananthanir/ethereum-developer-program/wiki/DApp-Development:-Introduction#what-is-ethersjs)
   - [Playing with Ether.js](https://github.com/ananthanir/ethereum-developer-program/wiki/DApp-Development:-Introduction#playing-with-etherjs)
