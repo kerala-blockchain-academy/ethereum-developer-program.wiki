@@ -224,3 +224,9 @@ These can be confused with numbers or other letters.
 28. **Maximum Contract Size**: Adhere to the 24 KB contract size limit. If necessary, split large contracts into multiple smaller ones.
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens:-ERC%E2%80%901155"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/wiki/Solidity:-By-Examples"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
