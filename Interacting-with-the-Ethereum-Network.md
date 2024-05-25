@@ -97,3 +97,9 @@ Open a terminal in the folder location of '**config.yaml**' and give the below c
 teku --config-file config.yaml
 ```
 This make take a considerable time to sync and once completed, the imported blocks can be seen in the terminal 
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing:-Testing-with-Hardhat"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens:-Introduction"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
