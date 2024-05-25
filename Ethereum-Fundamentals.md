@@ -235,3 +235,9 @@ The majority is decided based on the weight of deposits rather than the number o
 The validator rewards in each epoch is calculated from a value called base reward. The base reward represents the average reward received by a validator per epoch. It is a dynamic value which depends on validator's effective balance and the number of active validators.
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Rise-of-Ethereum"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/DApps-&-Smart-Contracts"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
