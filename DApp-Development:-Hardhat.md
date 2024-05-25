@@ -221,3 +221,9 @@ For further communication with the smart contract, we can use the abi from the '
 </div>
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/DApp-Development:-Contract"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/DApp-Development:-Server%E2%80%90side-Communication"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
