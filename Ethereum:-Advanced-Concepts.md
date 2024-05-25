@@ -11,12 +11,6 @@ Oracle comprises an entire system that collects off-chain data, verifies it, and
 <p>Elements of a blockchain Oracle<p>
 </div>
 
-<div>
-    <br><br>
-    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
-    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
-</div>
-
 The data source can be a sensor (measuring temperature, humidity, etc.), a Web Application Programming Interface (which provides access to data recorded in other off-chain applications like stock markets and crypto exchanges), manual data entry, etc. They are considered trusted data sources. The Oracle nodes (service) collect data from the data source, certify accuracy, and convey reliable data to the smart contract. It can be a node, a group of nodes or any trusted environment. A smart contract in the blockchain will have a code that governs the processing based on input data.
 
 These three parts may not exist separately from each other. Oracles are classified based on these entities and their tasks.
@@ -599,4 +593,10 @@ Building a custom communication layer for Ethereum smart contracts involves thes
 Deciding whether to build a custom communication layer for Ethereum smart contracts comes down to a balance between control, customization needs, and development resources. In the majority of cases,  web3.js or ethers.js provide excellent abstractions and save considerable development time.  Yet, for specific use cases or the desire for in-depth understanding, the custom route might prove invaluable.
 
 
+</div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Smart-Contract-Audit"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
 </div>
