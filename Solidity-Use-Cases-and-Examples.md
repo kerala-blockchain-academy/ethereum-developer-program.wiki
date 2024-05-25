@@ -57,3 +57,9 @@ An example of the **super** keyword's functionality in Solidity
 Check out the Solidity cheat sheet from [here](https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/docs/Solidity_Cheat-Sheet.pdf).
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/DApp-Development:-Introduction"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
