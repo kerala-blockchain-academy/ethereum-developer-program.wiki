@@ -21,3 +21,9 @@ Both networks require Ether to cover transaction costs. We'll explore how to acq
 <img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/3.%20Ether%20and%20Test%20Ether.png" alt="DApp" width="50%" height="50%">
 </a>
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/DApps-&-Smart-Contracts"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Basics"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
