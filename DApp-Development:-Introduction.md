@@ -185,7 +185,25 @@ Here is the [chart](https://docs.google.com/spreadsheets/d/1n6mRqkBz3iWcOlRem_mO
 <img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-5/503_Gas-Cost.svg" alt="Gas Cost" width="100%" height="100%">
 </div>
 
-# Smart Contract Deployment In Action
+# Smart Contract Deployment In Action (Remix)
+
+We will connect Remix IDE to the Sepolia network via the MetaMask wallet. Then we will deploy a storage contract to the Sepolia network, discussing the associated transaction costs. Finally, we will interact with the deployed contract.
+
+<div align="center">
+<a href="https://youtu.be/rZOkSNfF0Bg">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/4.%20Smart%20Contract%20Deployment%20to%20Testnet%20-%20Sepolia.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
+Next, we will analyze the compilation output of a Solidity smart contract. Then we will analyze the transaction details of a previous contract deployment. Finally, we will load and interact with the deployed contract in Remix.
+
+<div align="center">
+<a href="https://youtu.be/2p5aVPnn-C8">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/video-thumbnails/5.%20Loading%20up%20Deployed%20Contract.png" alt="DApp" width="50%" height="50%">
+</a>
+</div>
+
+# Smart Contract Deployment In Action (Code)
 
 Create a 'Storage.sol' file in the root folder. Paste the above contract there.
 
