@@ -318,3 +318,9 @@ Dencun upgrade introduced the below changes:
 Overall the updates are aimed at helping L2, reducing the transaction fee, make Ethereum more affordable, support validator operations in a user-friendly way.
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum:-Advanced-Concepts"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Evolution-of-Ethereum:-Future-Upgrades"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
