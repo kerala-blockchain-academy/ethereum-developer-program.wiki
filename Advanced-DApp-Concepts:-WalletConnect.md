@@ -166,3 +166,9 @@ export default App
 When we click the '**Sign**' button, we must authenticate the connected wallet. After signing, we can view the signature by inspecting the browser console.
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Advanced-DApp-Concepts:-Infura"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Event%E2%80%90driven-Testing:-Introduction"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
