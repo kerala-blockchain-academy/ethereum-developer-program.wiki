@@ -220,3 +220,9 @@ Here we can access the functions written in the smart contract. Write a number o
 </div>
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Ethereum-Fundamentals"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/wiki/MetaMask-Wallet-&-Ether"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
