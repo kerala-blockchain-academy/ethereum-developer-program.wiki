@@ -55,3 +55,9 @@ Now let's see what are the use cases for the token standards: ERC-20, ERC-721 an
 The token standards provide functionalities like transferring tokens from one account to another, finding the current token balance of an account, identifying the owner of a specific token, and also the total supply of the token available on the network. Along with these basic functions, they also provide certain additional functionalities like approving token transfers by third-party accounts.
 
 </div>
+
+<div>
+    <br><br>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Interacting-with-the-Ethereum-Network"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/back.png" width="150" height="45" align="left"></a>
+    <a href="https://github.com/ananthanir/ethereum-developer-program/wiki/Tokens:-ERC%E2%80%9020"><img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/next.png" width="150" height="45" align="right"></a>
+</div>
