@@ -46,7 +46,7 @@ This command generates a random 32-byte hexadecimal string and saves it to a fil
 Run the following command 
 
 ```sh
-besu --sync-mode=SNAP --data-storage-format=BONSAI --rpc-http-enabled=true --rpc-http-host="0.0.0.0" --rpc-ws-enabled=true --rpc-ws-host="0.0.0.0" --host-allowlist=127.0.0.1,localhost --engine-host-allowlist=127.0.0.1,localhost --engine-rpc-enabled --engine-jwt-secret=./jwtsecret.hex
+besu --sync-mode=SNAP --data-storage-format=BONSAI --rpc-http-enabled=true --rpc-http-host="0.0.0.0" --rpc-ws-enabled=true --rpc-ws-host="0.0.0.0" --host-allowlist="all" --engine-host-allowlist="all" --engine-rpc-enabled --engine-jwt-secret=./jwtsecret.hex
 ```
 
 Let us take a look at the options:
