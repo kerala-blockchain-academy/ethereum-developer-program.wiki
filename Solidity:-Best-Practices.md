@@ -97,10 +97,6 @@ Formatting function declarations consistently is essential for code clarity and 
 - **Order**: Arrange modifiers in the following order: visibility, mutability, virtual, override, followed by any custom modifiers.
 - **New Lines for Long Declarations**: If a function declaration with modifiers becomes lengthy, place each modifier on its own line.
 
-**Multiline Output/Return Statements**
-
-- **Follow Maximum Line Length**: For multiline output parameters or return statements, adhere to the line-wrapping style described in the "Maximum Line Length" section.
-
 **Constructor Functions (Inherited Contracts)**
 
 - **New Lines for Base Constructors**: If a constructor function needs to call base constructors with arguments, and the declaration becomes long or difficult to read, place each base constructor call on a new line, similar to modifiers.
