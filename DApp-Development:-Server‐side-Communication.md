@@ -9,7 +9,7 @@ However, we require some kind of gateway for the user to access our backend appl
 We have developed a CLI tool to create a boilerplate Express project. Simply running the command will create enough configuration required for our project.
 
 ```sh
-npx @aka-demy/create-express-app@latest
+npx @kba-tools/create-express-app@latest
 ```
 
 We don't want to complicate our first application, so give it a name similar to 'certificate-app' and choose 'JavaScript' as the language. Since we don't want any UI provided by Express itself, choose 'None' for the template. You can choose your preference for the package manager.
