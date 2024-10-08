@@ -224,7 +224,7 @@ We must assign this function to a button and add another element to display the 
 
 ```jsx
 <div>
-    <button onClick={getValue}> Get Certificate </button>
+    <button onClick={getCertificate}> Get Certificate </button>
     <p>{output}</p>
 </div>
 ```
