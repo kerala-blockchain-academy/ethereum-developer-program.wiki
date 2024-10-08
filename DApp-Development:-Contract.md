@@ -123,7 +123,7 @@ contract Cert {
 }
 ```
 
-# Installing NodeJS
+# Installing Node.js
 
 <div align="center">
 <a href="https://youtu.be/0yfPPJkETzw">
