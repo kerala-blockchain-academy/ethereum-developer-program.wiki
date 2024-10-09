@@ -215,7 +215,10 @@ const getCertificate = async () => {
 
     const result = await instance.Certificates(queryID)
     if (result) {
-      setOutput(result)
+      console.log(result)
+      setOutput(
+        `Name: ${result[0]}, Course: ${result[1]}, Grade: ${result[2]}, Date: ${result[3]}`
+      )
     }
 }
 ```
@@ -287,7 +290,10 @@ function App() {
 
     const result = await instance.Certificates(queryID)
     if (result) {
-      setOutput(result)
+      console.log(result)
+      setOutput(
+        `Name: ${result[0]}, Course: ${result[1]}, Grade: ${result[2]}, Date: ${result[3]}`
+      )
     }
   }
 
