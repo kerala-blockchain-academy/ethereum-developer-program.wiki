@@ -190,7 +190,7 @@ To retrieve the certificate data, we have to define two states first. One is to 
 
 ```js
 const [queryID, setQueryID] = useState(0)
-const [output, setOutput] = useState()
+const [output, setOutput] = useState("")
 ```
 
 Now, let's have an input element to set the query ID from the user.
@@ -242,8 +242,8 @@ import { abi } from "./Cert.json";
 
 function App() {
 
-  const [output, setOutput] = useState()
   const [queryI, setQueryID] = useState(0)
+  const [output, setOutput] = useState("")
 
   const [formData, setFormData] = useState({
     id: 0,
