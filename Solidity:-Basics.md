@@ -469,7 +469,7 @@ Visibility types for functions defined in contracts have to be specified explici
 | `public`   | ✅   |  ✅  |        ✅         |        ✅        |
 | `private`  | ❌   |  ✅  |        ❌         |        ❌        |
 | `internal` | ❌   |  ✅  |        ❌         |        ✅        |
-| `external` | ✅   |  ❌  |        ✅         |        ✅        |
+| `external` | ✅   |  ✅  |        ✅         |        ❌        |
 
 The below example shows how to declare a function as `public`, `private`, `internal`, or `external`. At the moment, one can't immediately notice all the differences but the obvious ones can be found while deploying the below contract. Compile and deploy the contract to Remix VM using the Remix IDE.
 
