@@ -10,11 +10,11 @@ WalletConnect provides SDKs that can be integrated into various platforms, such 
 
 To work with WalletConnect, we need to create a 'Project ID', which is required to connect our app to the wallets.
 
-Go to [cloud.walletconnect](https://cloud.walletconnect.com/). Either connect your wallet or sign in using your Google account.
+Go to [cloud.reown](https://cloud.reown.com/). Either connect your wallet or sign in using your Google account.
 
 Click on '**Create Project**'.
 
-Provide a name for the app, and select '**App**'. Since we don't have a secure HTTP link, leave it blank.
+Provide a name for the app, and select '**AppKit**' and 'React'. Since we don't have a secure HTTP link, leave it blank.
 
 Finally, we have successfully created a project using WalletConnect. Please take a look at the newly generated 'Project ID'. We require that in our DApp.
 
@@ -30,78 +30,57 @@ Initially, we need to create a web application. Here, we use '**React + Vite**'.
 npm create vite@latest
 ```
 
-Choose 'React' and 'JavaScript'.
+Choose 'React' and 'TypeScript'.
 
-Install WalletConnect `web3modal` SDK and `ethers`.
+Install WalletConnect `@reown/appkit` SDK and `ethers`.
 
 ```sh
-npm i @web3modal/ethers ethers
+npm i @reown/appkit @reown/appkit-adapter-ethers ethers
 ```
 
-Edit '**main.jsx**' to include the configuration for the Web3Modal. Remember to paste your WalletConnect 'Project ID' as well.
+Edit '**main.tsx**' to include the configuration for the Web3Modal. Remember to paste your WalletConnect 'Project ID' as well.
 
-```js
-// 1. Get projectId
-const projectId = '<your-walletconnect-project-id>'
+```ts
+const projectId = '<-your-project-id->'
 
-// 2. Set chains
-const mainnet = {
-  chainId: 1,
-  name: 'Ethereum',
-  currency: 'ETH',
-  explorerUrl: 'https://etherscan.io',
-  rpcUrl: 'https://cloudflare-eth.com'
-}
-
-// 3. Create a metadata object
 const metadata = {
-  name: '<your-dapp-name>',
-  description: '<your-dapp-description>',
-  url: '<your-dapp-url>', // origin must match your domain & subdomain
-  icons: ['<your-dapp-icons-url>']
+  name: 'Certificate DApp',
+  description: 'DApp for issuing certificates in blockchain',
+  url: 'https://certificate.dapp', // origin must match your domain & subdomain
+  icons: ['https://icons.certificate.dapp/'],
 }
 
-// 4. Create Ethers config
-const ethersConfig = defaultConfig({
-  /*Required*/
+createAppKit({
+  adapters: [new EthersAdapter()],
+  networks: [mainnet, arbitrum],
   metadata,
-
-  /*Optional*/
-  enableEIP6963: true, // true by default
-  enableInjected: true, // true by default
-  enableCoinbase: true, // true by default
-  rpcUrl: '...', // used for the Coinbase SDK
-  defaultChainId: 1, // used for the Coinbase SDK
-})
-
-// 5. Create a Web3Modal instance
-createWeb3Modal({
-  ethersConfig,
-  chains: [mainnet],
   projectId,
-  enableAnalytics: true // Optional - defaults to your Cloud configuration
+  features: {
+    analytics: true,
+  },
 })
 ```
 
 # Connecting Wallet with DApp
 
-To create a Web3Modal, we first need to import `useWeb3Modal`, `useWeb3ModalProvider` from `@web3modal/ethers/react` and `BrowserProvider` from `ethers` in '**App.jsx**'.
+To create a Web3 modal, we first need to import `useAppKit`, `useAppKitProvider` from `@reown/appkit/react` and `BrowserProvider` from `ethers` in '**App.tsx**'.
 
-```js
+```ts
+import { useAppKit, useAppKitProvider } from '@reown/appkit/react'
+import type { Provider } from '@reown/appkit-adapter-ethers'
 import { BrowserProvider } from 'ethers'
-import { useWeb3Modal, useWeb3ModalProvider } from '@web3modal/ethers/react'
 ```
 
 Inside the `App()` function, define two utilities from the aforementioned packages.
 
-```js
-const { open } = useWeb3Modal()
-const { walletProvider } = useWeb3ModalProvider()
+```ts
+const { open } = useAppKit()
+const { walletProvider } = useAppKitProvider<Provider>('eip155')
 ```
 
 Create a `button` inside the `return` statement, which utilizes the `open` function. Clicking the `button` will open the WalletConnect modal for connection (as the name suggests). 
 
-```jsx
+```tsx
 <button onClick={() => open()}>Connect</button>
 ```
 
@@ -109,55 +88,73 @@ Now, choose an option. If you select '**WalletConnect**', scan the QR code to co
 
 # Signing with WalletConnect
 
-`ethers` provides a utility to leverage a signing mechanism for the app. First, import `useWeb3ModalProvider` from `@web3modal/ethers/react` and use the `walletProvider` from it.
+`ethers` provides a utility to leverage a signing mechanism for the app. First, import `useAppKitProvider` from `@reown/appkit/react` and use the `walletProvider` from it.
 
-```js
-import { useWeb3ModalProvider } from '@web3modal/ethers/react'
-const { walletProvider } = useWeb3ModalProvider()
+```ts
+import { useAppKitProvider } from '@reown/appkit/react'
+const { walletProvider } = useAppKitProvider<Provider>('eip155')
 ```
 
 Then, we import the `BrowserProvider` class from `ethers` to create a connection object by passing in the `walletProvider`.
 
-```js
+```ts
 const provider = new BrowserProvider(walletProvider)
 ```
 
 After that, we fetch a `signer` from the given provider and ask them to 'sign a message'. This message could be any string. What we get in return is a 'signature' signed by the account's private key, which is a hex value. This hex value depends on the message and the account's private key, meaning the signature is unique for each individual. By storing the signature, we can authenticate the user without needing a username-password pair.
 
-```js
+```ts
 const signature = await signer?.signMessage('Welcome to Certificate DApp. Kindly sign this message for verification.')
 console.log(signature)
 ```
 
 We will wrap this logic into a function and assign it to a button. The final code will be as follows.
 
-```jsx
+```tsx
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+
+import { useAppKit, useAppKitProvider } from '@reown/appkit/react'
+import type { Provider } from '@reown/appkit-adapter-ethers'
 import { BrowserProvider } from 'ethers'
-import { useWeb3Modal, useWeb3ModalProvider } from '@web3modal/ethers/react'
 
 function App() {
-  const { open } = useWeb3Modal()
-  const { walletProvider } = useWeb3ModalProvider()
+  const { open } = useAppKit()
+  const { walletProvider } = useAppKitProvider<Provider>('eip155')
 
-  const onSignMessage = async () => {
+  async function onSignMessage() {
     const provider = new BrowserProvider(walletProvider)
     const signer = await provider.getSigner()
     const signature = await signer?.signMessage(
       'Welcome to Certificate DApp. Kindly sign this message for verification.'
-    );
-    console.log(signature);
+    )
+    alert('Signed successfully!!')
+    console.log('Signature: ', signature)
   }
-  
+
   return (
+    <>
       <div>
-        <button onClick={() => open()}>
-            <span>Connect</span>
-        </button>
-        <button onClick={() => onSignMessage()}>
-            <span>Sign</span>
-        </button>
+        <a href="https://vite.dev" target="_blank">
+          <img src={viteLogo} className="logo" alt="Vite logo" />
+        </a>
+        <a href="https://react.dev" target="_blank">
+          <img src={reactLogo} className="logo react" alt="React logo" />
+        </a>
       </div>
-  );
+      <h1>WalletConnect Example</h1>
+      <div className="card">
+        <div>
+          <button onClick={() => open()}>Connect</button>
+        </div>
+        <br />
+        <div>
+          <button onClick={() => onSignMessage()}>Sign</button>
+        </div>
+      </div>
+    </>
+  )
 }
 
 export default App
