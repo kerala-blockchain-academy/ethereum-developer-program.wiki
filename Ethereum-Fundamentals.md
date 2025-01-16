@@ -208,7 +208,7 @@ The consensus mechanism defines the rules by which the participants agree on the
 
 ## Beacon Chain  
 
-The Beacon Chain is the consensus engine, that enforces the proof of stake consensus in Ethereum. The beacon chain randomly selects validators for a block based on a pseudorandom process called RANDAO and manages the consensus mechanism. It stores a registry of validator addresses, the state of each validator, attestations (validator votes), and blob data. The Ethereum Beacon Chain is named after the randomness beacon, a cryptographic service that provides a public source of random numbers. 
+The Beacon Chain is the consensus engine, that enforces the proof of stake consensus in Ethereum. The beacon chain randomly selects validators for a block based on a pseudorandom process called RANDAO and manages the consensus mechanism. It stores a registry of validator addresses, the state of each validator, attestations (validator votes), and [blob](https://medium.com/@sumi.abraham/evolution-of-blobs-gearing-the-ethereum-scalability-2f93d6df721a) data. The Ethereum Beacon Chain is named after the randomness beacon, a cryptographic service that provides a public source of random numbers. 
 
 ## Validator
 
