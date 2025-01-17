@@ -123,7 +123,7 @@ Ethereum contracts live in virtual ROM inside the Ethereum Virtual Machine and e
 ### Address Generation
 
 <div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/chapter-1/105_Account-Types.svg" alt="Account Types" width="100%" height="100%">
+<img src="https://github.com/Kerala-Blockchain-Academy/ethereum-developer-program/blob/main/assets/images/chapter-1/105_Account_Types.svg" alt="Account Types" width="100%" height="100%">
 <p>Address generation of EOA and contract account<p>
 </div>
 
