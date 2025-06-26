@@ -34,7 +34,7 @@
   - [Function Overload](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#function-overload)
   - [Function Override](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#function-override)
   - [Abstract Contract](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#abstract-contract)
-  - [Contructor](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#constructor)
+  - [Constructor](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#constructor)
   - [Interface](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#interface)
   - [Library](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#library)
   - [Receive and Fallback Functions](https://github.com/ananthanir/ethereum-developer-program/wiki/Solidity:-Advanced#receive-and-fallback-functions)
