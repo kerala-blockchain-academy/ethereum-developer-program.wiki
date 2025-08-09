@@ -55,8 +55,6 @@ Here's the breakdown of its core functions:
 - **Code Comprehension**: Slither generates visual representations and summaries of your contract, making it easier to understand the overall structure and logic.
 - **Custom Analyses**: Developers can extend Slither's capabilities by writing custom detectors tailored to their unique security requirements.
 
-[video]
-
 ## Mythril
 
 Mythril is an open-source security analysis tool specifically designed for EVM bytecode. It primarily focuses on auditing smart contracts built for Ethereum, Quorum, Vechain, Rootstock, Tron, and other EVM-compatible blockchains. Mythril is part of the MythX ecosystem and employs various techniques such as symbolic execution, SMT solving, taint analysis, and control flow checking to detect a range of vulnerabilities.
@@ -69,8 +67,6 @@ Key Features of Mythril
 - **Taint Analysis**: Taint analysis examines how data flows through the contract, identifying variables that might lead to vulnerabilities if unchecked. For instance, if user input directly influences contract execution without sufficient validation, it can lead to exploits like injection attacks. Mythril's taint analysis helps detect such scenarios early on.
 - **Control Flow Checking**: Mythril evaluates the overall structure of the contract, mapping out its control flow to identify logic flaws or potential security gaps. This feature helps detect issues such as unreachable code, faulty conditional statements, or even infinite loops that could undermine the contract's performance.
 - **Integration with Existing Tools**: Mythril can be integrated into development pipelines, making it easier for developers to incorporate security checks directly into their workflows. This integration reduces the chances of deploying vulnerable contracts and helps maintain the overall integrity of blockchain networks.
-
-[video]
 
 ## Echidna
 
