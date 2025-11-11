@@ -22,9 +22,30 @@ This course aligns with the Ethereum Foundation's commitment to decentralisation
 
 # Development Environment
 
-<div align="center">
-<img src="https://github.com/ananthanir/ethereum-developer-program/blob/main/assets/images/dev-environment.png" alt="Ethereum History" width="80%" height="80%">
-</div>
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Solidity.svg" alt="Solidity Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/JavaScript.svg" alt="JavaScript Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/TypeScript.svg" alt="TypeScript Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/NodeJS.svg" alt="Node.js Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Go.svg" alt="Go Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Rust.svg" alt="Rust Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Python.svg" alt="Python Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Vyper.svg" alt="Vyper Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Hardhat.svg" alt="Hardhat Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Besu.svg" alt="Besu Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Docker.svg" alt="Docker Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/MetaMask.svg" alt="MetaMask Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/WalletConnect.svg" alt="WalletConnect Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/React.svg" alt="React Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/GraphQL.svg" alt="GraphQL Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Bun.svg" alt="Bun Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Express.svg" alt="Express Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Remix.svg" alt="Remix Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Etherscan.svg" alt="Etherscan Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Linux.svg" alt="Linux Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Bash.svg" alt="Bash Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/Ubuntu.svg" alt="Ubuntu Badge" width="50" height="auto" />
+<img src="https://github.com/kerala-blockchain-academy/ethereum-developer-program/blob/main/assets/logos/VSCode.svg" alt="VSCode Badge" width="50" height="auto" />
+
 
 # Community
 
